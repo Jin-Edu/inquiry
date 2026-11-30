@@ -1,0 +1,2807 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2단계 그린 · 스타레이드 AI 탐구 보고서 (1~8차시)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ── 그린 리포트 색상 시스템 및 기본 변수 ── */
+:root {
+  --sidebar-w: 272px;
+  --ink: #1e2b26;
+  --muted: #5a6b64;
+  --line: #cfe0d6;
+  --line-strong: #8cc4a4;
+  --soft: #f5faf7;
+  --bg: #e8efe9;
+  --acc: #2e8b57;
+  --acc-d: #1b633c;
+  --acc-s: #e5f5ec;
+  --warn-bg: #fff8e6;
+  --warn-bd: #f0c975;
+  --warn-ink: #7d5200;
+  --bug-bg: #fff2f0;
+  --bug-bd: #f2b8b0;
+  --bug-ink: #9e2a1c;
+  --game-acc: #d97706;
+  --game-s: #fef3c7;
+  --ai-acc: #0284c7;
+  --ai-s: #e0f2fe;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 13px;
+  line-height: 1.46;
+  word-break: keep-all;
+}
+
+/* ── 왼쪽 고정 세로 사이드바 목차 프레임 ── */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  z-index: 100;
+  background: linear-gradient(180deg, #1b633c 0%, #13472b 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 3px 0 14px rgba(0, 0, 0, 0.16);
+  transition: transform 0.25s ease;
+}
+.sidebar-head {
+  padding: 16px 15px 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sidebar-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #1b4d2e;
+  background: #ffd43b;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+}
+.back-link:hover { filter: brightness(1.06); }
+.demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #e5f5ec;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.demo-link:hover {
+  background: #fff;
+  color: #1b633c;
+}
+.sidebar-close-btn {
+  display: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.sidebar-title {
+  margin: 0;
+  font-family: "Jua", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.28;
+  color: #fff;
+}
+.sidebar-title small {
+  display: block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #bfe3cd;
+  margin-top: 3px;
+}
+
+/* 세로 차시 목록 */
+.sidebar-nav-wrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 11px 14px;
+}
+.sidebar-nav-wrap::-webkit-scrollbar { width: 6px; }
+.sidebar-nav-wrap::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+.sidebar-nav-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #a8d8bc;
+  padding: 0 5px 6px;
+  letter-spacing: 0.03em;
+}
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  color: #e9f7ef;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.17);
+  transform: translateX(2px);
+}
+.nav-badge {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-family: "Jua", sans-serif;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-item.game-nav .nav-badge {
+  background: rgba(245, 158, 11, 0.36);
+  color: #fef3c7;
+}
+.nav-item.ai-nav .nav-badge {
+  background: rgba(56, 189, 248, 0.36);
+  color: #e0f2fe;
+}
+.nav-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.nav-info b {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.nav-info small {
+  font-size: 10.5px;
+  color: #bfe3cd;
+  line-height: 1.2;
+}
+.nav-tag {
+  flex: none;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #e5f5ec;
+}
+.nav-item.game-nav .nav-tag {
+  background: rgba(251, 191, 36, 0.24);
+  color: #fde68a;
+}
+.nav-item.ai-nav .nav-tag {
+  background: rgba(125, 211, 252, 0.24);
+  color: #bae6fd;
+}
+
+/* 현재 보고 있는 차시 활성화 */
+.nav-item.active {
+  background: #fff;
+  color: #144d2e;
+  border-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+.nav-item.active .nav-badge {
+  background: var(--acc);
+  color: #fff;
+}
+.nav-item.active .nav-info small {
+  color: #4c6b5a;
+}
+.nav-item.active .nav-tag {
+  background: var(--acc-s);
+  color: var(--acc-d);
+}
+.nav-item.game-nav.active { color: #92400e; }
+.nav-item.game-nav.active .nav-badge { background: var(--game-acc); color: #fff; }
+.nav-item.game-nav.active .nav-info small { color: #b45309; }
+.nav-item.game-nav.active .nav-tag { background: var(--game-s); color: #92400e; }
+
+.nav-item.ai-nav.active { color: #075985; }
+.nav-item.ai-nav.active .nav-badge { background: var(--ai-acc); color: #fff; }
+.nav-item.ai-nav.active .nav-info small { color: #0369a1; }
+.nav-item.ai-nav.active .nav-tag { background: var(--ai-s); color: #075985; }
+
+/* 사이드바 하단 인쇄 영역 */
+.sidebar-foot {
+  padding: 12px 14px 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.14);
+  text-align: center;
+}
+.btn-print {
+  width: 100%;
+  background: #ffd43b;
+  color: #2b2100;
+  border: 0;
+  border-radius: 11px;
+  padding: 9px 14px;
+  font-family: "Jua", sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #c99a00;
+}
+.btn-print:hover { filter: brightness(1.05); }
+.sidebar-foot small {
+  display: block;
+  margin-top: 7px;
+  font-size: 11px;
+  color: #bfe3cd;
+}
+
+/* 모바일/태블릿 상단 보조 바 */
+.mobile-bar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: #1b633c;
+  color: #fff;
+  padding: 9px 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+.mobile-menu-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-family: "Jua", sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+.mobile-bar-title {
+  font-family: "Jua", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mobile-print-btn {
+  background: #ffd43b;
+  color: #2b2100;
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: "Jua", sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  flex: none;
+}
+.backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 95;
+}
+
+/* ── 오른쪽 본문 시트 영역 ── */
+.main-area {
+  margin-left: var(--sidebar-w);
+  padding: 24px 16px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.sheet {
+  width: 210mm;
+  min-height: 296mm;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(24, 52, 38, 0.12);
+  padding: 10.5mm 13mm 9.5mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  scroll-margin-top: 20px;
+}
+
+@media (max-width: 1080px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .backdrop.open { display: block; }
+  .mobile-bar { display: flex; }
+  .main-area {
+    margin-left: 0;
+    overflow-x: auto;
+    align-items: flex-start;
+  }
+  .sheet {
+    margin: 0 auto;
+    scroll-margin-top: 58px;
+  }
+}
+
+/* ── 시트 상단 헤더 ── */
+.rp-head {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2.5px solid var(--acc);
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+.sheet.game-theme .rp-head { border-bottom-color: var(--game-acc); }
+.sheet.ai-theme .rp-head { border-bottom-color: var(--ai-acc); }
+
+.rp-badge-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.chasi-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: var(--acc);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 1.1;
+}
+.sheet.game-theme .chasi-circle { background: var(--game-acc); }
+.sheet.ai-theme .chasi-circle { background: var(--ai-acc); }
+.chasi-circle b {
+  font-family: "Jua", sans-serif;
+  font-size: 21px;
+  font-weight: 400;
+}
+.chasi-circle span {
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.rp-title-area .sub-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--acc-d);
+  background: var(--acc-s);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 1px 9px;
+  margin-bottom: 2px;
+}
+.sheet.game-theme .rp-title-area .sub-tag {
+  color: #92400e;
+  background: var(--game-s);
+  border-color: #fcd34d;
+}
+.sheet.ai-theme .rp-title-area .sub-tag {
+  color: #075985;
+  background: var(--ai-s);
+  border-color: #7dd3fc;
+}
+.rp-title-area h1 {
+  margin: 0;
+  font-family: "Jua", sans-serif;
+  font-size: 21.5px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.rp-title-area h1 small {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.rp-head.compact-head {
+  align-items: center;
+  gap: 8px;
+}
+.rp-head.compact-head .chasi-circle {
+  width: 44px;
+  height: 44px;
+}
+.rp-head.compact-head .rp-title-area h1 {
+  font-size: 18.5px;
+  line-height: 1.25;
+}
+.rp-head.compact-head .rp-title-area h1 small {
+  display: inline-block;
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+/* 이름·날짜 입력 상자 */
+.student-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px 11px;
+  min-width: 175px;
+}
+.student-meta div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.student-meta input {
+  border: 0;
+  border-bottom: 1.5px solid #9ab5a6;
+  background: transparent;
+  width: 105px;
+  font: inherit;
+  font-size: 12px;
+  text-align: center;
+  color: var(--ink);
+  padding: 1px 2px;
+}
+.student-meta input:focus {
+  outline: none;
+  border-bottom-color: var(--acc);
+}
+
+/* 5단계 진행 알약 바 */
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-bottom: 7px;
+}
+.step-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 8px 3px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.step-pill i {
+  font-style: normal;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #cbd8d1;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.step-pill.on {
+  background: var(--acc-s);
+  border-color: var(--acc);
+  color: var(--acc-d);
+}
+.step-pill.on i { background: var(--acc); }
+.sheet.game-theme .step-pill.on {
+  background: var(--game-s);
+  border-color: var(--game-acc);
+  color: #92400e;
+}
+.sheet.game-theme .step-pill.on i { background: var(--game-acc); }
+.sheet.ai-theme .step-pill.on {
+  background: var(--ai-s);
+  border-color: var(--ai-acc);
+  color: #075985;
+}
+.sheet.ai-theme .step-pill.on i { background: var(--ai-acc); }
+
+.stepper.head-stepper {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 3px;
+  margin: 0;
+  flex: none;
+}
+.stepper.head-stepper .step-pill {
+  padding: 2px 6px 2px 3px;
+  font-size: 9.8px;
+  gap: 3px;
+  white-space: nowrap;
+}
+.stepper.head-stepper .step-pill i {
+  width: 15px;
+  height: 15px;
+  font-size: 9.5px;
+}
+
+/* 복습 미니 퀴즈 & 오늘의 탐구 질문 배너 */
+.mini-quiz {
+  background: #f2f9f5;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 10px;
+  padding: 5px 10px;
+  margin-bottom: 6px;
+  font-size: 11.6px;
+}
+.sheet.game-theme .mini-quiz {
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+.sheet.ai-theme .mini-quiz {
+  background: #f0f9ff;
+  border-color: #38bdf8;
+}
+.mini-quiz b { color: var(--acc-d); }
+.sheet.game-theme .mini-quiz b { color: #b45309; }
+.sheet.ai-theme .mini-quiz b { color: #0369a1; }
+.mini-quiz .mq-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+
+.q-banner {
+  background: var(--warn-bg);
+  border: 1.5px solid var(--warn-bd);
+  border-radius: 12px;
+  padding: 6px 12px;
+  margin-bottom: 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.q-banner .q-tag {
+  background: #e69d00;
+  color: #fff;
+  font-family: "Jua", sans-serif;
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.q-banner p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 12.6px;
+  color: var(--warn-ink);
+}
+
+/* ── 활동 섹션 카드 ── */
+.sec-box {
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 11px;
+  margin-bottom: 7px;
+  background: #fff;
+}
+.sec-box.soft { background: var(--soft); }
+.sec-box.bug { border-color: var(--bug-bd); background: #fffafa; }
+.sec-box.ai-card { border-color: #bae6fd; background: #f8fcff; }
+.sec-box.game-card { border-color: #fde68a; background: #fffdf5; }
+
+.sec-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.sec-title-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sec-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--acc);
+  color: #fff;
+  font-family: "Jua", sans-serif;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.sheet.game-theme .sec-num { background: var(--game-acc); }
+.sheet.ai-theme .sec-num { background: var(--ai-acc); }
+.sec-box.bug .sec-num { background: #d9483b; }
+
+.sec-title h2 {
+  margin: 0;
+  font-family: "Jua", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.period-chip {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--acc-d);
+  background: var(--acc-s);
+  border: 1px solid var(--line-strong);
+  padding: 1px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.sheet.game-theme .period-chip {
+  color: #92400e;
+  background: var(--game-s);
+  border-color: #fcd34d;
+}
+.sheet.ai-theme .period-chip {
+  color: #075985;
+  background: var(--ai-s);
+  border-color: #7dd3fc;
+}
+.sec-box.bug .period-chip {
+  color: var(--bug-ink);
+  background: var(--bug-bg);
+  border-color: var(--bug-bd);
+}
+
+.hint-chip {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 7px;
+  margin-bottom: 4px;
+}
+
+/* ── 표 & 입력칸 ── */
+table.ws-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.8px;
+}
+table.ws-tbl th,
+table.ws-tbl td {
+  border: 1px solid var(--line);
+  padding: 4.5px 8px;
+  vertical-align: middle;
+}
+table.ws-tbl th {
+  background: var(--acc-s);
+  color: var(--acc-d);
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+.sheet.game-theme table.ws-tbl th {
+  background: var(--game-s);
+  color: #92400e;
+  border-color: #fde68a;
+}
+.sheet.game-theme table.ws-tbl td { border-color: #fde68a; }
+.sheet.ai-theme table.ws-tbl th {
+  background: var(--ai-s);
+  color: #075985;
+  border-color: #bae6fd;
+}
+.sheet.ai-theme table.ws-tbl td { border-color: #bae6fd; }
+.sec-box.bug table.ws-tbl th {
+  background: var(--bug-bg);
+  color: var(--bug-ink);
+  border-color: var(--bug-bd);
+}
+.sec-box.bug table.ws-tbl td { border-color: var(--bug-bd); }
+
+.blank-line {
+  display: inline-block;
+  border: 0;
+  border-bottom: 1.5px solid var(--acc);
+  background: #f4fbf7;
+  font: inherit;
+  font-weight: 700;
+  color: var(--acc-d);
+  padding: 0 4px;
+  min-width: 84px;
+  text-align: center;
+  border-radius: 3px 3px 0 0;
+}
+.sheet.game-theme .blank-line {
+  border-bottom-color: var(--game-acc);
+  background: #fffbeb;
+  color: #92400e;
+}
+.sheet.ai-theme .blank-line {
+  border-bottom-color: var(--ai-acc);
+  background: #f0f9ff;
+  color: #075985;
+}
+.blank-line:focus {
+  outline: none;
+  background: #dff4e7;
+}
+
+input.ws-in,
+textarea.ws-ta {
+  width: 100%;
+  border: 1px solid #d5e2db;
+  border-radius: 7px;
+  background: #fff;
+  font: inherit;
+  font-size: 11.8px;
+  color: var(--ink);
+  padding: 3.5px 7px;
+  resize: none;
+}
+input.ws-in:focus,
+textarea.ws-ta:focus {
+  outline: none;
+  border-color: var(--acc);
+  background: #fcfffd;
+}
+
+.ox-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 11.8px;
+  justify-content: center;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.ox-box label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+.ox-box input[type="checkbox"] {
+  width: 13.5px;
+  height: 13.5px;
+  accent-color: var(--acc);
+}
+
+/* 노드 흐름 카드 & 체크 그리드 */
+.node-chain {
+  display: grid;
+  gap: 6px;
+  margin: 3px 0 6px;
+}
+.node-chain.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.node-chain.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.node-card {
+  background: #fff;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 9px;
+  padding: 5px 6px;
+  text-align: center;
+}
+.sheet.ai-theme .node-card { border-color: #38bdf8; }
+.sheet.game-theme .node-card { border-color: #f59e0b; }
+.node-card b {
+  display: block;
+  font-size: 11.3px;
+  color: var(--acc-d);
+}
+.sheet.ai-theme .node-card b { color: #0369a1; }
+.sheet.game-theme .node-card b { color: #b45309; }
+.node-card small {
+  display: block;
+  font-size: 10.2px;
+  color: var(--muted);
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.chk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 10px;
+  margin: 4px 0;
+  font-size: 11.4px;
+}
+.chk-grid label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 3.5px 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.sheet.ai-theme .chk-grid label { border-color: #bae6fd; }
+.sheet.game-theme .chk-grid label { border-color: #fde68a; }
+.chk-grid input[type="checkbox"] {
+  width: 13.5px;
+  height: 13.5px;
+  accent-color: var(--acc);
+  flex: none;
+}
+
+/* ── 5문항 최종 탐구 노트 ── */
+.report-5 {
+  display: grid;
+  gap: 4.5px;
+}
+.r5-row {
+  display: grid;
+  grid-template-columns: 162px 1fr;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+.r5-label {
+  background: var(--acc-s);
+  color: var(--acc-d);
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-right: 1px solid var(--line);
+}
+.sheet.game-theme .r5-label {
+  background: var(--game-s);
+  color: #92400e;
+  border-right-color: #fde68a;
+}
+.sheet.ai-theme .r5-label {
+  background: var(--ai-s);
+  color: #075985;
+  border-right-color: #bae6fd;
+}
+.r5-label i {
+  font-style: normal;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.sheet.game-theme .r5-label i { background: var(--game-acc); }
+.sheet.ai-theme .r5-label i { background: var(--ai-acc); }
+.r5-field textarea {
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  height: 34px;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 11.6px;
+  resize: none;
+  display: block;
+}
+.r5-field textarea:focus {
+  outline: none;
+  background: #f9fdfb;
+}
+
+/* ── 스스로 피드백 & 바닥글 ── */
+.self-fb {
+  background: var(--soft);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 6px 11px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+}
+.sheet.game-theme .self-fb {
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+.sheet.ai-theme .self-fb {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+}
+.fb-grade {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.fb-grade label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.fb-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 13px;
+  width: 100%;
+  padding-top: 4px;
+  border-top: 1px dashed var(--line);
+}
+.fb-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.fb-checks input {
+  width: 13.5px;
+  height: 13.5px;
+  accent-color: var(--acc);
+}
+
+.rp-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.rp-foot b { color: var(--acc-d); }
+.sheet.game-theme .rp-foot b { color: #92400e; }
+.sheet.ai-theme .rp-foot b { color: #075985; }
+
+/* ── A4 세로 인쇄 전용 스타일 ── */
+@page {
+  size: A4 portrait;
+  margin: 9mm 11mm;
+}
+@media print {
+  body { background: #fff; }
+  .sidebar,
+  .mobile-bar,
+  .backdrop {
+    display: none !important;
+  }
+  .main-area {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+  .sheet {
+    width: 100%;
+    min-height: 278mm;
+    height: 278mm;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- 모바일/태블릿용 상단 바 -->
+<div class="mobile-bar">
+  <button type="button" class="mobile-menu-btn" id="openSidebarBtn">☰ 차시 목록</button>
+  <span class="mobile-bar-title">🚀 스타레이드 · AI 탐구 보고서 (1~8차시)</span>
+  <button type="button" class="mobile-print-btn" onclick="window.print()">🖨️ 인쇄</button>
+</div>
+<div class="backdrop" id="sidebarBackdrop"></div>
+
+<!-- 왼쪽 고정 세로 사이드바 -->
+<aside class="sidebar" id="sidebar" aria-label="스타레이드 차시별 목차">
+  <div class="sidebar-head">
+    <div class="sidebar-head-top">
+      <div class="quick-links">
+        <a class="back-link" href="star-raid-lessons.html">← 수업 자료로</a>
+        <a class="demo-link" href="https://application.ai-canvas.io/application/NmFjZjNiY2VmNTAzZjk4ZTMyYzk2NmZiL25vZGUtcHVibGlzaC1vNnAzZTM1cmNwaXdtandodmJ4ZA==" target="_blank" rel="noopener">🎮 완성작 체험 ↗</a>
+      </div>
+      <button type="button" class="sidebar-close-btn" id="closeSidebarBtn" aria-label="목차 닫기">✕</button>
+    </div>
+    <h1 class="sidebar-title">
+      🚀 2단계 그린 · AI 탐구 보고서
+      <small>스타레이드 제작 (1~8차시 · 16쪽)</small>
+    </h1>
+  </div>
+
+  <div class="sidebar-nav-wrap">
+    <div class="sidebar-nav-label">차시별 바로가기 (세로 목차)</div>
+    <nav class="nav-list" id="chasiNav">
+      <a class="nav-item active" href="#chasi1" data-target="chasi1">
+        <span class="nav-badge">01</span>
+        <span class="nav-info"><b>출격 준비</b><small>화면 나누기 · 좌표 · 입력</small></span>
+      </a>
+      <a class="nav-item" href="#chasi2" data-target="chasi2">
+        <span class="nav-badge">02</span>
+        <span class="nav-info"><b>발사와 점수판</b><small>발사체 · 사라짐 · 상태 표시</small></span>
+      </a>
+      <a class="nav-item" href="#chasi3" data-target="chasi3">
+        <span class="nav-badge">03</span>
+        <span class="nav-info"><b>적 출현과 목숨</b><small>적 종류 · 체력 · 목숨</small></span>
+      </a>
+      <a class="nav-item" href="#chasi4" data-target="chasi4">
+        <span class="nav-badge">04</span>
+        <span class="nav-info"><b>무기와 보호막</b><small>무기 단계 · 아이템 · 최대값</small></span>
+      </a>
+      <a class="nav-item game-nav" href="#chasi5" data-target="chasi5">
+        <span class="nav-badge">05</span>
+        <span class="nav-info"><b>보스전과 보상</b><small>보스 패턴 · 체력 막대 · 보상</small></span>
+        <span class="nav-tag">보스전</span>
+      </a>
+      <a class="nav-item ai-nav" href="#chasi6" data-target="chasi6">
+        <span class="nav-badge">06</span>
+        <span class="nav-info"><b>내 그림으로 꾸미기</b><small>이미지 생성 · 투명 배경</small></span>
+        <span class="nav-tag">AI그림</span>
+      </a>
+      <a class="nav-item ai-nav" href="#chasi7" data-target="chasi7">
+        <span class="nav-badge">07</span>
+        <span class="nav-info"><b>콜사인과 순위 기록</b><small>콜사인 · 데이터 저장 · 순위</small></span>
+        <span class="nav-tag">데이터</span>
+      </a>
+      <a class="nav-item game-nav" href="#chasi8" data-target="chasi8">
+        <span class="nav-badge">08</span>
+        <span class="nav-info"><b>완성과 공유</b><small>클리어 연출 · 다시 시작 · 배포</small></span>
+        <span class="nav-tag">완성배포</span>
+      </a>
+    </nav>
+  </div>
+
+  <div class="sidebar-foot">
+    <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄 / PDF 저장</button>
+    <small>총 8차시 · 양면 16쪽 (A4 세로)</small>
+  </div>
+</aside>
+
+<!-- 오른쪽 A4 활동지 본문 (총 16쪽) -->
+<main class="main-area">
+
+  <!-- ==================== 1차시 앞면 ==================== -->
+  <article class="sheet" id="chasi1">
+    <div>
+      <header class="rp-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>01</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">AI 탐구 보고서 · 스타레이드 제작 1/8 · 화면 나누기 · 좌표 · 입력</span>
+            <h1>출격 준비 <small>| AI 요청문 · 오류 수정 · 게임 개선</small></h1>
+          </div>
+        </div>
+        <div class="student-meta">
+          <div><span>이름</span><input type="text" placeholder="별명 또는 이름"></div>
+          <div><span>날짜</span><input type="text" placeholder="2026.   .   ."></div>
+        </div>
+      </header>
+
+      <div class="stepper">
+        <div class="step-pill on"><i>1</i>AI 요청문 쓰기</div>
+        <div class="step-pill on"><i>2</i>오류 찾고 고치기</div>
+        <div class="step-pill on"><i>3</i>게임 개선하기</div>
+        <div class="step-pill"><i>4</i>배포·심화 점검</div>
+        <div class="step-pill"><i>5</i>최종 탐구노트</div>
+      </div>
+
+      <div class="q-banner">
+        <span class="q-tag">오늘의 탐구 질문</span>
+        <p>우주선이 키보드와 손가락을 따라 움직이게 하려면 화면을 어떻게 나누고 무엇을 요청해야 할까요?</p>
+      </div>
+
+      <!-- 1교시 AI 요청문 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">1</span><h2>영상 보며 AI 요청문 핵심 채우기</h2></div>
+          <span class="period-chip">1교시 · AI 요청문 작성</span>
+        </div>
+        <div class="hint-chip">💡 보기: <b>게임 화면</b> &nbsp;|&nbsp; <b>FIRE 버튼</b> &nbsp;|&nbsp; <b>엔진 불꽃</b> &nbsp;|&nbsp; <b>가장자리</b> &nbsp;|&nbsp; <b>확대</b></div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">요청문 칸</th><th>영상 속 핵심 내용 (빈칸을 채워 완성해요)</th></tr>
+          <tr><th>배경 · 목적</th><td>세로형 우주 슈팅 게임 스타레이드의 첫 단계로, 키보드와 터치로 우주선을 움직이고 앞으로 기능을 더할 깔끔한 화면 틀을 만들어요.</td></tr>
+          <tr><th>만들어야 할 화면</th><td>왼쪽에는 세로로 긴 <input class="blank-line" type="text">, 오른쪽에는 SCORE·WAVE·SHIPS·WEAPON 상태 칸, 아래쪽에는 <input class="blank-line" type="text">·일시정지·이동 조작부와 우주선 한 대</td></tr>
+          <tr><th>기능과 순서</th><td>방향키와 손가락 끌기로 모든 방향으로 움직이고, 좌우로 갈 때 기체가 기울며 움직이는 동안에는 <input class="blank-line" type="text">이 켜져요. 화면 <input class="blank-line" type="text">에 닿으면 멈춰요.</td></tr>
+          <tr><th>지켜야 할 점 · 확인</th><td>우주선이 화면 밖으로 나가지 않게 하고, 휴대폰에서 손가락으로 조작해도 화면이 <input class="blank-line" type="text">되거나 흔들리지 않게 해요.</td></tr>
+        </table>
+      </section>
+
+      <!-- 2교시 오류 찾고 고치기 -->
+      <section class="sec-box bug">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">2</span><h2>직접 플레이하고 오류 찾고 고치기 (디버깅 실험)</h2></div>
+          <span class="period-chip">2교시 · 오류 찾고 고치기</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">기대한 동작</th><td>우주선을 화면 끝까지 밀어도 <b>게임 화면 안에 머물러 있어야</b> 해요.</td></tr>
+          <tr><th>실제 동작</th><td>우주선이 오른쪽 끝을 넘어 <b>게임 화면 밖으로 나가서 보이지 않아요.</b></td></tr>
+          <tr><th>문제 재현 순서</th><td><input class="ws-in" type="text" placeholder="예: 방향키나 이동 조작부로 우주선을 오른쪽 끝까지 계속 밀어 화면 밖으로 사라지는지 확인해요."></td></tr>
+          <tr><th>수정 요청 핵심</th><td><input class="ws-in" type="text" placeholder="예: 우주선 위치가 게임 화면 안에서만 움직이도록 가장자리 한계를 정해 줘. 기존 화면 모양은 유지해 줘."></td></tr>
+          <tr><th>수정 후 확인</th><td>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>상하좌우 끝까지 밀어도 우주선이 화면 밖으로 나가지 않나요?</span>
+              <span class="ox-box" style="width:auto"><label><input type="checkbox"> ○ 해결됨</label><label><input type="checkbox"> ✕ 다시 고치기</label></span>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+
+      <!-- 3교시 게임 개선하기 -->
+      <section class="sec-box soft">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">3</span><h2>게임 개선하고 기능 확인하기</h2></div>
+          <span class="period-chip">3교시 · 앱 개선 요청</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">새로 더한 기능</th><td>움직이는 우주선 뒤에서 <b>별이 아래로 흐르는 우주 배경</b>을 더하고, 게임이 느려지지 않게 별 개수를 알맞게 정해요.</td></tr>
+          <tr><th>필요한 까닭</th><td><input class="ws-in" type="text" placeholder="예: 별이 아래로 흐르면 우주선이 앞으로 힘차게 날아가는 느낌이 나서 더 실감 나기 때문이에요."></td></tr>
+          <tr><th>직접 확인 결과</th><td>
+            <div class="ox-box">
+              <span>별이 우주선 뒤에서 자연스럽게 흐르나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+              <span style="margin-left:8px">우주선 이동·기울기도 그대로 잘 되나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 01차시 앞면 (1~3교시 핵심 탐구)</span>
+      <b>뒷면에서 점검표·추가 실험과 최종 탐구 노트를 완성해요 ➔</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 1차시 뒷면 ==================== -->
+  <article class="sheet">
+    <div>
+      <header class="rp-head compact-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>01</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">첫 게임 배포 & 최종 정리</span>
+            <h1>출격 준비 <small>| 뒷면 · 심화 점검 & 탐구 노트</small></h1>
+          </div>
+        </div>
+        <div class="stepper head-stepper">
+          <div class="step-pill"><i>1</i>요청문</div>
+          <div class="step-pill"><i>2</i>오류수정</div>
+          <div class="step-pill"><i>3</i>게임개선</div>
+          <div class="step-pill on"><i>4</i>배포점검</div>
+          <div class="step-pill on"><i>5</i>탐구노트</div>
+        </div>
+      </header>
+
+      <!-- AI Canvas 첫 배포 & 추가 아이디어 실험 -->
+      <section class="sec-box soft">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">4</span><h2>[AI Canvas 첫 배포] 노드 연결 흐름과 꾸미기 실험</h2></div>
+          <span class="period-chip">1·3교시 · 게임 주소 만들기</span>
+        </div>
+        <div class="node-chain cols-3">
+          <div class="node-card"><b>1. 페이지 (샌드박스 넣기)</b><small>AI가 만든 스타레이드<br>게임 코드를 넣어요</small></div>
+          <div class="node-card"><b>2. 애플리케이션</b><small>게임 페이지를 하나의<br>앱으로 묶어 연결해요</small></div>
+          <div class="node-card"><b>3. 배포하기</b><small>누구나 열어 볼 수 있는<br>공유 주소를 만들어요</small></div>
+        </div>
+        <div class="chk-grid">
+          <label><input type="checkbox"> 페이지(샌드박스 넣기) 노드에 코드를 넣었어요</label>
+          <label><input type="checkbox"> 애플리케이션 노드에 연결했어요</label>
+          <label><input type="checkbox"> 배포하기 노드로 주소를 받았어요</label>
+          <label><input type="checkbox"> PC와 휴대폰에서 열어 우주선이 움직이는지 봤어요</label>
+        </div>
+        <table class="ws-tbl" style="margin-top:5px">
+          <tr>
+            <th style="width:130px">더 해 본 꾸미기 실험</th>
+            <td><input class="ws-in" type="text" placeholder="예: 우주선 색을 내 마음대로 바꾸기 / 게임 화면 테두리를 네온 빛으로 꾸미기"></td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- 스타레이드 최종 탐구 노트 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">5</span><h2>스타레이드 최종 탐구 노트 (오늘 직접 해 본 결과를 기록해요)</h2></div>
+          <span class="period-chip">3교시 · 핵심 결과물</span>
+        </div>
+        <div class="report-5">
+          <div class="r5-row">
+            <div class="r5-label"><i>1</i>오늘 내가 만든 것</div>
+            <div class="r5-field"><textarea placeholder="오늘 내가 만든 것은 무엇인가요? 한 문장으로 정리해 보세요."></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>2</i>가장 잘 통한 요청</div>
+            <div class="r5-field"><textarea placeholder="AI에게 한 요청 중 가장 잘 통한 문장은 무엇인가요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>3</i>찾은 문제와 해결</div>
+            <div class="r5-field"><textarea placeholder="어떤 문제를 찾았고, 기대와 실제를 나누어 어떻게 고쳤나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>4</i>내가 더한 개선</div>
+            <div class="r5-field"><textarea placeholder="내가 더한 개선은 무엇이고 왜 필요한가요? 기존 기능도 잘 작동했나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>5</i>친구에게 알릴 점</div>
+            <div class="r5-field"><textarea placeholder="친구에게 알려 주고 싶은 점이나 다음에 더 바꾸고 싶은 점은 무엇인가요?"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 스스로 피드백 -->
+      <section class="self-fb">
+        <div class="fb-grade">
+          <span>🌟 오늘 나의 탐구 결과:</span>
+          <label><input type="checkbox"> 😄 아주 잘했어요</label>
+          <label><input type="checkbox"> 🙂 잘했어요</label>
+          <label><input type="checkbox"> 🤔 조금 아쉬워요</label>
+        </div>
+        <div class="fb-checks">
+          <label><input type="checkbox"> 화면 칸(보이는 것)과 기능 칸(움직이는 법)을 나누어 썼어요.</label>
+          <label><input type="checkbox"> 우주선이 가장자리 밖으로 나가지 않는지 끝까지 밀어 확인했어요.</label>
+          <label><input type="checkbox"> 배포 주소를 공유할 때 이름 등 개인정보를 넣지 않았어요.</label>
+        </div>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 01차시 뒷면 (심화 점검 & 최종 탐구 노트)</span>
+      <b>초등 바이브코딩 · 스타레이드 제작 프로젝트</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 2차시 앞면 ==================== -->
+  <article class="sheet" id="chasi2">
+    <div>
+      <header class="rp-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>02</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">AI 탐구 보고서 · 스타레이드 제작 2/8 · 발사체 · 사라짐 · 상태 표시</span>
+            <h1>발사와 점수판 <small>| AI 요청문 · 오류 수정 · 게임 개선</small></h1>
+          </div>
+        </div>
+        <div class="student-meta">
+          <div><span>이름</span><input type="text" placeholder="별명 또는 이름"></div>
+          <div><span>날짜</span><input type="text" placeholder="2026.   .   ."></div>
+        </div>
+      </header>
+
+      <div class="stepper">
+        <div class="step-pill on"><i>1</i>AI 요청문 쓰기</div>
+        <div class="step-pill on"><i>2</i>오류 찾고 고치기</div>
+        <div class="step-pill on"><i>3</i>게임 개선하기</div>
+        <div class="step-pill"><i>4</i>배포·심화 점검</div>
+        <div class="step-pill"><i>5</i>최종 탐구노트</div>
+      </div>
+
+      <div class="q-banner">
+        <span class="q-tag">오늘의 탐구 질문</span>
+        <p>발사체가 나가고 화면 위에서 사라지며, 점수와 웨이브가 보이게 하려면 무엇이 필요할까요?</p>
+      </div>
+
+      <!-- 1교시 AI 요청문 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">1</span><h2>영상 보며 AI 요청문 핵심 채우기</h2></div>
+          <span class="period-chip">1교시 · AI 요청문 작성</span>
+        </div>
+        <div class="hint-chip">💡 보기: <b>SCORE 000000</b> &nbsp;|&nbsp; <b>SHIPS ♥ ♥ ♥</b> &nbsp;|&nbsp; <b>일정한 간격</b> &nbsp;|&nbsp; <b>사라지게</b> &nbsp;|&nbsp; <b>일시정지</b></div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">요청문 칸</th><th>영상 속 핵심 내용 (빈칸을 채워 완성해요)</th></tr>
+          <tr><th>배경 · 목적</th><td>앞 차시 우주선에 발사 기능과 오른쪽 상태 칸(점수·웨이브·목숨·무기), 멈춤 기능을 더해 적을 맞힐 준비를 해요.</td></tr>
+          <tr><th>만들어야 할 화면</th><td>큰 FIRE 버튼, 위로 나가는 발사체, 상태 칸 초기값(<input class="blank-line" type="text">, WAVE 01, <input class="blank-line" type="text">, WEAPON LV 1), 일시정지 글자</td></tr>
+          <tr><th>기능과 순서</th><td>FIRE나 스페이스바를 꾹 누르면 <input class="blank-line" type="text">으로 계속 발사되고, 발사체가 화면 위로 나가면 <input class="blank-line" type="text"> 해요.</td></tr>
+          <tr><th>지켜야 할 점 · 확인</th><td>발사체가 쌓여 느려지지 않게 하고, <input class="blank-line" type="text"> 중에는 우주선·발사체·소리가 모두 멈췄다가 다시 누르면 이어지게 해요.</td></tr>
+        </table>
+      </section>
+
+      <!-- 2교시 오류 찾고 고치기 -->
+      <section class="sec-box bug">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">2</span><h2>직접 플레이하고 오류 찾고 고치기 (디버깅 실험)</h2></div>
+          <span class="period-chip">2교시 · 오류 찾고 고치기</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">기대한 동작</th><td>FIRE 버튼을 꾹 눌러 계속 쏘아도 <b>게임이 처음처럼 부드럽게 움직여야</b> 해요.</td></tr>
+          <tr><th>실제 동작</th><td>발사체를 많이 쏠수록 보이지 않는 발사체가 쌓여 <b>점점 게임이 느려져요.</b></td></tr>
+          <tr><th>문제 재현 순서</th><td><input class="ws-in" type="text" placeholder="예: FIRE 버튼이나 스페이스바를 10초 동안 계속 꾹 눌러 게임이 점점 느려지는지 확인해요."></td></tr>
+          <tr><th>수정 요청 핵심</th><td><input class="ws-in" type="text" placeholder="예: 화면 위로 나간 발사체는 목록에서 바로 지워 줘. 우주선 이동과 점수판 모양은 그대로 유지해 줘."></td></tr>
+          <tr><th>수정 후 확인</th><td>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>10초 동안 계속 발사해도 느려지지 않고 부드러운가요?</span>
+              <span class="ox-box" style="width:auto"><label><input type="checkbox"> ○ 해결됨</label><label><input type="checkbox"> ✕ 다시 고치기</label></span>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+
+      <!-- 3교시 게임 개선하기 -->
+      <section class="sec-box soft">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">3</span><h2>게임 개선하고 기능 확인하기</h2></div>
+          <span class="period-chip">3교시 · 앱 개선 요청</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">새로 더한 기능</th><td>발사할 때마다 <b>짧은 효과음</b>이 나게 하고, 소리가 너무 크거나 길지 않으며 <b>일시정지 중에는 나지 않게</b> 해요.</td></tr>
+          <tr><th>필요한 까닭</th><td><input class="ws-in" type="text" placeholder="예: 발사했다는 느낌이 눈뿐만 아니라 소리로도 전해져서 훨씬 경쾌하고 재미있기 때문이에요."></td></tr>
+          <tr><th>직접 확인 결과</th><td>
+            <div class="ox-box">
+              <span>발사할 때 짧은 효과음이 잘 나나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+              <span style="margin-left:8px">일시정지 중에는 소리가 멈추나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 02차시 앞면 (1~3교시 핵심 탐구)</span>
+      <b>뒷면에서 점검표·추가 실험과 최종 탐구 노트를 완성해요 ➔</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 2차시 뒷면 ==================== -->
+  <article class="sheet">
+    <div>
+      <header class="rp-head compact-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>02</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">발사·일시정지 점검 & 최종 정리</span>
+            <h1>발사와 점수판 <small>| 뒷면 · 심화 점검 & 탐구 노트</small></h1>
+          </div>
+        </div>
+        <div class="stepper head-stepper">
+          <div class="step-pill"><i>1</i>요청문</div>
+          <div class="step-pill"><i>2</i>오류수정</div>
+          <div class="step-pill"><i>3</i>게임개선</div>
+          <div class="step-pill on"><i>4</i>심화점검</div>
+          <div class="step-pill on"><i>5</i>탐구노트</div>
+        </div>
+      </header>
+
+      <!-- 발사 문제 점검 & 추가 개선 실험 -->
+      <section class="sec-box soft">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">4</span><h2>[발사·일시정지 점검표] 자주 생기는 문제 확인 & 추가 실험</h2></div>
+          <span class="period-chip">2·3교시 · 작동 확인 & 재배포</span>
+        </div>
+        <div class="chk-grid">
+          <label><input type="checkbox"> FIRE를 10초 동안 눌러도 화면 밖 발사체가 지워져 안 느려져요</label>
+          <label><input type="checkbox"> FIRE를 꾹 눌러도 한꺼번에 뭉치지 않고 일정한 간격으로 나가요</label>
+          <label><input type="checkbox"> 일시정지를 누르면 우주선과 발사체가 모두 멈추고 다시 이어져요</label>
+          <label><input type="checkbox"> 고친 코드를 페이지(샌드박스 넣기)에 넣고 다시 배포했어요</label>
+        </div>
+        <table class="ws-tbl" style="margin-top:5px">
+          <tr>
+            <th style="width:130px">다른 개선 아이디어 선택</th>
+            <td>
+              <div class="ox-box" style="justify-content:flex-start;gap:12px">
+                <label><input type="checkbox"> 발사체 색깔 바꾸기</label>
+                <label><input type="checkbox"> 점수 오를 때 숫자 반짝이기</label>
+                <label><input type="checkbox"> 일시정지 글자 멋지게 꾸미기</label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th>내가 요청한 문장·결과</th>
+            <td><input class="ws-in" type="text" placeholder="내가 추가로 바꾼 모양이나 소리 기능과 플레이해 본 결과를 짧게 적어 보세요."></td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- 스타레이드 최종 탐구 노트 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">5</span><h2>스타레이드 최종 탐구 노트 (오늘 직접 해 본 결과를 기록해요)</h2></div>
+          <span class="period-chip">3교시 · 핵심 결과물</span>
+        </div>
+        <div class="report-5">
+          <div class="r5-row">
+            <div class="r5-label"><i>1</i>오늘 내가 만든 것</div>
+            <div class="r5-field"><textarea placeholder="오늘 내가 만든 것은 무엇인가요? 한 문장으로 정리해 보세요."></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>2</i>가장 잘 통한 요청</div>
+            <div class="r5-field"><textarea placeholder="AI에게 한 요청 중 가장 잘 통한 문장은 무엇인가요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>3</i>찾은 문제와 해결</div>
+            <div class="r5-field"><textarea placeholder="어떤 문제를 찾았고, 기대와 실제를 나누어 어떻게 고쳤나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>4</i>내가 더한 개선</div>
+            <div class="r5-field"><textarea placeholder="내가 더한 개선은 무엇이고 왜 필요한가요? 기존 기능도 잘 작동했나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>5</i>친구에게 알릴 점</div>
+            <div class="r5-field"><textarea placeholder="친구에게 알려 주고 싶은 점이나 다음에 더 바꾸고 싶은 점은 무엇인가요?"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 스스로 피드백 -->
+      <section class="self-fb">
+        <div class="fb-grade">
+          <span>🌟 오늘 나의 탐구 결과:</span>
+          <label><input type="checkbox"> 😄 아주 잘했어요</label>
+          <label><input type="checkbox"> 🙂 잘했어요</label>
+          <label><input type="checkbox"> 🤔 조금 아쉬워요</label>
+        </div>
+        <div class="fb-checks">
+          <label><input type="checkbox"> 상태 칸 처음 값(SCORE 000000 등)을 정확히 적었어요.</label>
+          <label><input type="checkbox"> 화면 밖으로 나간 발사체를 지워 느려짐을 막았어요.</label>
+          <label><input type="checkbox"> 1차시 이동 기능과 2차시 발사 기능이 모두 잘 돼요.</label>
+        </div>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 02차시 뒷면 (심화 점검 & 최종 탐구 노트)</span>
+      <b>초등 바이브코딩 · 스타레이드 제작 프로젝트</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 3차시 앞면 ==================== -->
+  <article class="sheet" id="chasi3">
+    <div>
+      <header class="rp-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>03</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">AI 탐구 보고서 · 스타레이드 제작 3/8 · 적 종류 · 체력 · 목숨</span>
+            <h1>적 출현과 목숨 <small>| AI 요청문 · 오류 수정 · 게임 개선</small></h1>
+          </div>
+        </div>
+        <div class="student-meta">
+          <div><span>이름</span><input type="text" placeholder="별명 또는 이름"></div>
+          <div><span>날짜</span><input type="text" placeholder="2026.   .   ."></div>
+        </div>
+      </header>
+
+      <!-- 1·2차시 복습 미니 퀴즈 -->
+      <div class="mini-quiz">
+        <b>🧠 1·2차시 되돌아보기 복습 퀴즈!</b>
+        <div class="mq-row">
+          <span>Q1. 화면에 보이는 배치를 적는 칸은 <input class="blank-line" type="text" style="min-width:100px">이고, 오래 쏠 때 느려지는 까닭은 화면 밖 발사체를 <input class="blank-line" type="text" style="min-width:70px"> 않았기 때문이에요.</span>
+          <span>(보기: <b>만들어야 할 화면</b> / <b>지우지</b>)</span>
+        </div>
+      </div>
+
+      <div class="q-banner">
+        <span class="q-tag">오늘의 탐구 질문</span>
+        <p>크기가 다른 적의 체력을 따로 관리하고, 목숨이 줄면 게임이 끝나게 하려면 어떻게 할까요?</p>
+      </div>
+
+      <!-- 1교시 AI 요청문 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">1</span><h2>영상 보며 AI 요청문 핵심 채우기</h2></div>
+          <span class="period-chip">1교시 · AI 요청문 작성</span>
+        </div>
+        <div class="hint-chip">💡 보기: <b>2 · 3 · 4</b> &nbsp;|&nbsp; <b>위쪽</b> &nbsp;|&nbsp; <b>게임오버</b> &nbsp;|&nbsp; <b>잠깐 다시 맞지</b></div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">요청문 칸</th><th>영상 속 핵심 내용 (빈칸을 채워 완성해요)</th></tr>
+          <tr><th>배경 · 목적</th><td>크기가 다른 3종류 적과 목숨 세 개(♥ ♥ ♥) 규칙을 더해 적을 물리치고 공격을 피하는 진짜 슈팅 게임을 만들어요.</td></tr>
+          <tr><th>만들어야 할 화면</th><td>화면 위쪽에 줄지어 선 소형·중형·대형 적, 내 발사체와 모양이 다른 적 발사체, 남은 목숨 ♥, <input class="blank-line" type="text"> 화면과 다시 시작 버튼</td></tr>
+          <tr><th>기능과 순서</th><td>소형·중형·대형 적의 체력을 각각 <input class="blank-line" type="text">로 나누어 맞을 때마다 1씩 줄이고, 화면 아래로 내려간 적은 사라지지 않고 <input class="blank-line" type="text">에서 다시 돌아와요.</td></tr>
+          <tr><th>지켜야 할 점 · 확인</th><td>적 발사체는 피할 수 있게 천천히 날아오고, 한 번 맞은 직후에는 <input class="blank-line" type="text"> 않게 안전 시간을 줘요.</td></tr>
+        </table>
+      </section>
+
+      <!-- 2교시 오류 찾고 고치기 -->
+      <section class="sec-box bug">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">2</span><h2>직접 플레이하고 오류 찾고 고치기 (디버깅 실험)</h2></div>
+          <span class="period-chip">2교시 · 오류 찾고 고치기</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">기대한 동작</th><td><b>소형 적은 2번, 중형은 3번, 대형 적은 4번</b> 맞아야 터져야 해요.</td></tr>
+          <tr><th>실제 동작</th><td>크기와 상관없이 <b>모든 적이 발사체에 한 번만 맞아도 바로 터져 버려요.</b></td></tr>
+          <tr><th>문제 재현 순서</th><td><input class="ws-in" type="text" placeholder="예: 게임을 시작해 소형 적과 대형 적을 각각 한 번씩만 맞혀 보고 바로 터지는지 비교해 확인해요."></td></tr>
+          <tr><th>수정 요청 핵심</th><td><input class="ws-in" type="text" placeholder="예: 적 종류마다 체력(2, 3, 4)을 따로 저장하고 맞을 때 1씩 줄여 0이 되면 터지게 고쳐 줘. 기존 기능은 유지해 줘."></td></tr>
+          <tr><th>수정 후 확인</th><td>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>소형 2번, 중형 3번, 대형 4번 맞혔을 때 알맞게 터지나요?</span>
+              <span class="ox-box" style="width:auto"><label><input type="checkbox"> ○ 해결됨</label><label><input type="checkbox"> ✕ 다시 고치기</label></span>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+
+      <!-- 3교시 게임 개선하기 -->
+      <section class="sec-box soft">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">3</span><h2>게임 개선하고 기능 확인하기</h2></div>
+          <span class="period-chip">3교시 · 앱 개선 요청</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">새로 더한 기능</th><td>적이 터지는 자리에 <b>적의 색을 살린 짧은 폭발 효과</b>가 나타났다가 사라지게 해요(다른 적이나 발사체를 가리지 않게).</td></tr>
+          <tr><th>필요한 까닭</th><td><input class="ws-in" type="text" placeholder="예: 적을 물리쳤다는 타격감이 눈에 잘 보여서 훨씬 신나고 통쾌하기 때문이에요."></td></tr>
+          <tr><th>직접 확인 결과</th><td>
+            <div class="ox-box">
+              <span>적이 터질 때 폭발 효과가 잘 보이나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+              <span style="margin-left:8px">폭발이 다른 적·발사체를 가리지 않나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 03차시 앞면 (1~3교시 핵심 탐구)</span>
+      <b>뒷면에서 점검표·추가 실험과 최종 탐구 노트를 완성해요 ➔</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 3차시 뒷면 ==================== -->
+  <article class="sheet">
+    <div>
+      <header class="rp-head compact-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>03</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">적 종류별 체력 검증 & 최종 정리</span>
+            <h1>적 출현과 목숨 <small>| 뒷면 · 심화 점검 & 탐구 노트</small></h1>
+          </div>
+        </div>
+        <div class="stepper head-stepper">
+          <div class="step-pill"><i>1</i>요청문</div>
+          <div class="step-pill"><i>2</i>오류수정</div>
+          <div class="step-pill"><i>3</i>게임개선</div>
+          <div class="step-pill on"><i>4</i>체력점검</div>
+          <div class="step-pill on"><i>5</i>탐구노트</div>
+        </div>
+      </header>
+
+      <!-- 적 3종류 체력·점수 설계표 & 밸런스 실험 -->
+      <section class="sec-box soft">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">4</span><h2>[적 3종류 & 목숨 점검표] 체력·복귀·안전 시간 직접 확인하기</h2></div>
+          <span class="period-chip">2·3교시 · 규칙 실험실</span>
+        </div>
+        <table class="ws-tbl">
+          <tr>
+            <th>적 종류</th>
+            <th>정해진 체력</th>
+            <th>특징과 점수 규칙</th>
+            <th>직접 맞혀 본 확인 결과</th>
+          </tr>
+          <tr>
+            <th>소형 적</th>
+            <td style="text-align:center"><b>체력 2</b></td>
+            <td>가장 작고 빠름 · 기본 점수</td>
+            <td style="text-align:center"><label style="cursor:pointer"><input type="checkbox"> 2번 맞아 터짐 확인</label></td>
+          </tr>
+          <tr>
+            <th>중형 적</th>
+            <td style="text-align:center"><b>체력 3</b></td>
+            <td>중간 크기 · 소형보다 높은 점수</td>
+            <td style="text-align:center"><label style="cursor:pointer"><input type="checkbox"> 3번 맞아 터짐 확인</label></td>
+          </tr>
+          <tr>
+            <th>대형 적</th>
+            <td style="text-align:center"><b>체력 4</b></td>
+            <td>가장 큼 · 가장 높은 점수</td>
+            <td style="text-align:center"><label style="cursor:pointer"><input type="checkbox"> 4번 맞아 터짐 확인</label></td>
+          </tr>
+          <tr>
+            <th>목숨 · 복귀</th>
+            <td colspan="3">
+              <div class="ox-box" style="justify-content:flex-start;gap:12px">
+                <label><input type="checkbox"> 아래로 내려간 적이 위쪽에서 다시 돌아와요</label>
+                <label><input type="checkbox"> 맞은 직후 잠깐 다시 맞지 않아요</label>
+                <label><input type="checkbox"> ♥ 0개 시 게임오버·재시작 돼요</label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th>추가 개선 실험</th>
+            <td colspan="3"><input class="ws-in" type="text" placeholder="예: 적 종류별로 색 다르게 하기 / 웨이브가 오를수록 적 늘리기 / 크기별 점수 다르게 주기"></td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- 스타레이드 최종 탐구 노트 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">5</span><h2>스타레이드 최종 탐구 노트 (오늘 직접 해 본 결과를 기록해요)</h2></div>
+          <span class="period-chip">3교시 · 핵심 결과물</span>
+        </div>
+        <div class="report-5">
+          <div class="r5-row">
+            <div class="r5-label"><i>1</i>오늘 내가 만든 것</div>
+            <div class="r5-field"><textarea placeholder="오늘 내가 만든 것은 무엇인가요? 한 문장으로 정리해 보세요."></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>2</i>가장 잘 통한 요청</div>
+            <div class="r5-field"><textarea placeholder="AI에게 한 요청 중 가장 잘 통한 문장은 무엇인가요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>3</i>찾은 문제와 해결</div>
+            <div class="r5-field"><textarea placeholder="어떤 문제를 찾았고, 기대와 실제를 나누어 어떻게 고쳤나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>4</i>내가 더한 개선</div>
+            <div class="r5-field"><textarea placeholder="내가 더한 개선은 무엇이고 왜 필요한가요? 기존 기능도 잘 작동했나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>5</i>친구에게 알릴 점</div>
+            <div class="r5-field"><textarea placeholder="친구에게 알려 주고 싶은 점이나 다음에 더 바꾸고 싶은 점은 무엇인가요?"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 스스로 피드백 -->
+      <section class="self-fb">
+        <div class="fb-grade">
+          <span>🌟 오늘 나의 탐구 결과:</span>
+          <label><input type="checkbox"> 😄 아주 잘했어요</label>
+          <label><input type="checkbox"> 🙂 잘했어요</label>
+          <label><input type="checkbox"> 🤔 조금 아쉬워요</label>
+        </div>
+        <div class="fb-checks">
+          <label><input type="checkbox"> 소형·중형·대형 적의 체력을 각각 따로 저장해 확인했어요.</label>
+          <label><input type="checkbox"> 맞은 직후 연속으로 목숨이 깎이지 않게 안전 시간을 두었어요.</label>
+          <label><input type="checkbox"> 다시 시작을 누르면 점수·목숨·웨이브가 처음 값으로 돌아가요.</label>
+        </div>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 03차시 뒷면 (심화 점검 & 최종 탐구 노트)</span>
+      <b>초등 바이브코딩 · 스타레이드 제작 프로젝트</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 4차시 앞면 ==================== -->
+  <article class="sheet" id="chasi4">
+    <div>
+      <header class="rp-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>04</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">AI 탐구 보고서 · 스타레이드 제작 4/8 · 무기 단계 · 아이템 · 최대값</span>
+            <h1>무기와 보호막 <small>| AI 요청문 · 오류 수정 · 게임 개선</small></h1>
+          </div>
+        </div>
+        <div class="student-meta">
+          <div><span>이름</span><input type="text" placeholder="별명 또는 이름"></div>
+          <div><span>날짜</span><input type="text" placeholder="2026.   .   ."></div>
+        </div>
+      </header>
+
+      <div class="stepper">
+        <div class="step-pill on"><i>1</i>AI 요청문 쓰기</div>
+        <div class="step-pill on"><i>2</i>오류 찾고 고치기</div>
+        <div class="step-pill on"><i>3</i>게임 개선하기</div>
+        <div class="step-pill"><i>4</i>배포·심화 점검</div>
+        <div class="step-pill"><i>5</i>최종 탐구노트</div>
+      </div>
+
+      <div class="q-banner">
+        <span class="q-tag">오늘의 탐구 질문</span>
+        <p>무기가 단계별로 강해지고 보호막이 최대 3개까지만 모이게 하려면 어떤 규칙이 필요할까요?</p>
+      </div>
+
+      <!-- 1교시 AI 요청문 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">1</span><h2>영상 보며 AI 요청문 핵심 채우기</h2></div>
+          <span class="period-chip">1교시 · AI 요청문 작성</span>
+        </div>
+        <div class="hint-chip">💡 보기: <b>4단계</b> &nbsp;|&nbsp; <b>유도 발사체</b> &nbsp;|&nbsp; <b>3의 배수</b> &nbsp;|&nbsp; <b>최대 3개</b> &nbsp;|&nbsp; <b>한 칸만</b></div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">요청문 칸</th><th>영상 속 핵심 내용 (빈칸을 채워 완성해요)</th></tr>
+          <tr><th>배경 · 목적</th><td>적을 물리칠수록 강해지는 무기 업그레이드와 위험할 때 공격을 막아 주는 보호막 규칙을 더해 성장하는 재미를 만들어요.</td></tr>
+          <tr><th>만들어야 할 화면</th><td>WEAPON 칸(LV와 S1~S4), SHIPS 옆 보호막(◈과 숫자), 서로 다른 모양의 업그레이드·보호막 아이템, 1~6발 발사체와 보호막 효과</td></tr>
+          <tr><th>기능과 순서</th><td>무기는 <input class="blank-line" type="text">(각 3칸씩 총 12칸)로 강해지며 3~4단계는 가까운 적을 따라가는 <input class="blank-line" type="text">예요. <input class="blank-line" type="text"> 웨이브 세 번째 적을 물리치면 보호막이 떨어져요.</td></tr>
+          <tr><th>지켜야 할 점 · 확인</th><td>보호막은 <input class="blank-line" type="text">까지만 모이고(3개일 때 먹으면 +100점), 적에게 맞으면 무기가 <input class="blank-line" type="text"> 약해져요.</td></tr>
+        </table>
+      </section>
+
+      <!-- 2교시 오류 찾고 고치기 -->
+      <section class="sec-box bug">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">2</span><h2>직접 플레이하고 오류 찾고 고치기 (디버깅 실험)</h2></div>
+          <span class="period-chip">2교시 · 오류 찾고 고치기</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">기대한 동작</th><td>보호막이 없을 때 적에게 맞으면 <b>무기가 한 칸만 약해져야</b> 해요.</td></tr>
+          <tr><th>실제 동작</th><td>열심히 모은 무기가 한 번 맞았더니 <b>맨 처음 1단계 첫 칸으로 한꺼번에 떨어져요.</b></td></tr>
+          <tr><th>문제 재현 순서</th><td><input class="ws-in" type="text" placeholder="예: 업그레이드 아이템을 먹어 무기를 몇 칸 강하게 만든 뒤, 적에게 한 번 맞고 WEAPON 칸을 확인해요."></td></tr>
+          <tr><th>수정 요청 핵심</th><td><input class="ws-in" type="text" placeholder="예: 맞았을 때 무기 단계가 한 칸만 내려가고 가장 낮은 단계 아래로는 안 내려가게 고쳐 줘. 기존 기능은 유지해 줘."></td></tr>
+          <tr><th>수정 후 확인</th><td>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>적에게 맞았을 때 무기가 정확히 한 칸만 내려가나요?</span>
+              <span class="ox-box" style="width:auto"><label><input type="checkbox"> ○ 해결됨</label><label><input type="checkbox"> ✕ 다시 고치기</label></span>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+
+      <!-- 3교시 게임 개선하기 -->
+      <section class="sec-box soft">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">3</span><h2>게임 개선하고 기능 확인하기</h2></div>
+          <span class="period-chip">3교시 · 앱 개선 요청</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">새로 더한 기능</th><td>보호막을 <b>정이십면체 모양의 전기 효과</b>로 그리고, <b>보호막 개수에 따라 투명도</b>가 달라지게 해요(우주선을 가리지 않게).</td></tr>
+          <tr><th>필요한 까닭</th><td><input class="ws-in" type="text" placeholder="예: 게임 화면만 보고도 내 보호막이 몇 개 남았는지 눈으로 바로 알 수 있어서 편리하기 때문이에요."></td></tr>
+          <tr><th>직접 확인 결과</th><td>
+            <div class="ox-box">
+              <span>보호막 개수마다 전기 효과가 다르게 보이나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+              <span style="margin-left:8px">투명해서 내 우주선도 잘 보이나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 04차시 앞면 (1~3교시 핵심 탐구)</span>
+      <b>뒷면에서 점검표·추가 실험과 최종 탐구 노트를 완성해요 ➔</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 4차시 뒷면 ==================== -->
+  <article class="sheet">
+    <div>
+      <header class="rp-head compact-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>04</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">무기 12칸 & 보호막 최대값 검증</span>
+            <h1>무기와 보호막 <small>| 뒷면 · 심화 점검 & 탐구 노트</small></h1>
+          </div>
+        </div>
+        <div class="stepper head-stepper">
+          <div class="step-pill"><i>1</i>요청문</div>
+          <div class="step-pill"><i>2</i>오류수정</div>
+          <div class="step-pill"><i>3</i>게임개선</div>
+          <div class="step-pill on"><i>4</i>무기점검</div>
+          <div class="step-pill on"><i>5</i>탐구노트</div>
+        </div>
+      </header>
+
+      <!-- 무기 12칸 설계표 & 보호막 최대값 확인 -->
+      <section class="sec-box soft">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">4</span><h2>[무기 12칸(4단계×3칸) & 보호막 점검표] 단계별 규칙 확인하기</h2></div>
+          <span class="period-chip">1~3교시 · 성장·방어 규칙</span>
+        </div>
+        <table class="ws-tbl">
+          <tr>
+            <th>무기 단계</th>
+            <th>1단계 (S1)</th>
+            <th>2단계 (S2)</th>
+            <th>3단계 (S3)</th>
+            <th>4단계 (S4 · 최고)</th>
+          </tr>
+          <tr style="text-align:center">
+            <th>발사체 수 · 특징</th>
+            <td><b>1 · 2 · 3발</b><br><small>곧게 나가는 직선탄</small></td>
+            <td><b>2 · 3 · 4발</b><br><small>곧게 나가는 직선탄</small></td>
+            <td><b>3 · 4 · 5발</b><br><small>적을 따라가는 유도탄</small></td>
+            <td><b>4 · 5 · 6발</b><br><small>강력한 유도탄(초과 시 +100점)</small></td>
+          </tr>
+        </table>
+        <div class="chk-grid" style="margin-top:5px">
+          <label><input type="checkbox"> 3단계부터 발사체가 가까운 적을 따라가요</label>
+          <label><input type="checkbox"> 보호막이 공격을 막으면 목숨·무기가 안 줄어요</label>
+          <label><input type="checkbox"> 보호막 3개일 때 또 먹으면 4개가 안 되고 +100점!</label>
+          <label><input type="checkbox"> 최고 무기 단계에서 아이템을 먹으면 +100점!</label>
+        </div>
+        <table class="ws-tbl" style="margin-top:4px">
+          <tr>
+            <th style="width:130px">더 해 본 개선 실험</th>
+            <td><input class="ws-in" type="text" placeholder="예: 유도 발사체 속도 조절하기 / 무기 강해질 때 알림 소리 넣기 / 무적 반짝임 표시 넣기"></td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- 스타레이드 최종 탐구 노트 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">5</span><h2>스타레이드 최종 탐구 노트 (오늘 직접 해 본 결과를 기록해요)</h2></div>
+          <span class="period-chip">3교시 · 핵심 결과물</span>
+        </div>
+        <div class="report-5">
+          <div class="r5-row">
+            <div class="r5-label"><i>1</i>오늘 내가 만든 것</div>
+            <div class="r5-field"><textarea placeholder="오늘 내가 만든 것은 무엇인가요? 한 문장으로 정리해 보세요."></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>2</i>가장 잘 통한 요청</div>
+            <div class="r5-field"><textarea placeholder="AI에게 한 요청 중 가장 잘 통한 문장은 무엇인가요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>3</i>찾은 문제와 해결</div>
+            <div class="r5-field"><textarea placeholder="어떤 문제를 찾았고, 기대와 실제를 나누어 어떻게 고쳤나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>4</i>내가 더한 개선</div>
+            <div class="r5-field"><textarea placeholder="내가 더한 개선은 무엇이고 왜 필요한가요? 기존 기능도 잘 작동했나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>5</i>친구에게 알릴 점</div>
+            <div class="r5-field"><textarea placeholder="친구에게 알려 주고 싶은 점이나 다음에 더 바꾸고 싶은 점은 무엇인가요?"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 스스로 피드백 -->
+      <section class="self-fb">
+        <div class="fb-grade">
+          <span>🌟 오늘 나의 탐구 결과:</span>
+          <label><input type="checkbox"> 😄 아주 잘했어요</label>
+          <label><input type="checkbox"> 🙂 잘했어요</label>
+          <label><input type="checkbox"> 🤔 조금 아쉬워요</label>
+        </div>
+        <div class="fb-checks">
+          <label><input type="checkbox"> 무기의 가장 낮은 단계와 가장 높은 단계 한계를 지켰어요.</label>
+          <label><input type="checkbox"> 보호막 최대값(3개)과 초과 보너스(100점)를 확인했어요.</label>
+          <label><input type="checkbox"> 수정한 뒤 페이지(샌드박스 넣기)에서 다시 배포했어요.</label>
+        </div>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 04차시 뒷면 (심화 점검 & 최종 탐구 노트)</span>
+      <b>초등 바이브코딩 · 스타레이드 제작 프로젝트</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 5차시 앞면 (보스전 · 게임 테마) ==================== -->
+  <article class="sheet game-theme" id="chasi5">
+    <div>
+      <header class="rp-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>05</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">AI 탐구 보고서 · 스타레이드 제작 5/8 · 보스 패턴 · 체력 막대 · 보상</span>
+            <h1>보스전과 보상 <small>| AI 요청문 · 오류 수정 · 게임 개선</small></h1>
+          </div>
+        </div>
+        <div class="student-meta">
+          <div><span>이름</span><input type="text" placeholder="별명 또는 이름"></div>
+          <div><span>날짜</span><input type="text" placeholder="2026.   .   ."></div>
+        </div>
+      </header>
+
+      <!-- 3·4차시 복습 미니 퀴즈 -->
+      <div class="mini-quiz">
+        <b>🧠 3·4차시 되돌아보기 복습 퀴즈!</b>
+        <div class="mq-row">
+          <span>Q1. 체력이 4인 대형 적은 <input class="blank-line" type="text" style="min-width:65px"> 맞혀야 터지고, 보호막이 3개일 때 보호막 아이템을 또 먹으면 <input class="blank-line" type="text" style="min-width:75px">을 얻어요.</span>
+          <span>(보기: <b>4번</b> / <b>100점</b>)</span>
+        </div>
+      </div>
+
+      <div class="q-banner">
+        <span class="q-tag">오늘의 탐구 질문</span>
+        <p>10, 20, 30웨이브의 보스가 서로 다르게 싸우고 보상을 주게 하려면 무엇을 정해야 할까요?</p>
+      </div>
+
+      <!-- 1교시 AI 요청문 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">1</span><h2>영상 보며 보스전 AI 요청문 핵심 채우기</h2></div>
+          <span class="period-chip">1교시 · AI 요청문 작성</span>
+        </div>
+        <div class="hint-chip">💡 보기: <b>300 · 500 · 800</b> &nbsp;|&nbsp; <b>소환물 3마리</b> &nbsp;|&nbsp; <b>빠르게 돌진</b> &nbsp;|&nbsp; <b>동료 아이템</b> &nbsp;|&nbsp; <b>함께 사라지게</b></div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">요청문 칸</th><th>영상 속 핵심 내용 (빈칸을 채워 완성해요)</th></tr>
+          <tr><th>배경 · 목적</th><td>10·20·30웨이브마다 패턴이 다른 크고 강한 보스와 싸우고, 물리칠 때마다 함께 공격하는 동료 보상을 얻어요.</td></tr>
+          <tr><th>만들어야 할 화면</th><td>10W 보라색 보스, 20W 초록색 돌진 보스, 30W 붉은색 보스와 체력 막대, 물리친 자리에 떨어지는 <input class="blank-line" type="text">과 동료 모습</td></tr>
+          <tr><th>기능과 순서</th><td>보스 체력은 각각 <input class="blank-line" type="text">이에요. 10W는 부채꼴 공격+<input class="blank-line" type="text"> 소환, 20W는 아래로 <input class="blank-line" type="text"> 후 복귀, 30W는 양옆 소환물 2마리와 연발 공격을 해요.</td></tr>
+          <tr><th>지켜야 할 점 · 확인</th><td>체력 막대가 0 아래로 내려가지 않게 하고, 30W 보스를 물리치면 양옆 소환물도 <input class="blank-line" type="text"> 해요.</td></tr>
+        </table>
+      </section>
+
+      <!-- 2교시 오류 찾고 고치기 -->
+      <section class="sec-box bug">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">2</span><h2>직접 플레이하고 오류 찾고 고치기 (디버깅 실험)</h2></div>
+          <span class="period-chip">2교시 · 오류 찾고 고치기</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">기대한 동작</th><td>20웨이브 보스는 아래로 돌진한 뒤 <b>화면 위쪽 가운데에서 다시 나타나 계속 싸워야</b> 해요.</td></tr>
+          <tr><th>실제 동작</th><td>20웨이브 보스가 한 번 돌진하고 나서 <b>화면 밖으로 사라져 돌아오지 않아요.</b></td></tr>
+          <tr><th>문제 재현 순서</th><td><input class="ws-in" type="text" placeholder="예: 20웨이브에서 초록색 보스가 아래로 한 번 돌진한 뒤 위쪽으로 다시 나타나는지 지켜봐요."></td></tr>
+          <tr><th>수정 요청 핵심</th><td><input class="ws-in" type="text" placeholder="예: 돌진이 끝나면 보스가 화면 위쪽 가운데로 돌아와 다시 나타나게 고쳐 줘. 다른 보스 기능은 유지해 줘."></td></tr>
+          <tr><th>수정 후 확인</th><td>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>20웨이브 보스가 돌진한 뒤 위쪽 가운데로 잘 돌아오나요?</span>
+              <span class="ox-box" style="width:auto"><label><input type="checkbox"> ○ 해결됨</label><label><input type="checkbox"> ✕ 다시 고치기</label></span>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+
+      <!-- 3교시 게임 개선하기 -->
+      <section class="sec-box game-card">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">3</span><h2>보스전 난이도 개선하고 플레이 확인하기</h2></div>
+          <span class="period-chip">3교시 · 앱 개선 요청</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">새로 더한 기능</th><td>보스의 <b>공격 간격과 탄속을 조금씩 조절</b>해 물리칠 수 없을 만큼 어렵지 않고 <b>피할 수 있는 수준</b>으로 맞춰요.</td></tr>
+          <tr><th>필요한 까닭</th><td><input class="ws-in" type="text" placeholder="예: 너무 쉽거나 피할 수 없을 만큼 어려우면 재미가 떨어지므로 긴장감 있게 끝까지 싸우기 위해서예요."></td></tr>
+          <tr><th>직접 확인 결과</th><td>
+            <div class="ox-box">
+              <span>여러 번 플레이해도 보스 공격을 피할 수 있나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+              <span style="margin-left:8px">보상 동료도 우주선 곁에서 잘 쏘나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 05차시 앞면 (1~3교시 핵심 탐구)</span>
+      <b>뒷면에서 3대 보스 점검표와 최종 탐구 노트를 완성해요 ➔</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 5차시 뒷면 ==================== -->
+  <article class="sheet game-theme">
+    <div>
+      <header class="rp-head compact-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>05</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">3대 보스 패턴·보상 검증 & 최종 정리</span>
+            <h1>보스전과 보상 <small>| 뒷면 · 심화 점검 & 탐구 노트</small></h1>
+          </div>
+        </div>
+        <div class="stepper head-stepper">
+          <div class="step-pill"><i>1</i>요청문</div>
+          <div class="step-pill"><i>2</i>오류수정</div>
+          <div class="step-pill"><i>3</i>게임개선</div>
+          <div class="step-pill on"><i>4</i>보스점검</div>
+          <div class="step-pill on"><i>5</i>탐구노트</div>
+        </div>
+      </header>
+
+      <!-- 10·20·30웨이브 3대 보스 점검표 -->
+      <section class="sec-box game-card">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">4</span><h2>[10 · 20 · 30웨이브 보스 점검표] 패턴·점수·동료 보상 확인하기</h2></div>
+          <span class="period-chip">1~3교시 · 3대 보스 완전 정복</span>
+        </div>
+        <table class="ws-tbl">
+          <tr>
+            <th>등장 웨이브</th>
+            <th>색상 · 체력</th>
+            <th>핵심 공격 패턴</th>
+            <th>처치 점수 · 보상</th>
+            <th>플레이 확인</th>
+          </tr>
+          <tr>
+            <th>10웨이브 보스</th>
+            <td style="text-align:center">보라색 · <b>300</b></td>
+            <td>부채꼴 발사 + 소환물 3마리(체력 20)</td>
+            <td>5,000점 · <b>소환 동료</b></td>
+            <td style="text-align:center"><label style="cursor:pointer"><input type="checkbox"> 확인 완료</label></td>
+          </tr>
+          <tr>
+            <th>20웨이브 보스</th>
+            <td style="text-align:center">초록색 · <b>500</b></td>
+            <td>불꽃 달고 빠른 아래 돌진 후 중앙 복귀</td>
+            <td>9,000점 · <b>보스 동료</b></td>
+            <td style="text-align:center"><label style="cursor:pointer"><input type="checkbox"> 확인 완료</label></td>
+          </tr>
+          <tr>
+            <th>30웨이브 보스</th>
+            <td style="text-align:center">붉은색 · <b>800</b></td>
+            <td>양옆 소환물 2마리(체력 30) + 연발 공격</td>
+            <td>18,000점 · 소환물 동시 소멸</td>
+            <td style="text-align:center"><label style="cursor:pointer"><input type="checkbox"> 확인 완료</label></td>
+          </tr>
+          <tr>
+            <th>추가 연출 실험</th>
+            <td colspan="4"><input class="ws-in" type="text" placeholder="예: 보스 등장 때 WARNING 경고 글자 띄우기 / 보스 폭발 효과 키우기 / 보스별 모양 꾸미기"></td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- 스타레이드 최종 탐구 노트 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">5</span><h2>스타레이드 최종 탐구 노트 (오늘 직접 해 본 결과를 기록해요)</h2></div>
+          <span class="period-chip">3교시 · 핵심 결과물</span>
+        </div>
+        <div class="report-5">
+          <div class="r5-row">
+            <div class="r5-label"><i>1</i>오늘 내가 만든 것</div>
+            <div class="r5-field"><textarea placeholder="오늘 내가 만든 것은 무엇인가요? 한 문장으로 정리해 보세요."></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>2</i>가장 잘 통한 요청</div>
+            <div class="r5-field"><textarea placeholder="AI에게 한 요청 중 가장 잘 통한 문장은 무엇인가요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>3</i>찾은 문제와 해결</div>
+            <div class="r5-field"><textarea placeholder="어떤 문제를 찾았고, 기대와 실제를 나누어 어떻게 고쳤나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>4</i>내가 더한 개선</div>
+            <div class="r5-field"><textarea placeholder="내가 더한 개선은 무엇이고 왜 필요한가요? 기존 기능도 잘 작동했나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>5</i>친구에게 알릴 점</div>
+            <div class="r5-field"><textarea placeholder="친구에게 알려 주고 싶은 점이나 다음에 더 바꾸고 싶은 점은 무엇인가요?"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 스스로 피드백 -->
+      <section class="self-fb">
+        <div class="fb-grade">
+          <span>🌟 오늘 나의 탐구 결과:</span>
+          <label><input type="checkbox"> 😄 아주 잘했어요</label>
+          <label><input type="checkbox"> 🙂 잘했어요</label>
+          <label><input type="checkbox"> 🤔 조금 아쉬워요</label>
+        </div>
+        <div class="fb-checks">
+          <label><input type="checkbox"> 10·20·30웨이브 보스의 체력과 패턴을 빠짐없이 적었어요.</label>
+          <label><input type="checkbox"> 시험용 웨이브로 확인한 뒤 원래 1웨이브 시작으로 되돌렸어요.</label>
+          <label><input type="checkbox"> 보스와 소환물이 모두 사라져야 다음으로 넘어가게 확인했어요.</label>
+        </div>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 05차시 뒷면 (심화 점검 & 최종 탐구 노트)</span>
+      <b>초등 바이브코딩 · 스타레이드 제작 프로젝트</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 6차시 앞면 (AI 그림 · AI 테마) ==================== -->
+  <article class="sheet ai-theme" id="chasi6">
+    <div>
+      <header class="rp-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>06</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">AI 탐구 보고서 · 스타레이드 제작 6/8 · 이미지 생성 · 투명 배경 · 그림 적용</span>
+            <h1>내 그림으로 꾸미기 <small>| 제미나이 그림 요청 · 오류 수정 · 그림 적용</small></h1>
+          </div>
+        </div>
+        <div class="student-meta">
+          <div><span>이름</span><input type="text" placeholder="별명 또는 이름"></div>
+          <div><span>날짜</span><input type="text" placeholder="2026.   .   ."></div>
+        </div>
+      </header>
+
+      <div class="stepper">
+        <div class="step-pill on"><i>1</i>그림 요청문 쓰기</div>
+        <div class="step-pill on"><i>2</i>그림 오류 고치기</div>
+        <div class="step-pill on"><i>3</i>게임에 적용하기</div>
+        <div class="step-pill"><i>4</i>20장 체크리스트</div>
+        <div class="step-pill"><i>5</i>최종 탐구노트</div>
+      </div>
+
+      <div class="q-banner">
+        <span class="q-tag">오늘의 탐구 질문</span>
+        <p>도형으로 만든 우주선과 적을 내가 그린 그림으로 바꾸려면 어떤 그림을 어떻게 요청하고, 게임에는 어떻게 넣어야 할까요?</p>
+      </div>
+
+      <!-- 1교시 제미나이 그림 요청문 -->
+      <section class="sec-box ai-card">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">1</span><h2>영상 보며 제미나이 그림 요청문 핵심 채우기</h2></div>
+          <span class="period-chip">1교시 · 제미나이로 그림 그리기</span>
+        </div>
+        <div class="hint-chip">💡 보기: <b>한 장씩</b> &nbsp;|&nbsp; <b>위쪽</b> &nbsp;|&nbsp; <b>아래쪽</b> &nbsp;|&nbsp; <b>투명하게</b> &nbsp;|&nbsp; <b>글자 · 워터마크</b></div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">요청문 칸</th><th>영상 속 핵심 내용 (빈칸을 채워 완성해요)</th></tr>
+          <tr><th>역할 · 목적</th><td>게임 일러스트레이터 AI에게 작게 줄여도 모양이 또렷하고 모두 같은 느낌인 스타레이드 그림 20장을 요청해요.</td></tr>
+          <tr><th>그릴 그림 (20장)</th><td>내 우주선(1장), 일반 적(3장), 10·20·30W 보스 세트(각 3장씩 9장), 내 발사체(2장), 적 발사체(3장), 아이템(2장)</td></tr>
+          <tr><th>그리는 순서·모양</th><td>한 번에 <input class="blank-line" type="text"> 내 우주선부터 그려요. 내 우주선·발사체는 <input class="blank-line" type="text">을 향하고, 적·보스·적 발사체는 <input class="blank-line" type="text">을 향하게 그려요.</td></tr>
+          <tr><th>지켜야 할 점</th><td>배경은 <input class="blank-line" type="text">(어려우면 한 가지 단색으로) 그리고, <input class="blank-line" type="text">나 유명 캐릭터 모방·잔인한 모습은 넣지 않아요.</td></tr>
+        </table>
+      </section>
+
+      <!-- 2교시 그림 오류 찾고 고치기 -->
+      <section class="sec-box bug">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">2</span><h2>그림 넣고 오류 찾고 고치기 (투명 배경 실험)</h2></div>
+          <span class="period-chip">2교시 · 그림 오류 찾고 고치기</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">기대한 동작</th><td>그림을 게임에 넣으면 <b>배경이 투명해서 뒤의 우주 배경이 그대로 보여야</b> 해요.</td></tr>
+          <tr><th>실제 동작</th><td>우주선과 적 그림 둘레에 <b>검은 사각형이나 체크무늬 배경이 그대로 보여요.</b></td></tr>
+          <tr><th>문제 재현 순서</th><td><input class="ws-in" type="text" placeholder="예: 게임 화면에 그림 두 개를 겹쳐 놓고 둘레에 검은 사각형이 보이는지 확인해요."></td></tr>
+          <tr><th>수정 요청 핵심</th><td><input class="ws-in" type="text" placeholder="예: 그림의 배경을 투명하게 바꾸고 그림이 겹쳐도 검은 사각형이 보이지 않게 해 줘. 기존 기능은 유지해 줘."></td></tr>
+          <tr><th>수정 후 확인</th><td>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>그림 두 장이 겹쳐도 검은 네모 없이 깔끔하게 보이나요?</span>
+              <span class="ox-box" style="width:auto"><label><input type="checkbox"> ○ 해결됨</label><label><input type="checkbox"> ✕ 다시 고치기</label></span>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+
+      <!-- 3교시 그림 적용하기 -->
+      <section class="sec-box ai-card">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">3</span><h2>준비한 그림 20장 게임에 적용하고 확인하기</h2></div>
+          <span class="period-chip">3교시 · 그림 적용 요청</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">새로 더한 기능</th><td>내가 준비한 우주선·적·보스·발사체·아이템 그림을 <b>원래 가로세로 비율을 지켜 알맞은 자리에 적용</b>해요.</td></tr>
+          <tr><th>필요한 까닭</th><td><input class="ws-in" type="text" placeholder="예: 도형 대신 내가 직접 만든 그림이 움직이면 세상에 하나뿐인 나만의 게임이라는 느낌이 들기 때문이에요."></td></tr>
+          <tr><th>직접 확인 결과</th><td>
+            <div class="ox-box">
+              <span>그림이 눌리지 않고 비율과 방향이 맞나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+              <span style="margin-left:8px">맞는 위치(충돌 판정)도 어긋나지 않나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 06차시 앞면 (1~3교시 핵심 탐구)</span>
+      <b>뒷면에서 준비할 그림 20장 체크리스트와 탐구 노트를 완성해요 ➔</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 6차시 뒷면 ==================== -->
+  <article class="sheet ai-theme">
+    <div>
+      <header class="rp-head compact-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>06</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">그림 20장 점검 & 최종 정리</span>
+            <h1>내 그림으로 꾸미기 <small>| 뒷면 · 20장 체크리스트 & 탐구 노트</small></h1>
+          </div>
+        </div>
+        <div class="stepper head-stepper">
+          <div class="step-pill"><i>1</i>그림요청</div>
+          <div class="step-pill"><i>2</i>오류수정</div>
+          <div class="step-pill"><i>3</i>그림적용</div>
+          <div class="step-pill on"><i>4</i>20장점검</div>
+          <div class="step-pill on"><i>5</i>탐구노트</div>
+        </div>
+      </header>
+
+      <!-- 준비할 그림 20장 체크리스트 -->
+      <section class="sec-box ai-card">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">4</span><h2>[준비할 그림 20장 체크리스트] 빠진 그림 없이 모두 모았나요?</h2></div>
+          <span class="period-chip">1·3교시 · 20장 에셋 확인</span>
+        </div>
+        <div class="chk-grid">
+          <label><input type="checkbox"> <b>내 우주선 1장</b> (위쪽을 향한 전투기)</label>
+          <label><input type="checkbox"> <b>일반 적 3장</b> (소형 · 중형 · 대형 괴물)</label>
+          <label><input type="checkbox"> <b>아이템 2장</b> (무기 강화 · 보호막 아이템)</label>
+          <label><input type="checkbox"> <b>내 발사체 2장</b> (기본 · 유도, 위쪽 방향)</label>
+          <label><input type="checkbox"> <b>적 발사체 3장</b> (소형 · 중형 · 대형용, 아래쪽 방향)</label>
+          <label><input type="checkbox"> <b>10W 보스 3장</b> (보라 보스 + 소환물 + 발사체)</label>
+          <label><input type="checkbox"> <b>20W 보스 3장</b> (초록 보스 평소·돌진 2장 + 발사체)</label>
+          <label><input type="checkbox"> <b>30W 보스 3장</b> (붉은 보스 + 소환물 + 발사체)</label>
+        </div>
+        <table class="ws-tbl" style="margin-top:5px">
+          <tr>
+            <th style="width:130px">내 그림 컨셉 & 추가 연출</th>
+            <td><input class="ws-in" type="text" placeholder="예: 바다 생물 모양 우주 괴물 컨셉 / 폭발 효과 색을 내 그림 색에 맞추기 / 터질 때 번쩍이게 하기"></td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- 스타레이드 최종 탐구 노트 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">5</span><h2>스타레이드 최종 탐구 노트 (오늘 직접 해 본 결과를 기록해요)</h2></div>
+          <span class="period-chip">3교시 · 핵심 결과물</span>
+        </div>
+        <div class="report-5">
+          <div class="r5-row">
+            <div class="r5-label"><i>1</i>오늘 내가 만든 것</div>
+            <div class="r5-field"><textarea placeholder="오늘 내가 만든 그림과 바뀐 게임 모습은 무엇인가요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>2</i>가장 잘 통한 요청</div>
+            <div class="r5-field"><textarea placeholder="제미나이나 코딩 AI에게 한 요청 중 가장 잘 통한 문장은 무엇인가요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>3</i>찾은 문제와 해결</div>
+            <div class="r5-field"><textarea placeholder="배경, 방향, 비율 중 어떤 그림 문제를 찾았고 어떻게 고쳤나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>4</i>내가 더한 개선</div>
+            <div class="r5-field"><textarea placeholder="내 그림을 게임에 적용해 보니 어떤 점이 더 좋아졌나요? 기존 기능도 잘 작동했나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>5</i>친구에게 알릴 점</div>
+            <div class="r5-field"><textarea placeholder="친구에게 알려 주고 싶은 그림 요청 꿀팁이나 더 다듬고 싶은 그림은 무엇인가요?"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 스스로 피드백 -->
+      <section class="self-fb">
+        <div class="fb-grade">
+          <span>🌟 오늘 나의 탐구 결과:</span>
+          <label><input type="checkbox"> 😄 아주 잘했어요</label>
+          <label><input type="checkbox"> 🙂 잘했어요</label>
+          <label><input type="checkbox"> 🤔 조금 아쉬워요</label>
+        </div>
+        <div class="fb-checks">
+          <label><input type="checkbox"> 마음에 드는 우주선을 기준으로 모든 그림체를 통일했어요.</label>
+          <label><input type="checkbox"> 유명 캐릭터를 베끼거나 무섭고 잔인한 그림을 그리지 않았어요.</label>
+          <label><input type="checkbox"> 투명 배경과 방향(위쪽·아래쪽)을 확인해 깔끔하게 적용했어요.</label>
+        </div>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 06차시 뒷면 (심화 점검 & 최종 탐구 노트)</span>
+      <b>초등 바이브코딩 · 스타레이드 제작 프로젝트</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 7차시 앞면 (데이터 저장 · AI 테마) ==================== -->
+  <article class="sheet ai-theme" id="chasi7">
+    <div>
+      <header class="rp-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>07</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">AI 탐구 보고서 · 스타레이드 제작 7/8 · 콜사인 · 데이터 저장 · 순위 읽기</span>
+            <h1>콜사인과 순위 기록 <small>| AI 요청문 · 오류 수정 · 게임 개선</small></h1>
+          </div>
+        </div>
+        <div class="student-meta">
+          <div><span>이름</span><input type="text" placeholder="별명 또는 이름"></div>
+          <div><span>날짜</span><input type="text" placeholder="2026.   .   ."></div>
+        </div>
+      </header>
+
+      <!-- 5·6차시 복습 미니 퀴즈 -->
+      <div class="mini-quiz">
+        <b>🧠 5·6차시 되돌아보기 복습 퀴즈!</b>
+        <div class="mq-row">
+          <span>Q1. 30웨이브 보스를 물리치면 소환물도 <input class="blank-line" type="text" style="min-width:95px"> 하고, 그림 둘레에 검은 네모가 보이면 <input class="blank-line" type="text" style="min-width:80px">으로 고쳐요.</span>
+          <span>(보기: <b>함께 사라져야</b> / <b>투명 배경</b>)</span>
+        </div>
+      </div>
+
+      <div class="q-banner">
+        <span class="q-tag">오늘의 탐구 질문</span>
+        <p>플레이어의 콜사인과 점수를 저장해 두었다가 상위 5명을 다시 보여주려면 어떤 데이터 노드가 필요할까요?</p>
+      </div>
+
+      <!-- 1교시 AI 요청문 -->
+      <section class="sec-box ai-card">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">1</span><h2>영상 보며 순위 기록 AI 요청문 핵심 채우기</h2></div>
+          <span class="period-chip">1교시 · AI 요청문 작성</span>
+        </div>
+        <div class="hint-chip">💡 보기: <b>영어 대문자 3글자</b> &nbsp;|&nbsp; <b>데이터 추가</b> &nbsp;|&nbsp; <b>데이터 보기</b> &nbsp;|&nbsp; <b>상위 5개</b> &nbsp;|&nbsp; <b>개인 인증 키(Bearer)</b></div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">요청문 칸</th><th>영상 속 핵심 내용 (빈칸을 채워 완성해요)</th></tr>
+          <tr><th>배경 · 목적</th><td>비행사의 이름표 같은 콜사인으로 점수와 웨이브를 데이터 저장소에 남겨 새로고침해도 친구들과 순위를 비교해요.</td></tr>
+          <tr><th>만들어야 할 화면</th><td>콜사인 3글자 표시 칸, A~Z 알파벳 선택 화면, 시작·게임오버 화면의 <input class="blank-line" type="text"> 순위 목록(등수·콜사인·점수·웨이브)</td></tr>
+          <tr><th>기능과 순서</th><td>한 판이 끝나면 <input class="blank-line" type="text"> 워크플로우 API로 보내 저장하고, 시작·게임오버 화면에서 <input class="blank-line" type="text"> API로 불러와 점수 높은 순(동점 시 웨이브 순)으로 정렬해요.</td></tr>
+          <tr><th>지켜야 할 점 · 보안</th><td>개인정보 보호를 위해 콜사인은 <input class="blank-line" type="text">만 받고, 코드에 <input class="blank-line" type="text">는 절대 넣지 않고 워크플로우 API 주소만 써요.</td></tr>
+        </table>
+      </section>
+
+      <!-- 2교시 오류 찾고 고치기 -->
+      <section class="sec-box bug">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">2</span><h2>직접 플레이하고 연결 오류 찾고 고치기 (디버깅 실험)</h2></div>
+          <span class="period-chip">2교시 · 오류 찾고 고치기</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">기대한 동작</th><td>점수를 남긴 뒤 <b>새로고침해도 상위 5명 순위 기록이 그대로 보여야</b> 해요.</td></tr>
+          <tr><th>실제 동작</th><td>화면을 새로고침하면 <b>방금 남긴 내 기록이 사라져서 보이지 않아요.</b></td></tr>
+          <tr><th>문제 재현 순서</th><td><input class="ws-in" type="text" placeholder="예: 콜사인을 고르고 한 판을 끝내 점수를 남긴 뒤, 브라우저를 새로고침해 순위 목록을 확인해요."></td></tr>
+          <tr><th>수정 요청 핵심</th><td><input class="ws-in" type="text" placeholder="예: 게임 종료 시 데이터 추가 API로 콜사인·점수·웨이브를 보내고, 시작 화면에서 데이터 보기 API로 불러오게 고쳐 줘."></td></tr>
+          <tr><th>수정 후 확인</th><td>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>새로고침하거나 다른 기기에서 열어도 상위 5명이 그대로 보이나요?</span>
+              <span class="ox-box" style="width:auto"><label><input type="checkbox"> ○ 해결됨</label><label><input type="checkbox"> ✕ 다시 고치기</label></span>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+
+      <!-- 3교시 게임 개선하기 -->
+      <section class="sec-box ai-card">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">3</span><h2>순위 화면 개선하고 기능 확인하기</h2></div>
+          <span class="period-chip">3교시 · 앱 개선 요청</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">새로 더한 기능</th><td>순위 목록에 내 콜사인과 점수가 들어 있으면 <b>방금 끝낸 내 기록 줄만 다른 색으로 강조</b>해 보여줘요.</td></tr>
+          <tr><th>필요한 까닭</th><td><input class="ws-in" type="text" placeholder="예: 여러 명의 기록 사이에서 방금 내가 세운 기록이 몇 등인지 한눈에 알아보기 위해서예요."></td></tr>
+          <tr><th>직접 확인 결과</th><td>
+            <div class="ox-box">
+              <span>순위표에서 내 기록 줄만 다른 색으로 보이나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+              <span style="margin-left:8px">순위 정렬 순서(점수·웨이브 순)는 그대로인가요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 07차시 앞면 (1~3교시 핵심 탐구)</span>
+      <b>뒷면에서 데이터 노드 연결 점검표와 최종 탐구 노트를 완성해요 ➔</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 7차시 뒷면 ==================== -->
+  <article class="sheet ai-theme">
+    <div>
+      <header class="rp-head compact-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>07</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">데이터 저장·보기 노드 점검 & 최종 정리</span>
+            <h1>콜사인과 순위 기록 <small>| 뒷면 · 심화 점검 & 탐구 노트</small></h1>
+          </div>
+        </div>
+        <div class="stepper head-stepper">
+          <div class="step-pill"><i>1</i>요청문</div>
+          <div class="step-pill"><i>2</i>오류수정</div>
+          <div class="step-pill"><i>3</i>게임개선</div>
+          <div class="step-pill on"><i>4</i>데이터점검</div>
+          <div class="step-pill on"><i>5</i>탐구노트</div>
+        </div>
+      </header>
+
+      <!-- AI Canvas 데이터 저장소 노드 흐름 & 점검표 -->
+      <section class="sec-box ai-card">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">4</span><h2>[AI Canvas 데이터 저장소] 두 가지 워크플로우 API 연결 점검표</h2></div>
+          <span class="period-chip">1·3교시 · 데이터 연동</span>
+        </div>
+        <div class="node-chain cols-3">
+          <div class="node-card"><b>저장하는 기록 한 줄</b><small>콜사인(영어 3글자)<br>+ 점수 + 웨이브</small></div>
+          <div class="node-card"><b>점수 저장 (데이터 추가)</b><small>API 데이터 ➔ 데이터 추가<br>➔ 워크플로우 API 배포</small></div>
+          <div class="node-card"><b>순위 조회 (데이터 보기)</b><small>API 데이터 ➔ 데이터 보기<br>➔ 워크플로우 API 배포</small></div>
+        </div>
+        <div class="chk-grid">
+          <label><input type="checkbox"> 데이터 추가 워크플로우 API를 연결해 배포했어요</label>
+          <label><input type="checkbox"> 데이터 보기 워크플로우 API를 같은 저장소로 배포했어요</label>
+          <label><input type="checkbox"> 게임 코드에 개인 키 없이 두 API 주소만 넣었어요</label>
+          <label><input type="checkbox"> 다른 기기에서 열어도 같은 상위 5명 순위가 보여요</label>
+        </div>
+        <table class="ws-tbl" style="margin-top:5px">
+          <tr>
+            <th style="width:130px">내 콜사인 & 최고 기록</th>
+            <td>내가 고른 콜사인(영어 3글자): <input class="blank-line" type="text" style="min-width:65px"> &nbsp;|&nbsp; 도달 웨이브: W<input class="blank-line" type="text" style="min-width:45px"> &nbsp;|&nbsp; 점수: <input class="blank-line" type="text" style="min-width:75px">점</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- 스타레이드 최종 탐구 노트 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">5</span><h2>스타레이드 최종 탐구 노트 (오늘 직접 해 본 결과를 기록해요)</h2></div>
+          <span class="period-chip">3교시 · 핵심 결과물</span>
+        </div>
+        <div class="report-5">
+          <div class="r5-row">
+            <div class="r5-label"><i>1</i>오늘 내가 만든 것</div>
+            <div class="r5-field"><textarea placeholder="오늘 내가 만든 콜사인과 순위 기능은 무엇인가요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>2</i>가장 잘 통한 요청</div>
+            <div class="r5-field"><textarea placeholder="AI에게 한 요청 중 데이터 저장·정렬에서 가장 잘 통한 문장은 무엇인가요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>3</i>찾은 문제와 해결</div>
+            <div class="r5-field"><textarea placeholder="순위 저장이나 정렬에서 어떤 문제를 찾았고 어떻게 고쳤나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>4</i>내가 더한 개선</div>
+            <div class="r5-field"><textarea placeholder="내 기록 줄 강조 등 내가 더한 개선은 무엇이고 왜 필요한가요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>5</i>친구에게 알릴 점</div>
+            <div class="r5-field"><textarea placeholder="개인정보·인증 키 주의점 등 친구에게 꼭 알려 주고 싶은 점은 무엇인가요?"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 스스로 피드백 -->
+      <section class="self-fb">
+        <div class="fb-grade">
+          <span>🌟 오늘 나의 탐구 결과:</span>
+          <label><input type="checkbox"> 😄 아주 잘했어요</label>
+          <label><input type="checkbox"> 🙂 잘했어요</label>
+          <label><input type="checkbox"> 🤔 조금 아쉬워요</label>
+        </div>
+        <div class="fb-checks">
+          <label><input type="checkbox"> 실명이나 전화번호 대신 영어 대문자 3글자 콜사인만 썼어요.</label>
+          <label><input type="checkbox"> 코드에 개인 인증 키(Bearer 키)를 절대 넣지 않았어요.</label>
+          <label><input type="checkbox"> 점수 높은 순, 동점 시 웨이브 높은 순 정렬을 확인했어요.</label>
+        </div>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 07차시 뒷면 (심화 점검 & 최종 탐구 노트)</span>
+      <b>초등 바이브코딩 · 스타레이드 제작 프로젝트</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 8차시 앞면 (완성과 공유 · 게임 테마) ==================== -->
+  <article class="sheet game-theme" id="chasi8">
+    <div>
+      <header class="rp-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>08</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">AI 탐구 보고서 · 스타레이드 제작 8/8 · 클리어 연출 · 다시 시작 · 배포</span>
+            <h1>완성과 공유 <small>| AI 요청문 · 오류 수정 · 최종 배포</small></h1>
+          </div>
+        </div>
+        <div class="student-meta">
+          <div><span>이름</span><input type="text" placeholder="별명 또는 이름"></div>
+          <div><span>날짜</span><input type="text" placeholder="2026.   .   ."></div>
+        </div>
+      </header>
+
+      <div class="stepper">
+        <div class="step-pill on"><i>1</i>AI 요청문 쓰기</div>
+        <div class="step-pill on"><i>2</i>오류 찾고 고치기</div>
+        <div class="step-pill on"><i>3</i>게임 개선하기</div>
+        <div class="step-pill"><i>4</i>최종 배포 점검</div>
+        <div class="step-pill"><i>5</i>최종 탐구노트</div>
+      </div>
+
+      <div class="q-banner">
+        <span class="q-tag">오늘의 탐구 질문</span>
+        <p>30웨이브 보스를 물리친 게임을 멋지게 마무리하고 친구에게 보여 주려면 무엇이 더 필요할까요?</p>
+      </div>
+
+      <!-- 1교시 AI 요청문 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">1</span><h2>영상 보며 클리어·완성 AI 요청문 핵심 채우기</h2></div>
+          <span class="period-chip">1교시 · AI 요청문 작성</span>
+        </div>
+        <div class="hint-chip">💡 보기: <b>MISSION CLEAR</b> &nbsp;|&nbsp; <b>크레딧</b> &nbsp;|&nbsp; <b>순위</b> &nbsp;|&nbsp; <b>처음 값</b> &nbsp;|&nbsp; <b>남아 있지</b></div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">요청문 칸</th><th>영상 속 핵심 내용 (빈칸을 채워 완성해요)</th></tr>
+          <tr><th>배경 · 목적</th><td>30웨이브 보스를 물리치면 멋진 마무리 화면을 보고, 다시 도전하거나 친구에게 주소를 보내 함께 즐기는 게임으로 완성해요.</td></tr>
+          <tr><th>만들어야 할 화면</th><td>마지막 전투 화면 위로 올라오는 <input class="blank-line" type="text">와 제작자 이름 <input class="blank-line" type="text">, 점수와 <input class="blank-line" type="text">, 다시 시작 버튼, 큰 출격 버튼</td></tr>
+          <tr><th>기능과 순서</th><td>30W 보스를 물리치면 크레딧이 천천히 위로 올라오고 기록을 저장해요. 다시 시작을 누르면 점수·목숨·무기·웨이브가 <input class="blank-line" type="text">으로 돌아가요.</td></tr>
+          <tr><th>지켜야 할 점 · 확인</th><td>크레딧 글자가 휴대폰 밖으로 잘리지 않게 하고, 다시 시작하면 지난 판의 적과 발사체가 <input class="blank-line" type="text"> 않게 모두 지워요.</td></tr>
+        </table>
+      </section>
+
+      <!-- 2교시 오류 찾고 고치기 -->
+      <section class="sec-box bug">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">2</span><h2>직접 플레이하고 오류 찾고 고치기 (초기화 디버깅)</h2></div>
+          <span class="period-chip">2교시 · 오류 찾고 고치기</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">기대한 동작</th><td>다시 시작 버튼을 누르면 <b>모든 것이 깨끗하게 비워지고 WAVE 01 처음 값</b>으로 돌아가야 해요.</td></tr>
+          <tr><th>실제 동작</th><td>한 판을 끝내고 다시 시작을 눌렀는데 <b>지난 판의 적이나 발사체가 화면에 남아 있어요.</b></td></tr>
+          <tr><th>문제 재현 순서</th><td><input class="ws-in" type="text" placeholder="예: 한 판을 끝낸 뒤 '다시 시작' 버튼을 눌러 지난 판의 적과 발사체가 남아 있는지 확인해요."></td></tr>
+          <tr><th>수정 요청 핵심</th><td><input class="ws-in" type="text" placeholder="예: 다시 시작할 때 적·발사체·보스·소환물을 모두 지우고 점수·목숨·무기·웨이브를 처음 값으로 되돌려 줘."></td></tr>
+          <tr><th>수정 후 확인</th><td>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>다시 시작했을 때 지난 판의 적이 하나도 남지 않고 WAVE 01이 되나요?</span>
+              <span class="ox-box" style="width:auto"><label><input type="checkbox"> ○ 해결됨</label><label><input type="checkbox"> ✕ 다시 고치기</label></span>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+
+      <!-- 3교시 게임 개선하기 -->
+      <section class="sec-box game-card">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">3</span><h2>클리어 연출 개선하고 기능 확인하기</h2></div>
+          <span class="period-chip">3교시 · 앱 개선 요청</span>
+        </div>
+        <table class="ws-tbl">
+          <tr><th style="width:118px">새로 더한 기능</th><td>클리어 크레딧에 어울리는 <b>배경 음악</b>을 더하고, 처음엔 작게 시작하며 <b>버튼으로 소리를 끌 수 있고</b> 다시 시작하면 멈추게 해요.</td></tr>
+          <tr><th>필요한 까닭</th><td><input class="ws-in" type="text" placeholder="예: 30웨이브까지 끝까지 완주해 냈다는 뿌듯한 성취감이 음악으로도 전해지기 때문이에요."></td></tr>
+          <tr><th>직접 확인 결과</th><td>
+            <div class="ox-box">
+              <span>클리어 연출 때 음악이 나오고 끌 수 있나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+              <span style="margin-left:8px">다시 시작하면 음악이 깔끔히 멈추나요?</span>
+              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
+            </div>
+          </td></tr>
+        </table>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 08차시 앞면 (1~3교시 핵심 탐구)</span>
+      <b>뒷면에서 최종 배포 점검표·마무리 퀴즈와 탐구 노트를 완성해요 ➔</b>
+    </footer>
+  </article>
+
+  <!-- ==================== 8차시 뒷면 ==================== -->
+  <article class="sheet game-theme">
+    <div>
+      <header class="rp-head compact-head">
+        <div class="rp-badge-box">
+          <div class="chasi-circle"><b>08</b><span>차시</span></div>
+          <div class="rp-title-area">
+            <span class="sub-tag">최종 배포·공유 & 8차시 대단원 마무리</span>
+            <h1>완성과 공유 <small>| 뒷면 · 최종 배포 점검 & 탐구 노트</small></h1>
+          </div>
+        </div>
+        <div class="stepper head-stepper">
+          <div class="step-pill"><i>1</i>요청문</div>
+          <div class="step-pill"><i>2</i>오류수정</div>
+          <div class="step-pill"><i>3</i>게임개선</div>
+          <div class="step-pill on"><i>4</i>최종배포</div>
+          <div class="step-pill on"><i>5</i>탐구노트</div>
+        </div>
+      </header>
+
+      <!-- 최종 배포 점검표 & 친구 공유 -->
+      <section class="sec-box game-card">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">4</span><h2>[최종 배포 점검표] 모든 기기에서 내 스타레이드를 열어 봐요</h2></div>
+          <span class="period-chip">3교시 · 최종 배포 & 공유</span>
+        </div>
+        <div class="node-chain cols-4">
+          <div class="node-card"><b>1. 페이지(샌드박스)</b><small>최종 수정 코드 넣기</small></div>
+          <div class="node-card"><b>2. 애플리케이션</b><small>게임 앱 묶기</small></div>
+          <div class="node-card"><b>3. 배포하기</b><small>최종 주소 발행</small></div>
+          <div class="node-card"><b>4. QR코드 · 공유</b><small>PC·태블릿·폰 실행</small></div>
+        </div>
+        <div class="chk-grid">
+          <label><input type="checkbox"> 데이터 추가·보기 API 주소가 코드에 들어 있어요</label>
+          <label><input type="checkbox"> 배포 주소에서 콜사인을 고르고 끝까지 플레이했어요</label>
+          <label><input type="checkbox"> 순위에 내 기록이 저장되고 잘 보여요</label>
+          <label><input type="checkbox"> PC·태블릿·휴대폰에서 화면이 잘리지 않고 열려요</label>
+        </div>
+        <table class="ws-tbl" style="margin-top:4px">
+          <tr>
+            <th style="width:130px">친구 게임 체험 한마디</th>
+            <td><input class="ws-in" type="text" placeholder="친구의 배포 주소(QR코드)로 게임을 해 보고 멋졌던 점이나 응원 한마디를 적어 보세요!"></td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- 스타레이드 최종 탐구 노트 -->
+      <section class="sec-box">
+        <div class="sec-title">
+          <div class="sec-title-left"><span class="sec-num">5</span><h2>스타레이드 최종 탐구 노트 (8차시 완성을 돌아보며 기록해요)</h2></div>
+          <span class="period-chip">3교시 · 핵심 결과물</span>
+        </div>
+        <div class="report-5">
+          <div class="r5-row">
+            <div class="r5-label"><i>1</i>오늘 내가 만든 것</div>
+            <div class="r5-field"><textarea style="height:29px" placeholder="오늘 완성한 클리어 연출과 나만의 스타레이드 게임을 한 문장으로 소개해 보세요."></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>2</i>가장 잘 통한 요청</div>
+            <div class="r5-field"><textarea style="height:29px" placeholder="크레딧 연출이나 다시 시작 요청 중 가장 잘 통한 문장은 무엇인가요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>3</i>찾은 문제와 해결</div>
+            <div class="r5-field"><textarea style="height:29px" placeholder="다시 시작 초기화나 휴대폰 화면 배치에서 어떤 문제를 찾았고 어떻게 고쳤나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>4</i>내가 더한 개선</div>
+            <div class="r5-field"><textarea style="height:29px" placeholder="클리어 배경 음악 등 내가 더한 개선은 무엇이고 기존 기능도 잘 작동했나요?"></textarea></div>
+          </div>
+          <div class="r5-row">
+            <div class="r5-label"><i>5</i>친구에게 알릴 점</div>
+            <div class="r5-field"><textarea style="height:29px" placeholder="8차시 동안 게임을 완성하며 배운 점 중 친구에게 가장 알려 주고 싶은 점은 무엇인가요?"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7·8차시 마무리 복습 퀴즈 -->
+      <div class="mini-quiz">
+        <b>🧠 7·8차시 마무리 복습 퀴즈!</b>
+        <div class="mq-row">
+          <span>Q1. 점수 저장은 <input class="blank-line" type="text" style="min-width:75px"> 노드를 쓰고, 동점일 때는 <input class="blank-line" type="text" style="min-width:58px">가 높은 쪽이 앞이며, 코드를 고친 뒤엔 꼭 <input class="blank-line" type="text" style="min-width:72px">해야 주소에 반영돼요!</span>
+          <span>(보기: <b>데이터 추가</b> / <b>웨이브</b> / <b>다시 배포</b>)</span>
+        </div>
+      </div>
+
+      <!-- 스스로 피드백 -->
+      <section class="self-fb">
+        <div class="fb-grade">
+          <span>🌟 8차시 완주 나의 결과:</span>
+          <label><input type="checkbox"> 😄 아주 잘했어요</label>
+          <label><input type="checkbox"> 🙂 잘했어요</label>
+          <label><input type="checkbox"> 🤔 조금 아쉬워요</label>
+        </div>
+        <div class="fb-checks">
+          <label><input type="checkbox"> 한 번에 다 만들지 않고 요청·플레이·수정·개선 순서로 완성했어요.</label>
+          <label><input type="checkbox"> 코드를 고친 뒤 페이지(샌드박스 넣기)에서 다시 배포해 확인했어요.</label>
+          <label><input type="checkbox"> 개인정보 없이 안전하게 주소를 만들어 친구들과 나누었어요.</label>
+        </div>
+      </section>
+    </div>
+
+    <footer class="rp-foot">
+      <span>2단계 그린 · 스타레이드 08차시 뒷면 (최종 배포 점검 & 탐구 노트)</span>
+      <b>초등 바이브코딩 · 스타레이드 제작 1~8차시 완결 🎉</b>
+    </footer>
+  </article>
+
+</main>
+
+<script>
+(function () {
+  var sidebar = document.getElementById('sidebar');
+  var backdrop = document.getElementById('sidebarBackdrop');
+  var openBtn = document.getElementById('openSidebarBtn');
+  var closeBtn = document.getElementById('closeSidebarBtn');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#chasiNav .nav-item'));
+  var targets = navLinks.map(function (link) {
+    return document.getElementById(link.getAttribute('data-target'));
+  });
+
+  function toggleSidebar(open) {
+    if (!sidebar || !backdrop) return;
+    sidebar.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+  }
+
+  if (openBtn) {
+    openBtn.addEventListener('click', function () { toggleSidebar(true); });
+  }
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () { toggleSidebar(false); });
+  }
+  if (backdrop) {
+    backdrop.addEventListener('click', function () { toggleSidebar(false); });
+  }
+
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      toggleSidebar(false);
+    });
+  });
+
+  // 스크롤 위치에 따라 현재 차시(앞·뒷면 포함) 자동 활성화
+  var ticking = false;
+  function updateActiveLesson() {
+    var probeY = window.scrollY + window.innerHeight * 0.28;
+    var activeIdx = 0;
+
+    for (var i = 0; i < targets.length; i++) {
+      var el = targets[i];
+      if (!el) continue;
+      var top = el.getBoundingClientRect().top + window.scrollY;
+      if (probeY >= top) {
+        activeIdx = i;
+      }
+    }
+
+    navLinks.forEach(function (link, idx) {
+      link.classList.toggle('active', idx === activeIdx);
+    });
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(updateActiveLesson);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', updateActiveLesson);
+  updateActiveLesson();
+})();
+</script>
+</body>
+</html>
