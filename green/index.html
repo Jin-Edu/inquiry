@@ -597,7 +597,7 @@ body{line-height:1.8}
     <div class="toc-grp">
       <div class="toc-label">인쇄용 활동지</div>
       <div class="toc-list">
-        <a class="toc-link report-cta" href="green-report-1.html">
+        <a class="toc-link report-cta" href="green-report.html">
           <span class="num">📝</span>
           <span class="ttext"><b>AI 탐구 보고서 (1~12차시)</b><small>A4 앞·뒷면 인쇄 양식 ↗</small></span>
         </a>
@@ -2022,7 +2022,7 @@ L[11].empty=true;
     if(headEl && !headEl.querySelector('.btn-lesson-report')){
       const pc=headEl.querySelector('.period-count');
       const pad=String(idx+1).padStart(2,'0');
-      const linkHtml=`<div class="head-actions"><a class="btn-lesson-report" href="green-report-1.html#chasi${idx+1}">📝 ${pad}차시 탐구보고서 →</a>${pc?pc.outerHTML:'<span class="period-count">3교시</span>'}</div>`;
+      const linkHtml=`<div class="head-actions"><a class="btn-lesson-report" href="green-report.html#chasi${idx+1}">📝 ${pad}차시 탐구보고서 →</a>${pc?pc.outerHTML:'<span class="period-count">3교시</span>'}</div>`;
       if(pc) pc.outerHTML=linkHtml;
       else headEl.insertAdjacentHTML('beforeend',linkHtml);
     }
