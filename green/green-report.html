@@ -8,354 +8,71 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* ── 공통 색상 변수 및 기본 설정 ── */
-:root {
-  --sidebar-w: 268px;
-  --ink: #1e2b26;
-  --muted: #5a6b64;
-  --line: #cfe0d6;
-  --line-strong: #8cc4a4;
-  --soft: #f5faf7;
-  --bg: #e8efe9;
-  --acc: #2e8b57;
-  --acc-d: #1b633c;
-  --acc-s: #e5f5ec;
-  --warn-bg: #fff8e6;
-  --warn-bd: #f0c975;
-  --warn-ink: #7d5200;
-  --bug-bg: #fff2f0;
-  --bug-bd: #f2b8b0;
-  --bug-ink: #9e2a1c;
-  --game-acc: #d97706;
-  --game-s: #fef3c7;
-  --ai-acc: #0284c7;
-  --ai-s: #e0f2fe;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  font-size: 13.5px;
-  line-height: 1.5;
-  word-break: keep-all;
-}
-
-/* ── 왼쪽 고정 세로 사이드바 프레임 ── */
-.sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: var(--sidebar-w);
-  height: 100vh;
-  z-index: 200;
-  background: linear-gradient(180deg, #1b633c 0%, #144d2e 100%);
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 4px 0 18px rgba(14, 38, 25, 0.18);
-  transition: transform 0.25s ease;
-}
-
-/* 사이드바 상단 헤더 */
-.sidebar-head {
-  padding: 18px 16px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.sidebar-head-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: #1b4d2e;
-  background: #ffd43b;
-  text-decoration: none;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 700;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
-  transition: filter 0.15s ease, transform 0.15s ease;
-}
-.back-link:hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-}
-.sidebar-close-btn {
-  display: none;
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
-  border: 0;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-}
-.sidebar-title {
-  margin: 0;
-  font-family: "Jua", sans-serif;
-  font-size: 18.5px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 0.01em;
-  color: #fff;
-}
-.sidebar-title small {
-  display: block;
-  font-family: "Noto Sans KR", sans-serif;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: #bfe3cd;
-  margin-top: 3px;
-}
-
-/* 사이드바 중간 세로 목차 영역 */
-.sidebar-nav-wrap {
-  flex: 1;
-  overflow-y: auto;
-  padding: 12px 12px 14px;
-}
-.sidebar-nav-wrap::-webkit-scrollbar {
-  width: 6px;
-}
-.sidebar-nav-wrap::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.25);
-  border-radius: 999px;
-}
-.sidebar-nav-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: #a8d8bc;
-  padding: 0 6px 6px;
-  letter-spacing: 0.04em;
-}
-.nav-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  color: #e9f7ef;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
-}
-.nav-item:hover {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-  transform: translateX(2px);
-}
-.nav-badge {
-  flex: none;
-  width: 26px;
-  height: 24px;
-  border-radius: 7px;
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-  font-family: "Jua", sans-serif;
-  font-size: 13px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.nav-item.game-nav .nav-badge {
-  background: rgba(245, 158, 11, 0.35);
-  color: #fef3c7;
-}
-.nav-item.ai-nav .nav-badge {
-  background: rgba(56, 189, 248, 0.35);
-  color: #e0f2fe;
-}
-.nav-text {
-  flex: 1;
-  min-width: 0;
-  line-height: 1.25;
-}
-.nav-tag {
-  flex: none;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 999px;
-}
-.nav-item.game-nav .nav-tag {
-  background: rgba(251, 191, 36, 0.22);
-  color: #fde68a;
-}
-.nav-item.ai-nav .nav-tag {
-  background: rgba(125, 211, 252, 0.22);
-  color: #bae6fd;
-}
-
-/* 활성 차시 스타일 */
-.nav-item.active {
-  background: #fff;
-  color: #144d2e;
-  font-weight: 800;
-  border-color: #fff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-}
-.nav-item.active .nav-badge {
-  background: var(--acc);
-  color: #fff;
-}
-.nav-item.game-nav.active {
-  color: #92400e;
-}
-.nav-item.game-nav.active .nav-badge {
-  background: var(--game-acc);
-  color: #fff;
-}
-.nav-item.game-nav.active .nav-tag {
-  background: var(--game-s);
-  color: #92400e;
-}
-.nav-item.ai-nav.active {
-  color: #075985;
-}
-.nav-item.ai-nav.active .nav-badge {
-  background: var(--ai-acc);
-  color: #fff;
-}
-.nav-item.ai-nav.active .nav-tag {
-  background: var(--ai-s);
-  color: #075985;
-}
-
-/* 사이드바 하단 인쇄 버튼 영역 */
-.sidebar-foot {
-  padding: 12px 14px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(0, 0, 0, 0.12);
-}
-.btn-print {
-  width: 100%;
-  background: #ffd43b;
-  color: #2b2100;
-  border: 0;
-  border-radius: 12px;
-  padding: 10px 14px;
-  font-family: "Jua", sans-serif;
-  font-size: 15.5px;
-  cursor: pointer;
-  box-shadow: 0 3px 0 #c99a00;
-  transition: filter 0.15s ease, transform 0.1s ease;
-}
-.btn-print:hover {
-  filter: brightness(1.05);
-}
-.btn-print:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 0 #c99a00;
-}
-
-/* 모바일/작은 창 상단 보조 바 & 오버레이 */
-.mobile-bar {
-  display: none;
-  position: sticky;
-  top: 0;
-  z-index: 150;
-  background: #1b633c;
-  color: #fff;
-  padding: 9px 14px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
-}
-.mobile-menu-btn {
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 8px;
-  padding: 5px 11px;
-  font-family: "Jua", sans-serif;
-  font-size: 14px;
-  cursor: pointer;
-}
-.mobile-bar-title {
-  font-family: "Jua", sans-serif;
-  font-size: 15.5px;
-  font-weight: 400;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.mobile-print-btn {
-  background: #ffd43b;
-  color: #2b2100;
-  border: 0;
-  border-radius: 999px;
-  padding: 5px 12px;
-  font-family: "Jua", sans-serif;
-  font-size: 13px;
-  cursor: pointer;
-  flex: none;
-}
-.sidebar-backdrop {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  z-index: 190;
-}
-
-/* 오른쪽 본문 영역 */
-.main-area {
-  margin-left: var(--sidebar-w);
-  min-height: 100vh;
-}
-.sheet {
-  scroll-margin-top: 20px;
-}
-
-@media (max-width: 1120px) {
-  .sidebar {
-    transform: translateX(-100%);
-  }
-  .sidebar.open {
-    transform: translateX(0);
-  }
-  .sidebar-close-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .sidebar-backdrop.open {
-    display: block;
-  }
-  .mobile-bar {
+/* ── 2_ai_1_3.html ── */
+:root{--ink: #1e2b26;
+    --muted: #5a6b64;
+    --line: #cfe0d6;
+    --line-strong: #8cc4a4;
+    --soft: #f5faf7;
+    --bg: #e8efe9;
+    --acc: #2e8b57;
+    --acc-d: #1b633c;
+    --acc-s: #e5f5ec;
+    --warn-bg: #fff8e6;
+    --warn-bd: #f0c975;
+    --warn-ink: #7d5200;
+    --bug-bg: #fff2f0;
+    --bug-bd: #f2b8b0;
+    --bug-ink: #9e2a1c;}
+*{box-sizing: border-box;}
+body{margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+    word-break: keep-all;}
+.toolbar{position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1b633c;
+    color: #fff;
+    padding: 10px 20px;
     display: flex;
-  }
-  .main-area {
-    margin-left: 0;
-    overflow-x: auto;
-  }
-  .sheet {
-    scroll-margin-top: 60px;
-  }
-}
-
-/* ── 2_ai_1_3.html (g1) ── */
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.15);}
+:where(.g1) .toolbar-left{display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;}
+.toolbar b{font-family: "Jua", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: .01em;}
+.nav-pills{display: flex;
+    gap: 6px;}
+.nav-pills a{color: #e5f5ec;
+    text-decoration: none;
+    background: rgba(255,255,255,.15);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;}
+.nav-pills a:hover{background: #fff;
+    color: #1b633c;}
+.btn-print{background: #ffd43b;
+    color: #2b2100;
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 18px;
+    font-family: "Jua", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #c99a00;}
+.btn-print:hover{filter: brightness(1.05);}
 :where(.g1) .sheets-wrap{padding: 20px 12px 48px;
     display: flex;
     flex-direction: column;
@@ -713,9 +430,87 @@ body {
     border-radius: 6px;
     padding: 1px 6px;
     margin-bottom: 4px;}
-
-/* ── 2_ai_4_6.html (g2) ── */
+@page{size: A4 portrait;
+    margin: 9mm 11mm;}
+@media print{body{background: #fff;}
+.toolbar{display: none !important;}
+:where(.g1) .sheets-wrap{padding: 0; gap: 0;}
+:where(.g1) .sheet{width: 100%;
+      min-height: 278mm;
+      height: 278mm;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;}
+:where(.g1) .sheet:last-child{page-break-after: auto;
+      break-after: auto;}
+*{-webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;}}
+/* ── 2_ai_4_6.html ── */
+:root{--ink: #1e2b26;
+    --muted: #5a6b64;
+    --line: #cfe0d6;
+    --line-strong: #8cc4a4;
+    --soft: #f5faf7;
+    --bg: #e8efe9;
+    --acc: #2e8b57;
+    --acc-d: #1b633c;
+    --acc-s: #e5f5ec;
+    --warn-bg: #fff8e6;
+    --warn-bd: #f0c975;
+    --warn-ink: #7d5200;
+    --bug-bg: #fff2f0;
+    --bug-bd: #f2b8b0;
+    --bug-ink: #9e2a1c;
+    --game-acc: #d97706;
+    --game-s: #fef3c7;
+    --ai-acc: #0284c7;
+    --ai-s: #e0f2fe;}
+*{box-sizing: border-box;}
 :where(.g2){background:var(--bg)}
+.toolbar{position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1b633c;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.15);}
+:where(.g2) .toolbar-left{display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;}
+.toolbar b{font-family: "Jua", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: .01em;}
+.nav-pills{display: flex;
+    gap: 6px;
+    flex-wrap: wrap;}
+.nav-pills a{color: #e5f5ec;
+    text-decoration: none;
+    background: rgba(255,255,255,.15);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;}
+.nav-pills a:hover{background: #fff;
+    color: #1b633c;}
+.btn-print{background: #ffd43b;
+    color: #2b2100;
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 18px;
+    font-family: "Jua", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #c99a00;}
+.btn-print:hover{filter: brightness(1.05);}
 :where(.g2) .sheets-wrap{padding: 20px 12px 48px;
     display: flex;
     flex-direction: column;
@@ -1157,9 +952,80 @@ body {
     border-radius: 6px;
     padding: 1px 6px;
     margin-bottom: 4px;}
-
-/* ── 2_ai_7_9.html (g3) ── */
+@media print{.toolbar{display: none !important;}
+:where(.g2) .sheets-wrap{padding: 0; gap: 0;}
+:where(.g2) .sheet{width: 100%;
+      min-height: 278mm;
+      height: 278mm;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;}
+:where(.g2) .sheet:last-child{page-break-after: auto;
+      break-after: auto;}
+*{-webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;}}
+/* ── 2_ai_7_9.html ── */
+:root{--ink: #1e2b26;
+    --muted: #5a6b64;
+    --line: #cfe0d6;
+    --line-strong: #8cc4a4;
+    --soft: #f5faf7;
+    --bg: #e8efe9;
+    --acc: #2e8b57;
+    --acc-d: #1b633c;
+    --acc-s: #e5f5ec;
+    --warn-bg: #fff8e6;
+    --warn-bd: #f0c975;
+    --warn-ink: #7d5200;
+    --bug-bg: #fff2f0;
+    --bug-bd: #f2b8b0;
+    --bug-ink: #9e2a1c;}
+*{box-sizing: border-box;}
 :where(.g3){background:var(--bg)}
+.toolbar{position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1b633c;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.15);}
+:where(.g3) .toolbar-left{display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;}
+.toolbar b{font-family: "Jua", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: .01em;}
+.nav-pills{display: flex;
+    gap: 6px;
+    flex-wrap: wrap;}
+.nav-pills a{color: #e5f5ec;
+    text-decoration: none;
+    background: rgba(255,255,255,.15);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;}
+.nav-pills a:hover{background: #fff;
+    color: #1b633c;}
+.btn-print{background: #ffd43b;
+    color: #2b2100;
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 18px;
+    font-family: "Jua", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #c99a00;}
+.btn-print:hover{filter: brightness(1.05);}
 :where(.g3) .sheets-wrap{padding: 20px 12px 48px;
     display: flex;
     flex-direction: column;
@@ -1518,9 +1384,84 @@ body {
     border-radius: 6px;
     padding: 1px 6px;
     margin-bottom: 4px;}
-
-/* ── 2_ai_10_12.html (g4 · 컴팩트 여백 유지) ── */
+@media print{.toolbar{display: none !important;}
+:where(.g3) .sheets-wrap{padding: 0; gap: 0;}
+:where(.g3) .sheet{width: 100%;
+      min-height: 278mm;
+      height: 278mm;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;}
+:where(.g3) .sheet:last-child{page-break-after: auto;
+      break-after: auto;}
+*{-webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;}}
+/* ── 2_ai_10_12.html ── */
+:root{--ink: #1e2b26;
+    --muted: #5a6b64;
+    --line: #cfe0d6;
+    --line-strong: #8cc4a4;
+    --soft: #f5faf7;
+    --bg: #e8efe9;
+    --acc: #2e8b57;
+    --acc-d: #1b633c;
+    --acc-s: #e5f5ec;
+    --warn-bg: #fff8e6;
+    --warn-bd: #f0c975;
+    --warn-ink: #7d5200;
+    --bug-bg: #fff2f0;
+    --bug-bd: #f2b8b0;
+    --bug-ink: #9e2a1c;
+    --game-acc: #d97706;
+    --game-s: #fef3c7;
+    --ai-acc: #0284c7;
+    --ai-s: #e0f2fe;}
+*{box-sizing: border-box;}
 :where(.g4){background:var(--bg);line-height:1.48}
+.toolbar{position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #1b633c;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.15);}
+:where(.g4) .toolbar-left{display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;}
+.toolbar b{font-family: "Jua", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: .01em;}
+.nav-pills{display: flex;
+    gap: 6px;
+    flex-wrap: wrap;}
+.nav-pills a{color: #e5f5ec;
+    text-decoration: none;
+    background: rgba(255,255,255,.15);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;}
+.nav-pills a:hover{background: #fff;
+    color: #1b633c;}
+.btn-print{background: #ffd43b;
+    color: #2b2100;
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 18px;
+    font-family: "Jua", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #c99a00;}
+.btn-print:hover{filter: brightness(1.05);}
 :where(.g4) .sheets-wrap{padding: 20px 12px 48px;
     display: flex;
     flex-direction: column;
@@ -1976,146 +1917,252 @@ body {
     border-radius: 6px;
     padding: 1px 6px;
     margin-bottom: 4px;}
+@media print{.toolbar{display: none !important;}
+:where(.g4) .sheets-wrap{padding: 0; gap: 0;}
+:where(.g4) .sheet{width: 100%;
+      min-height: 278mm;
+      height: 278mm;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;}
+:where(.g4) .sheet:last-child{page-break-after: auto;
+      break-after: auto;}
+*{-webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;}}
+/* 묶음이 바뀌는 첫 장은 새 쪽에서 시작 */
+@media print{.grp+.grp .sheet:first-child{break-before:page;page-break-before:always}}
 
-/* ── A4 인쇄 설정 (사이드바 숨김 & 원본 24페이지 레이아웃 보존) ── */
-@page {
-  size: A4 portrait;
-  margin: 9mm 11mm;
+
+/* index 연결용 */
+.back-link{color:#1b633c;background:#ffd43b;text-decoration:none;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.back-link:hover{filter:brightness(1.06)}
+.sheet{scroll-margin-top:72px}
+
+/* ── 왼쪽 고정 세로 사이드바 목차 프레임 (스타레이드 리포트 통일 스타일) ── */
+:root{--sidebar-w: 272px;}
+html{scroll-behavior: smooth;}
+.sidebar{
+  position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w); z-index: 100;
+  background: linear-gradient(180deg, #1b633c 0%, #13472b 100%);
+  color: #fff; display: flex; flex-direction: column;
+  box-shadow: 3px 0 14px rgba(0,0,0,.16); transition: transform .25s ease;
 }
-@media print {
-  body { background: #fff; }
-  .sidebar,
-  .sidebar-backdrop,
-  .mobile-bar {
-    display: none !important;
-  }
-  .main-area {
-    margin-left: 0 !important;
-    overflow: visible !important;
-  }
-  :where(.g1, .g2, .g3, .g4) .sheets-wrap {
-    padding: 0;
-    gap: 0;
-  }
-  :where(.g1, .g2, .g3, .g4) .sheet {
-    width: 100%;
-    min-height: 278mm;
-    height: 278mm;
-    padding: 0;
-    border-radius: 0;
-    box-shadow: none;
-    page-break-after: always;
-    break-after: page;
-  }
-  :where(.g1, .g2, .g3, .g4) .sheet:last-child {
-    page-break-after: auto;
-    break-after: auto;
-  }
-  /* 묶음이 바뀌는 첫 장은 새 쪽에서 시작 */
-  .grp + .grp .sheet:first-child {
-    break-before: page;
-    page-break-before: always;
-  }
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
+.sidebar-head{
+  padding: 15px 15px 12px; border-bottom: 1px solid rgba(255,255,255,.14);
+  display: flex; flex-direction: column; gap: 9px;
 }
+.sidebar-head-top{display: flex; align-items: center; justify-content: space-between; gap: 6px;}
+.quick-links{display: flex; flex-wrap: wrap; gap: 6px;}
+.sidebar .back-link{
+  display: inline-flex; align-items: center; gap: 4px; color: #1b4d2e; background: #ffd43b;
+  text-decoration: none; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  box-shadow: 0 2px 0 rgba(0,0,0,.18);
+}
+.sidebar .back-link:hover{filter: brightness(1.06);}
+.sidebar-close-btn{
+  display: none; background: rgba(255,255,255,.16); color: #fff; border: 0;
+  width: 28px; height: 28px; border-radius: 8px; font-size: 15px; cursor: pointer;
+}
+.sidebar-title{margin: 0; font-family: "Jua", sans-serif; font-size: 18px; font-weight: 400; line-height: 1.28; color: #fff;}
+.sidebar-title small{display: block; font-family: "Noto Sans KR", sans-serif; font-size: 11.5px; font-weight: 500; color: #bfe3cd; margin-top: 3px;}
+
+.sidebar-nav-wrap{flex: 1; overflow-y: auto; padding: 11px 11px 14px;}
+.sidebar-nav-wrap::-webkit-scrollbar{width: 6px;}
+.sidebar-nav-wrap::-webkit-scrollbar-thumb{background: rgba(255,255,255,.25); border-radius: 999px;}
+.sidebar-nav-label{font-size: 11px; font-weight: 700; color: #a8d8bc; padding: 0 5px 6px; letter-spacing: .03em;}
+.nav-list{display: flex; flex-direction: column; gap: 5px;}
+.nav-item{
+  display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 11px;
+  color: #e9f7ef; text-decoration: none; background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.07); transition: background .15s ease, transform .12s ease;
+}
+.nav-item:hover{background: rgba(255,255,255,.17); transform: translateX(2px);}
+.nav-badge{
+  flex: none; width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.18);
+  color: #fff; font-family: "Jua", sans-serif; font-size: 13.5px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.nav-item.game-nav .nav-badge{background: rgba(245,158,11,.36); color: #fef3c7;}
+.nav-item.ai-nav .nav-badge{background: rgba(56,189,248,.36); color: #e0f2fe;}
+.nav-info{flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;}
+.nav-info b{font-size: 12.6px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.nav-info small{font-size: 10.3px; color: #bfe3cd; line-height: 1.2;}
+.nav-tag{flex: none; font-size: 9.8px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: rgba(255,255,255,.16); color: #e5f5ec;}
+.nav-item.game-nav .nav-tag{background: rgba(251,191,36,.24); color: #fde68a;}
+.nav-item.ai-nav .nav-tag{background: rgba(125,211,252,.24); color: #bae6fd;}
+
+.nav-item.active{background: #fff; color: #144d2e; border-color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.18);}
+.nav-item.active .nav-badge{background: #2e8b57; color: #fff;}
+.nav-item.active .nav-info small{color: #4c6b5a;}
+.nav-item.active .nav-tag{background: #e5f5ec; color: #1b633c;}
+.nav-item.game-nav.active{color: #92400e;}
+.nav-item.game-nav.active .nav-badge{background: #d97706; color: #fff;}
+.nav-item.game-nav.active .nav-info small{color: #b45309;}
+.nav-item.game-nav.active .nav-tag{background: #fef3c7; color: #92400e;}
+.nav-item.ai-nav.active{color: #075985;}
+.nav-item.ai-nav.active .nav-badge{background: #0284c7; color: #fff;}
+.nav-item.ai-nav.active .nav-info small{color: #0369a1;}
+.nav-item.ai-nav.active .nav-tag{background: #e0f2fe; color: #075985;}
+
+.sidebar-foot{
+  padding: 11px 13px 14px; border-top: 1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.16); text-align: center; display: flex; flex-direction: column; gap: 7px;
+}
+.mode-switch{
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 10px; padding: 3px;
+}
+.mode-btn{
+  border: 0; background: transparent; color: #d6f0e1; border-radius: 7px;
+  padding: 5px 6px; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: .15s;
+}
+.mode-btn.on{background: #fff; color: #144d2e; box-shadow: 0 1px 4px rgba(0,0,0,.18);}
+.sidebar-foot .btn-print{
+  width: 100%; background: #ffd43b; color: #2b2100; border: 0; border-radius: 11px;
+  padding: 9px 12px; font-family: "Jua", sans-serif; font-size: 14.5px; cursor: pointer;
+  box-shadow: 0 3px 0 #c99a00;
+}
+.sidebar-foot small{display: block; font-size: 10.8px; color: #bfe3cd;}
+
+.mobile-bar{
+  display: none; position: sticky; top: 0; z-index: 90; background: #1b633c; color: #fff;
+  padding: 9px 14px; align-items: center; justify-content: space-between; gap: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.16);
+}
+.mobile-menu-btn{
+  background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.25);
+  border-radius: 8px; padding: 5px 11px; font-family: "Jua", sans-serif; font-size: 14px; cursor: pointer;
+}
+.mobile-bar-title{font-family: "Jua", sans-serif; font-size: 15px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.mobile-print-btn{background: #ffd43b; color: #2b2100; border: 0; border-radius: 999px; padding: 5px 12px; font-family: "Jua", sans-serif; font-size: 13px; cursor: pointer; flex: none;}
+.backdrop{display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 95;}
+
+.main-area{margin-left: var(--sidebar-w); min-height: 100vh;}
+.sheet{scroll-margin-top: 20px !important;}
+body.single-mode .sheet.chasi-hidden,
+body.single-mode .grp.grp-hidden{display: none !important;}
+
+@media (max-width: 1080px){
+  .sidebar{transform: translateX(-100%);}
+  .sidebar.open{transform: translateX(0);}
+  .sidebar-close-btn{display: inline-flex; align-items: center; justify-content: center;}
+  .backdrop.open{display: block;}
+  .mobile-bar{display: flex;}
+  .main-area{margin-left: 0; overflow-x: auto;}
+  .sheet{scroll-margin-top: 58px !important;}
+}
+@media print{
+  .sidebar, .mobile-bar, .backdrop{display: none !important;}
+  .main-area{margin-left: 0 !important; padding: 0 !important; display: block !important;}
+  body.single-mode .sheet.chasi-hidden,
+  body.single-mode .grp.grp-hidden{display: none !important;}
+  body.single-mode .sheet.single-last{page-break-after: auto !important; break-after: auto !important;}
+  body.single-mode .grp+.grp .sheet:first-child{break-before: auto !important; page-break-before: auto !important;}
+}
+
 </style>
 </head>
 <body>
-
-<!-- 좁은 화면용 상단 보조 바 -->
+<!-- 모바일/태블릿용 상단 바 -->
 <div class="mobile-bar">
   <button type="button" class="mobile-menu-btn" id="openSidebarBtn">☰ 차시 목록</button>
   <span class="mobile-bar-title">📗 2단계 그린 · AI 탐구 보고서 (1~12차시)</span>
   <button type="button" class="mobile-print-btn" onclick="window.print()">🖨️ 인쇄</button>
 </div>
-<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="backdrop" id="sidebarBackdrop"></div>
 
 <!-- 왼쪽 고정 세로 사이드바 -->
-<aside class="sidebar" id="sidebar" aria-label="차시별 탐구 보고서 목차">
+<aside class="sidebar" id="sidebar" aria-label="2단계 그린 차시별 목차">
   <div class="sidebar-head">
     <div class="sidebar-head-top">
-      <a class="back-link" href="index.html">← 수업 자료로</a>
-      <button type="button" class="sidebar-close-btn" id="closeSidebarBtn" aria-label="목록 닫기">✕</button>
+      <div class="quick-links">
+        <a class="back-link" href="index.html">← 수업 자료로</a>
+      </div>
+      <button type="button" class="sidebar-close-btn" id="closeSidebarBtn" aria-label="목차 닫기">✕</button>
     </div>
     <h1 class="sidebar-title">
       📗 2단계 그린 · AI 탐구 보고서
-      <small>1~12차시 전체 활동지 (앞·뒷면)</small>
+      <small>생활 앱·게임·AI Canvas (1~12차시 · 24쪽)</small>
     </h1>
   </div>
 
   <div class="sidebar-nav-wrap">
-    <div class="sidebar-nav-label">차시별 바로가기 (1~12차시)</div>
+    <div class="sidebar-nav-label">차시별 바로가기 (세로 목차)</div>
     <nav class="nav-list" id="chasiNav">
-      <a class="nav-item active" href="#chasi1" data-target="chasi1">
+      <a class="nav-item active" href="#chasi1" data-target="chasi1" data-chasi="1">
         <span class="nav-badge">01</span>
-        <span class="nav-text">하루 시간표 도우미</span>
+        <span class="nav-info"><b>하루 시간표 도우미</b><small>생활 앱 · 앞/뒷면</small></span>
       </a>
-      <a class="nav-item" href="#chasi2" data-target="chasi2">
+      <a class="nav-item" href="#chasi2" data-target="chasi2" data-chasi="2">
         <span class="nav-badge">02</span>
-        <span class="nav-text">준비물 체크리스트</span>
+        <span class="nav-info"><b>준비물 체크리스트</b><small>생활 앱 · 앞/뒷면</small></span>
       </a>
-      <a class="nav-item" href="#chasi3" data-target="chasi3">
+      <a class="nav-item" href="#chasi3" data-target="chasi3" data-chasi="3">
         <span class="nav-badge">03</span>
-        <span class="nav-text">독서 기록장</span>
+        <span class="nav-info"><b>독서 기록장</b><small>생활 앱 · 앞/뒷면</small></span>
       </a>
-      <a class="nav-item" href="#chasi4" data-target="chasi4">
+      <a class="nav-item" href="#chasi4" data-target="chasi4" data-chasi="4">
         <span class="nav-badge">04</span>
-        <span class="nav-text">용돈 기록장</span>
+        <span class="nav-info"><b>용돈 기록장</b><small>생활 앱 · 앞/뒷면</small></span>
       </a>
-      <a class="nav-item game-nav" href="#chasi5" data-target="chasi5">
+      <a class="nav-item game-nav" href="#chasi5" data-target="chasi5" data-chasi="5">
         <span class="nav-badge">05</span>
-        <span class="nav-text">과일 팡팡 게임</span>
+        <span class="nav-info"><b>과일 팡팡 게임</b><small>게임 제작 ① · 앞/뒷면</small></span>
         <span class="nav-tag">게임</span>
       </a>
-      <a class="nav-item ai-nav" href="#chasi6" data-target="chasi6">
+      <a class="nav-item ai-nav" href="#chasi6" data-target="chasi6" data-chasi="6">
         <span class="nav-badge">06</span>
-        <span class="nav-text">AI canvas 교육</span>
-        <span class="nav-tag">AI</span>
+        <span class="nav-info"><b>AI Canvas · 칼로리 예측</b><small>AI Canvas ① · 앞/뒷면</small></span>
+        <span class="nav-tag">AI실습</span>
       </a>
-      <a class="nav-item" href="#chasi7" data-target="chasi7">
+      <a class="nav-item" href="#chasi7" data-target="chasi7" data-chasi="7">
         <span class="nav-badge">07</span>
-        <span class="nav-text">급식 메뉴 알레르기 확인표</span>
+        <span class="nav-info"><b>급식 메뉴 알레르기 확인표</b><small>생활 앱 · 앞/뒷면</small></span>
       </a>
-      <a class="nav-item" href="#chasi8" data-target="chasi8">
+      <a class="nav-item" href="#chasi8" data-target="chasi8" data-chasi="8">
         <span class="nav-badge">08</span>
-        <span class="nav-text">감정 날씨 일기</span>
+        <span class="nav-info"><b>감정 날씨 일기</b><small>생활 앱 · 앞/뒷면</small></span>
       </a>
-      <a class="nav-item" href="#chasi9" data-target="chasi9">
+      <a class="nav-item" href="#chasi9" data-target="chasi9" data-chasi="9">
         <span class="nav-badge">09</span>
-        <span class="nav-text">물 마시기 도우미</span>
+        <span class="nav-info"><b>물 마시기 도우미</b><small>생활 앱 · 앞/뒷면</small></span>
       </a>
-      <a class="nav-item game-nav" href="#chasi10" data-target="chasi10">
+      <a class="nav-item game-nav" href="#chasi10" data-target="chasi10" data-chasi="10">
         <span class="nav-badge">10</span>
-        <span class="nav-text">냥이 우주택배 게임</span>
+        <span class="nav-info"><b>냥이 우주택배 게임</b><small>게임 제작 ② · 앞/뒷면</small></span>
         <span class="nav-tag">게임</span>
       </a>
-      <a class="nav-item" href="#chasi11" data-target="chasi11">
+      <a class="nav-item" href="#chasi11" data-target="chasi11" data-chasi="11">
         <span class="nav-badge">11</span>
-        <span class="nav-text">바른 자세·눈 휴식 타이머</span>
+        <span class="nav-info"><b>바른 자세·눈 휴식 타이머</b><small>생활 앱 · 앞/뒷면</small></span>
       </a>
-      <a class="nav-item ai-nav" href="#chasi12" data-target="chasi12">
+      <a class="nav-item ai-nav" href="#chasi12" data-target="chasi12" data-chasi="12">
         <span class="nav-badge">12</span>
-        <span class="nav-text">AI canvas 교육</span>
-        <span class="nav-tag">AI</span>
+        <span class="nav-info"><b>AI Canvas · 독버섯 분류</b><small>AI Canvas ② · 앞/뒷면</small></span>
+        <span class="nav-tag">AI실습</span>
       </a>
     </nav>
   </div>
 
   <div class="sidebar-foot">
-    <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 인쇄 / PDF 저장</button>
+    <div class="mode-switch" role="group" aria-label="보기 방식 선택">
+      <button type="button" class="mode-btn on" id="modeAllBtn">📚 전체 보기</button>
+      <button type="button" class="mode-btn" id="modeSingleBtn">📄 선택 차시만</button>
+    </div>
+    <button type="button" class="btn-print" id="printBtn" onclick="window.print()">🖨️ 전체 12차시 A4 인쇄 / PDF</button>
+    <small id="footInfo">총 12차시 · 양면 24쪽 (A4 세로)</small>
   </div>
 </aside>
 
-<!-- 오른쪽 A4 시트 본문 영역 -->
 <main class="main-area">
 <div class="grp g1">
 <div class="sheets-wrap">
 
   <!-- ==================== 1차시 앞면 ==================== -->
-  <article class="sheet" id="chasi1">
+  <article data-chasi="1" class="sheet" id="chasi1">
     <div>
       <header class="rp-head">
         <div class="rp-badge-box">
@@ -2208,7 +2255,7 @@ body {
   </article>
 
   <!-- ==================== 1차시 뒷면 ==================== -->
-  <article class="sheet">
+  <article data-chasi="1" class="sheet">
     <div>
       <header class="rp-head compact-head">
         <div class="rp-badge-box">
@@ -2308,7 +2355,7 @@ body {
   </article>
 
   <!-- ==================== 2차시 앞면 ==================== -->
-  <article class="sheet" id="chasi2">
+  <article data-chasi="2" class="sheet" id="chasi2">
     <div>
       <header class="rp-head">
         <div class="rp-badge-box">
@@ -2401,7 +2448,7 @@ body {
   </article>
 
   <!-- ==================== 2차시 뒷면 ==================== -->
-  <article class="sheet">
+  <article data-chasi="2" class="sheet">
     <div>
       <header class="rp-head compact-head">
         <div class="rp-badge-box">
@@ -2501,7 +2548,7 @@ body {
   </article>
 
   <!-- ==================== 3차시 앞면 ==================== -->
-  <article class="sheet" id="chasi3">
+  <article data-chasi="3" class="sheet" id="chasi3">
     <div>
       <header class="rp-head">
         <div class="rp-badge-box">
@@ -2595,7 +2642,7 @@ body {
   </article>
 
   <!-- ==================== 3차시 뒷면 ==================== -->
-  <article class="sheet">
+  <article data-chasi="3" class="sheet">
     <div>
       <header class="rp-head compact-head">
         <div class="rp-badge-box">
@@ -2700,7 +2747,7 @@ body {
 <div class="sheets-wrap">
 
   <!-- ==================== 4차시 앞면 ==================== -->
-  <article class="sheet" id="chasi4">
+  <article data-chasi="4" class="sheet" id="chasi4">
     <div>
       <header class="rp-head">
         <div class="rp-badge-box">
@@ -2793,7 +2840,7 @@ body {
   </article>
 
   <!-- ==================== 4차시 뒷면 ==================== -->
-  <article class="sheet">
+  <article data-chasi="4" class="sheet">
     <div>
       <header class="rp-head compact-head">
         <div class="rp-badge-box">
@@ -2893,7 +2940,7 @@ body {
   </article>
 
   <!-- ==================== 5차시 앞면 (게임 제작) ==================== -->
-  <article class="sheet game-theme" id="chasi5">
+  <article data-chasi="5" class="sheet game-theme" id="chasi5">
     <div>
       <header class="rp-head">
         <div class="rp-badge-box">
@@ -2987,7 +3034,7 @@ body {
   </article>
 
   <!-- ==================== 5차시 뒷면 ==================== -->
-  <article class="sheet game-theme">
+  <article data-chasi="5" class="sheet game-theme">
     <div>
       <header class="rp-head compact-head">
         <div class="rp-badge-box">
@@ -3087,7 +3134,7 @@ body {
   </article>
 
   <!-- ==================== 6차시 앞면 (AI canvas 교육) ==================== -->
-  <article class="sheet ai-theme" id="chasi6">
+  <article data-chasi="6" class="sheet ai-theme" id="chasi6">
     <div>
       <header class="rp-head">
         <div class="rp-badge-box">
@@ -3180,7 +3227,7 @@ body {
   </article>
 
   <!-- ==================== 6차시 뒷면 ==================== -->
-  <article class="sheet ai-theme">
+  <article data-chasi="6" class="sheet ai-theme">
     <div>
       <header class="rp-head compact-head">
         <div class="rp-badge-box">
@@ -3278,7 +3325,7 @@ body {
 <div class="sheets-wrap">
 
   <!-- ==================== 7차시 앞면 ==================== -->
-  <article class="sheet" id="chasi7">
+  <article data-chasi="7" class="sheet" id="chasi7">
     <div>
       <header class="rp-head">
         <div class="rp-badge-box">
@@ -3371,7 +3418,7 @@ body {
   </article>
 
   <!-- ==================== 7차시 뒷면 ==================== -->
-  <article class="sheet">
+  <article data-chasi="7" class="sheet">
     <div>
       <header class="rp-head compact-head">
         <div class="rp-badge-box">
@@ -3471,7 +3518,7 @@ body {
   </article>
 
   <!-- ==================== 8차시 앞면 ==================== -->
-  <article class="sheet" id="chasi8">
+  <article data-chasi="8" class="sheet" id="chasi8">
     <div>
       <header class="rp-head">
         <div class="rp-badge-box">
@@ -3565,7 +3612,7 @@ body {
   </article>
 
   <!-- ==================== 8차시 뒷면 ==================== -->
-  <article class="sheet">
+  <article data-chasi="8" class="sheet">
     <div>
       <header class="rp-head compact-head">
         <div class="rp-badge-box">
@@ -3665,7 +3712,7 @@ body {
   </article>
 
   <!-- ==================== 9차시 앞면 ==================== -->
-  <article class="sheet" id="chasi9">
+  <article data-chasi="9" class="sheet" id="chasi9">
     <div>
       <header class="rp-head">
         <div class="rp-badge-box">
@@ -3758,7 +3805,7 @@ body {
   </article>
 
   <!-- ==================== 9차시 뒷면 ==================== -->
-  <article class="sheet">
+  <article data-chasi="9" class="sheet">
     <div>
       <header class="rp-head compact-head">
         <div class="rp-badge-box">
@@ -3863,7 +3910,7 @@ body {
 <div class="sheets-wrap">
 
   <!-- ==================== 10차시 앞면 (게임 제작 ②) ==================== -->
-  <article class="sheet game-theme" id="chasi10">
+  <article data-chasi="10" class="sheet game-theme" id="chasi10">
     <div>
       <header class="rp-head">
         <div class="rp-badge-box">
@@ -3957,7 +4004,7 @@ body {
   </article>
 
   <!-- ==================== 10차시 뒷면 ==================== -->
-  <article class="sheet game-theme">
+  <article data-chasi="10" class="sheet game-theme">
     <div>
       <header class="rp-head compact-head">
         <div class="rp-badge-box">
@@ -4057,7 +4104,7 @@ body {
   </article>
 
   <!-- ==================== 11차시 앞면 ==================== -->
-  <article class="sheet" id="chasi11">
+  <article data-chasi="11" class="sheet" id="chasi11">
     <div>
       <header class="rp-head">
         <div class="rp-badge-box">
@@ -4150,7 +4197,7 @@ body {
   </article>
 
   <!-- ==================== 11차시 뒷면 ==================== -->
-  <article class="sheet">
+  <article data-chasi="11" class="sheet">
     <div>
       <header class="rp-head compact-head">
         <div class="rp-badge-box">
@@ -4259,7 +4306,7 @@ body {
   </article>
 
   <!-- ==================== 12차시 앞면 (AI canvas 교육 ②) ==================== -->
-  <article class="sheet ai-theme" id="chasi12">
+  <article data-chasi="12" class="sheet ai-theme" id="chasi12">
     <div>
       <header class="rp-head">
         <div class="rp-badge-box">
@@ -4361,7 +4408,7 @@ body {
   </article>
 
   <!-- ==================== 12차시 뒷면 ==================== -->
-  <article class="sheet ai-theme">
+  <article data-chasi="12" class="sheet ai-theme">
     <div>
       <header class="rp-head compact-head">
         <div class="rp-badge-box">
@@ -4455,72 +4502,141 @@ body {
 
 </div>
 </div>
-</main>
 
+</main>
 <script>
 (function () {
   var sidebar = document.getElementById('sidebar');
   var backdrop = document.getElementById('sidebarBackdrop');
   var openBtn = document.getElementById('openSidebarBtn');
   var closeBtn = document.getElementById('closeSidebarBtn');
+  var modeAllBtn = document.getElementById('modeAllBtn');
+  var modeSingleBtn = document.getElementById('modeSingleBtn');
+  var printBtn = document.getElementById('printBtn');
+  var footInfo = document.getElementById('footInfo');
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('#chasiNav .nav-item'));
+  var sheets = Array.prototype.slice.call(document.querySelectorAll('.sheet[data-chasi]'));
+  var grps = Array.prototype.slice.call(document.querySelectorAll('.grp'));
   var targets = navLinks.map(function (link) {
     return document.getElementById(link.getAttribute('data-target'));
   });
 
-  function setSidebarOpen(isOpen) {
+  var viewMode = 'all';
+  var activeNum = 1;
+
+  function toggleSidebar(open) {
     if (!sidebar || !backdrop) return;
-    sidebar.classList.toggle('open', isOpen);
-    backdrop.classList.toggle('open', isOpen);
+    sidebar.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+  }
+  if (openBtn) openBtn.addEventListener('click', function () { toggleSidebar(true); });
+  if (closeBtn) closeBtn.addEventListener('click', function () { toggleSidebar(false); });
+  if (backdrop) backdrop.addEventListener('click', function () { toggleSidebar(false); });
+
+  function setActive(num, scrollNav) {
+    activeNum = num;
+    navLinks.forEach(function (link) {
+      var on = Number(link.getAttribute('data-chasi')) === num;
+      link.classList.toggle('active', on);
+      if (on && scrollNav && window.innerWidth > 1080) {
+        link.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+    if (printBtn) {
+      printBtn.textContent = viewMode === 'single'
+        ? ('🖨️ ' + num + '차시만 A4 인쇄 / PDF')
+        : '🖨️ 전체 12차시 A4 인쇄 / PDF';
+    }
+    if (footInfo) {
+      footInfo.textContent = viewMode === 'single'
+        ? (num + '차시 앞·뒷면 2쪽만 인쇄돼요')
+        : '총 12차시 · 양면 24쪽 (A4 세로)';
+    }
   }
 
-  if (openBtn) {
-    openBtn.addEventListener('click', function () { setSidebarOpen(true); });
-  }
-  if (closeBtn) {
-    closeBtn.addEventListener('click', function () { setSidebarOpen(false); });
-  }
-  if (backdrop) {
-    backdrop.addEventListener('click', function () { setSidebarOpen(false); });
+  function applyMode() {
+    document.body.classList.toggle('single-mode', viewMode === 'single');
+    if (modeAllBtn) modeAllBtn.classList.toggle('on', viewMode === 'all');
+    if (modeSingleBtn) modeSingleBtn.classList.toggle('on', viewMode === 'single');
+    sheets.forEach(function (s) {
+      s.classList.remove('single-last');
+      var hide = viewMode === 'single' && Number(s.getAttribute('data-chasi')) !== activeNum;
+      s.classList.toggle('chasi-hidden', hide);
+    });
+    if (viewMode === 'single') {
+      var vis = sheets.filter(function (s) { return !s.classList.contains('chasi-hidden'); });
+      if (vis.length) vis[vis.length - 1].classList.add('single-last');
+    }
+    grps.forEach(function (g) {
+      var anyVis = !!g.querySelector('.sheet:not(.chasi-hidden)');
+      g.classList.toggle('grp-hidden', viewMode === 'single' && !anyVis);
+    });
+    setActive(activeNum, false);
   }
 
   navLinks.forEach(function (link) {
-    link.addEventListener('click', function () {
-      setSidebarOpen(false);
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var n = Number(link.getAttribute('data-chasi'));
+      setActive(n, false);
+      toggleSidebar(false);
+      if (viewMode === 'single') {
+        applyMode();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        var t = document.getElementById('chasi' + n);
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      try { history.replaceState(null, '', '#chasi' + n); } catch (err) {}
     });
   });
 
-  // 스크롤 위치에 따라 현재 차시(앞·뒷면 모두 포함) 활성화
-  var ticking = false;
-  function updateActiveNav() {
-    var scrollPos = window.scrollY + window.innerHeight * 0.28;
-    var activeIdx = 0;
+  if (modeAllBtn) modeAllBtn.addEventListener('click', function () {
+    viewMode = 'all';
+    applyMode();
+    var t = document.getElementById('chasi' + activeNum);
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  if (modeSingleBtn) modeSingleBtn.addEventListener('click', function () {
+    viewMode = 'single';
+    applyMode();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
+  var ticking = false;
+  function updateActiveLesson() {
+    if (viewMode !== 'all') { ticking = false; return; }
+    var probeY = window.scrollY + window.innerHeight * 0.28;
+    var activeIdx = 0;
     for (var i = 0; i < targets.length; i++) {
       var el = targets[i];
       if (!el) continue;
       var top = el.getBoundingClientRect().top + window.scrollY;
-      if (scrollPos >= top) {
-        activeIdx = i;
-      }
+      if (probeY >= top) activeIdx = i;
     }
-
-    navLinks.forEach(function (link, idx) {
-      var isActive = idx === activeIdx;
-      link.classList.toggle('active', isActive);
-    });
+    setActive(activeIdx + 1, false);
     ticking = false;
   }
 
   window.addEventListener('scroll', function () {
     if (!ticking) {
-      window.requestAnimationFrame(updateActiveNav);
+      window.requestAnimationFrame(updateActiveLesson);
       ticking = true;
     }
   }, { passive: true });
+  window.addEventListener('resize', updateActiveLesson);
 
-  window.addEventListener('resize', updateActiveNav);
-  updateActiveNav();
+  var m = location.hash.match(/^#chasi(\d+)$/);
+  if (m) {
+    var hn = Number(m[1]);
+    if (hn >= 1 && hn <= 12) {
+      setActive(hn, true);
+      var targetEl = document.getElementById('chasi' + hn);
+      if (targetEl) setTimeout(function () { targetEl.scrollIntoView({ block: 'start' }); }, 50);
+    }
+  } else {
+    updateActiveLesson();
+  }
 })();
 </script>
 </body>
