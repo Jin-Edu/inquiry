@@ -15,7 +15,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:19px;line-height:1.7;word-break:keep-all}
-.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1520px;margin:0 auto;padding:0 22px}
 a{color:var(--acc-d);text-underline-offset:3px}
 h1,h2,h3,h4{line-height:1.3;margin:0}
 p{margin:.6em 0}
@@ -46,7 +46,7 @@ p{margin:.6em 0}
 .main-panel.active{display:block}
 
 /* 2단 프레임 레이아웃 (왼쪽 목차 사이드바 + 오른쪽 본문) */
-.layout{display:grid;grid-template-columns:276px minmax(0,1fr);gap:28px;align-items:start;padding-top:22px;padding-bottom:16px}
+.layout{display:grid;grid-template-columns:256px minmax(0,1fr) 272px;gap:22px;align-items:start;padding-top:22px;padding-bottom:16px}
 .content-col{min-width:0}
 
 /* 왼쪽 목차 프레임 */
@@ -564,6 +564,96 @@ body{line-height:1.8}
 @media (max-width:820px){
   #lesson .l6 .road,#lesson .l6 .wgrid{grid-template-columns:1fr}
 }
+
+/* 오른쪽 프레임 · 초등 3~4학년용 스타레이드 쉬운 용어 사전 (.side-gloss) */
+.layout.gloss-collapsed{grid-template-columns:256px minmax(0,1fr)}
+.layout.gloss-collapsed .side-gloss{display:none}
+
+.side-gloss{
+  position:sticky;top:18px;max-height:calc(100vh - 36px);overflow-y:auto;
+  background:var(--card);border:1.5px solid #b9dfc8;border-radius:18px;
+  padding:15px 13px;box-shadow:0 6px 20px rgba(29,106,65,.08);
+  display:flex;flex-direction:column;gap:10px;
+}
+.side-gloss::-webkit-scrollbar{width:6px}
+.side-gloss::-webkit-scrollbar-thumb{background:#cfe0d6;border-radius:999px}
+.gloss-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding-bottom:9px;border-bottom:2px solid var(--acc-s);
+}
+.gloss-head b{font-size:16.5px;font-weight:900;color:var(--acc-d);letter-spacing:-.01em}
+.gloss-hide-btn{
+  font:inherit;font-size:12px;font-weight:800;color:var(--muted);
+  background:var(--soft);border:1px solid var(--line);border-radius:999px;
+  padding:2px 9px;cursor:pointer;white-space:nowrap;transition:.15s;
+}
+.gloss-hide-btn:hover{border-color:var(--acc);color:var(--acc-d);background:var(--acc-s)}
+
+.gloss-ctx{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  background:var(--acc-s);border:1px solid #b9dfc8;border-radius:11px;padding:6px 10px;
+}
+.gloss-ctx span{font-size:12.5px;font-weight:900;color:var(--acc-d)}
+.gloss-scope-tabs{display:inline-flex;gap:4px}
+.gscope-btn{
+  font:inherit;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;
+  border:1px solid #a8dbbd;background:#fff;color:var(--acc-d);cursor:pointer;transition:.15s;
+}
+.gscope-btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+.gloss-search{
+  width:100%;padding:7px 10px;border:1.5px solid #b9dfc8;border-radius:10px;
+  font:inherit;font-size:13.5px;color:var(--ink);background:#f6fbf8;
+}
+.gloss-search:focus{outline:2px solid #b9dfc8;border-color:var(--acc);background:#fff}
+
+.gloss-list{display:flex;flex-direction:column;gap:8px}
+.gcard{
+  background:var(--soft);border:1.3px solid var(--line);border-radius:13px;
+  padding:10px 11px;transition:.15s;
+}
+.gcard:hover{border-color:#a8dbbd;background:#f2fbf5}
+.gcard-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.gcard-top b{font-size:14.8px;font-weight:900;color:var(--ink)}
+.gcard-top small{font-size:11px;font-weight:800;color:var(--acc-d);background:#fff;border:1px solid #b9dfc8;padding:0 6px;border-radius:999px}
+.gcard p{margin:0;font-size:13.5px;line-height:1.52;color:#2f3e39}
+.gcard .gex{
+  margin-top:5px;padding:5px 8px;border-radius:8px;background:#fff;
+  border:1px dashed #a8dbbd;font-size:12.4px;line-height:1.45;color:var(--acc-d);font-weight:600;
+}
+.gloss-empty{text-align:center;padding:18px 8px;font-size:13.5px;color:var(--muted)}
+
+/* 플로팅 용어 사전 열기 버튼 (접힘 상태 또는 1240px 이하 화면) */
+.gloss-fab{
+  display:none;position:fixed;right:18px;bottom:22px;z-index:55;
+  align-items:center;gap:7px;padding:10px 16px;border-radius:999px;border:2px solid #a8dbbd;
+  background:linear-gradient(135deg,#2e8b57 0%,#1d6a41 100%);color:#fff;
+  font-family:"Jua","Noto Sans KR",sans-serif;font-size:17px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(29,106,65,.32);transition:.15s;
+}
+.gloss-fab:hover{filter:brightness(1.07);transform:translateY(-2px)}
+body.gloss-show-fab .gloss-fab{display:inline-flex}
+.gloss-backdrop{
+  display:none;position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:58;
+}
+.gloss-backdrop.open{display:block}
+
+@media (max-width:1240px){
+  .layout{grid-template-columns:256px minmax(0,1fr)}
+  .side-gloss{
+    display:none;position:fixed;top:14px;right:14px;bottom:14px;width:min(330px,calc(100vw - 28px));
+    max-height:none;z-index:60;box-shadow:0 14px 36px rgba(15,23,42,.26);
+  }
+  .side-gloss.drawer-open{display:flex}
+  .gloss-fab{display:inline-flex}
+}
+@media (max-width:980px){
+  .layout,.layout.gloss-collapsed{grid-template-columns:1fr;gap:16px;padding-top:16px}
+}
+@media print{
+  .side-gloss,.gloss-fab,.gloss-backdrop{display:none!important}
+}
+
 </style>
 <style>
 .cover-actions{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
@@ -643,7 +733,25 @@ body{line-height:1.8}
       <div id="lesson"></div>
     </section>
   </div>
+  <!-- 오른쪽 프레임 · 초등 3~4학년용 스타레이드 쉬운 용어 사전 -->
+  <aside class="side-gloss" id="sideGloss" aria-label="쉬운 용어 사전">
+    <div class="gloss-head">
+      <b>📖 쉬운 용어 사전</b>
+      <button type="button" class="gloss-hide-btn" id="btnHideGloss" title="용어 사전 접기">접기 ✕</button>
+    </div>
+    <div class="gloss-ctx">
+      <span id="glossCtxLabel">🚀 1차시 쉬운 낱말</span>
+      <div class="gloss-scope-tabs" role="tablist">
+        <button type="button" class="gscope-btn on" id="btnGScopeCur" data-scope="cur">이번 차시</button>
+        <button type="button" class="gscope-btn" id="btnGScopeAll" data-scope="all">전체</button>
+      </div>
+    </div>
+    <input type="search" class="gloss-search" id="glossSearch" placeholder="🔍 어려운 낱말 찾기 (예: 좌표, 보스)" aria-label="용어 검색">
+    <div class="gloss-list" id="glossList"></div>
+  </aside>
 </main>
+<div class="gloss-backdrop" id="glossBackdrop"></div>
+<button type="button" class="gloss-fab" id="btnOpenGloss" aria-label="쉬운 용어 사전 열기">📖 용어 사전</button>
 <footer class="wrap foot">스타레이드 제작 8차시(24교시) 수업 자료 · 2026. 11. 25.</footer>
 <div id="toast" class="toast"></div>
 <script>
@@ -880,7 +988,7 @@ function render(){const x=L[idx],Q=QUIZ[x.n],G=guides(x);makeNav();
   '<div class="question-wrap"><div class="question"><small>오늘의 탐구 질문</small><b>'+esc(x.q)+'</b></div></div>'+
   '<div class="tabs">'+tabs.map((t,i)=>'<button class="tab'+(i?'':' on')+'" data-i="'+i+'">'+t+'</button>').join('')+'</div>'+
   [p1,p2,p3].map((h,i)=>'<div class="sr-pane'+(i?'':' on')+'">'+h+G[i]+'</div>').join('');
- document.querySelectorAll('#lesson .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lesson .tab').forEach(t=>t.classList.toggle('on',t===b));document.querySelectorAll('#lesson .sr-pane').forEach((p,i)=>p.classList.toggle('on',i===+b.dataset.i));fitAll()});fitAll()}
+ document.querySelectorAll('#lesson .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lesson .tab').forEach(t=>t.classList.toggle('on',t===b));document.querySelectorAll('#lesson .sr-pane').forEach((p,i)=>p.classList.toggle('on',i===+b.dataset.i));fitAll();if(typeof setGlossaryContext==='function')setGlossaryContext(String(x.n));});fitAll()}
 const fit=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
 const fitAll=()=>document.querySelectorAll('.sr-pane.on .prompt-row textarea').forEach(fit);
 document.addEventListener('input',e=>{if(e.target.matches('.prompt-row textarea'))fit(e.target)});
@@ -906,6 +1014,125 @@ document.addEventListener('click',e=>{const b=e.target.closest('.add-line,.remov
  if(b.classList.contains('add-line')&&n<12){rows.insertAdjacentHTML('beforeend',row(n+1,''));fit(rows.lastElementChild.querySelector('textarea'))}
  if(b.classList.contains('remove-line')&&n>1)rows.lastElementChild.remove();
  const m=rows.children.length;g.querySelector('.add-line').disabled=m>=12;g.querySelector('.remove-line').disabled=m<=1});
+
+/* =========================================================================
+   오른쪽 프레임 · 차시별 쉬운 용어 사전 (초등 3~4학년 눈높이 자동 연동)
+   ========================================================================= */
+const STAR_GLOSSARY = {"1": {"label": "🚀 1차시 쉬운 낱말", "items": [{"term": "화면 나누기", "en": "구역 배치", "def": "게임 화면(왼쪽), 상태 칸(오른쪽), 버튼 조작부(아래쪽)처럼 화면을 역할별로 깔끔하게 나누는 거예요.", "ex": "미리 구역을 나눠 두면 나중에 점수판이나 보스를 붙이기 쉬워요."}, {"term": "좌표 (위치)", "en": "자리 주소", "def": "우주선이 게임 화면 안에서 왼쪽·오른쪽·위·아래 어느 자리에 있는지 알려 주는 숫자 주소예요.", "ex": "오른쪽 방향키를 누르면 우주선의 가로 좌표가 커져요."}, {"term": "입력 (조작)", "en": "명령 넣기", "def": "PC 방향키를 누르거나 휴대폰 화면을 손가락으로 끌어 우주선에 움직이라고 명령하는 거예요.", "ex": "조작부 가운데를 누르지 않아도 손가락을 댄 곳에서 끈 방향으로 가요."}, {"term": "가장자리 한계", "en": "벽 막기", "def": "우주선이 게임 화면 끝을 넘어 사라지지 않도록 보이지 않는 벽처럼 막아 주는 규칙이에요.", "ex": "오른쪽 끝까지 계속 밀어도 우주선이 화면 안에 멈춰 있어요."}, {"term": "화면 맞춤 배치", "en": "반응형 화면", "def": "PC, 태블릿, 휴대폰처럼 화면 크기가 달라도 게임 화면과 버튼이 잘리지 않게 자동으로 맞추는 거예요.", "ex": "휴대폰에서도 아래쪽 FIRE 버튼과 조작부가 한눈에 보여요."}, {"term": "배포 (AI Canvas)", "en": "웹 주소 만들기", "def": "페이지(샌드박스 넣기) → 애플리케이션 → 배포하기 노드를 연결해 친구와 공유할 게임 주소를 만드는 거예요.", "ex": "만든 주소를 휴대폰으로 열면 내가 만든 우주선이 바로 움직여요."}]}, "2": {"label": "🔫 2차시 쉬운 낱말", "items": [{"term": "발사체", "en": "우주선 총알", "def": "FIRE 버튼이나 스페이스바를 누를 때 우주선 앞쪽에서 위쪽으로 곧게 날아가는 레이저나 총알이에요.", "ex": "나중에 적에게 닿으면 적의 체력을 1씩 줄여 줘요."}, {"term": "발사 간격", "en": "쏘는 빠르기", "def": "FIRE 버튼을 꾹 누르고 있어도 발사체가 한꺼번에 쏟아지지 않고 일정한 시간마다 나가게 하는 규칙이에요.", "ex": "간격이 없으면 발사체가 너무 많이 나와 게임이 느려져요."}, {"term": "화면 밖 사라짐", "en": "메모리 청소", "def": "화면 위쪽으로 날아간 발사체를 목록에서 깨끗이 지워 게임이 느려지지 않게 지켜 주는 규칙이에요.", "ex": "안 지우면 보이지 않는 발사체가 계속 쌓여서 화면이 버벅거려요."}, {"term": "상태 칸 (점수판)", "en": "게임 정보판", "def": "SCORE(점수), WAVE(단계), SHIPS(남은 목숨), WEAPON(무기 단계)을 한눈에 보여 주는 오른쪽 칸이에요.", "ex": "처음 게임을 열면 SCORE 000000, WAVE 01, SHIPS ♥ ♥ ♥이 보여요."}, {"term": "일시정지", "en": "잠깐 멈추기", "def": "게임 도중 버튼을 눌러 우주선, 발사체, 소리를 모두 멈췄다가 다시 누르면 그 자리에서 이어하는 기능이에요.", "ex": "일시정지 중에는 우주선이 움직이거나 소리가 나지 않아야 해요."}, {"term": "효과음", "en": "짧은 게임 소리", "def": "발사할 때처럼 어떤 동작이 일어날 때 짧게 들려 게임의 재미를 더해 주는 소리예요.", "ex": "교실에서는 너무 크지 않게 조절하고 필요하면 끌 수 있게 해요."}]}, "3": {"label": "👾 3차시 쉬운 낱말", "items": [{"term": "체력 (HP)", "en": "버티는 힘", "def": "적이 터지기 전까지 발사체를 몇 번 맞을 수 있는지 저장한 숫자예요. 종류마다 따로 저장해요.", "ex": "소형 적은 2번, 중형 적은 3번, 대형 적은 4번 맞혀야 터져요."}, {"term": "웨이브 (WAVE)", "en": "게임 단계", "def": "적 무리가 나오는 한 차례(단계)를 뜻해요. 적을 모두 물리치면 WAVE 01에서 WAVE 02로 올라가요.", "ex": "웨이브가 올라갈수록 적이 더 강해지고 10·20·30웨이브엔 보스가 나와요."}, {"term": "충돌 판정", "en": "닿았는지 확인", "def": "내 발사체가 적에게 닿았는지, 적이나 적 발사체가 내 우주선에 닿았는지 컴퓨터가 확인하는 규칙이에요.", "ex": "닿았다고 판정되면 적 체력이 줄거나 내 목숨 ♥가 하나 줄어요."}, {"term": "목숨 (SHIPS ♥)", "en": "남은 기회", "def": "내 우주선이 적의 공격을 견딜 수 있는 기회 3개예요. ♥ 3개를 모두 잃으면 게임오버가 돼요.", "ex": "게임오버 화면에서 '다시 시작'을 누르면 목숨이 다시 3개가 돼요."}, {"term": "맞은 직후 안전 시간", "en": "잠깐 무적", "def": "적에게 한 번 맞았을 때 목숨이 순식간에 3개 다 줄지 않도록 잠깐 다시 맞지 않게 지켜 주는 시간이에요.", "ex": "잠깐 반짝이며 안전 시간을 주면 피할 틈이 생겨요."}, {"term": "폭발 효과", "en": "터지는 연출", "def": "적의 체력이 0이 되었을 때 적의 색깔로 잠깐 반짝 터졌다 사라지는 그림 효과예요.", "ex": "폭발이 너무 크면 다른 적 발사체를 가릴 수 있으니 알맞게 만들어요."}]}, "4": {"label": "🛡️ 4차시 쉬운 낱말", "items": [{"term": "무기 단계 (LV · S1~S4)", "en": "4단계 × 3칸", "def": "무기가 4단계(각 단계 3칸, 총 12칸)로 강해지며 한 번에 나가는 발사체가 1발에서 6발까지 늘어나는 규칙이에요.", "ex": "1단계는 1·2·3발, 4단계는 4·5·6발이 한 번에 나가요."}, {"term": "유도 발사체", "en": "따라가는 총알", "def": "1~2단계처럼 곧게만 나가지 않고, 3~4단계부터 가까운 적을 스스로 따라가며 날아가는 똑똑한 발사체예요.", "ex": "적이 옆으로 움직여도 유도 발사체가 방향을 틀어 맞혀 줘요."}, {"term": "아이템", "en": "능력 상자", "def": "적을 물리쳤을 때 위에서 떨어져 우주선이 먹으면 무기를 강하게 하거나 보호막을 주는 보물이에요.", "ex": "3·6·9처럼 3의 배수 웨이브에서 세 번째 적을 물리치면 보호막이 나와요."}, {"term": "보호막 (◈)", "en": "공격 방패", "def": "우주선 둘레를 감싸 적의 공격을 한 번 막아 주는 방패예요. 막은 공격에는 목숨과 무기 단계가 줄지 않아요.", "ex": "보호막이 1개 줄어드는 대신 내 ♥ 목숨과 무기를 안전하게 지켜요."}, {"term": "최대값 제한", "en": "넘지 않게 막기", "def": "보호막이 3개를 넘지 않도록 막거나, 무기가 최고 단계를 넘지 않게 제한하는 게임 균형 규칙이에요.", "ex": "보호막이 이미 3개일 때 또 먹으면 개수 대신 보너스 100점을 줘요."}, {"term": "투명도", "en": "비쳐 보이는 정도", "def": "보호막 그림이 우주선을 완전히 가리지 않고 속이 살짝 비쳐 보이게 조절하는 값이에요.", "ex": "보호막이 1개·2개·3개일 때 투명도를 다르게 하면 구분하기 쉬워요."}]}, "5": {"label": "👹 5차시 쉬운 낱말", "items": [{"term": "보스전", "en": "대장 적 대결", "def": "10·20·30웨이브마다 일반 적보다 훨씬 크고 체력이 높은 대장 적(보스)과 싸우는 특별한 단계예요.", "ex": "10웨이브(보라 · 300), 20웨이브(초록 · 500), 30웨이브(빨강 · 800)!"}, {"term": "보스 패턴", "en": "정해진 공격법", "def": "보스마다 다르게 싸우는 공격 순서예요. 패턴을 눈으로 익히면 보스의 공격을 멋지게 피할 수 있어요.", "ex": "10웨이브는 부채꼴 발사, 20웨이브는 불꽃 돌진, 30웨이브는 연사!"}, {"term": "체력 막대", "en": "보스 남은 힘", "def": "보스의 체력이 얼마나 남았는지 위쪽 길쭉한 막대로 보여 주는 표시예요. 0 아래로 내려가지 않게 막아요.", "ex": "내 발사체를 맞힐 때마다 체력 막대가 조금씩 줄어들어요."}, {"term": "소환물", "en": "보스의 부하 적", "def": "10웨이브(3마리)와 30웨이브(2마리) 보스가 함께 불러내어 공격을 돕는 작은 적들이에요.", "ex": "30웨이브 보스를 물리치면 양옆의 소환물도 함께 사라져야 해요."}, {"term": "동료 (보상 아이템)", "en": "함께 싸우는 아군", "def": "10·20웨이브 보스를 물리치고 떨어진 보상 아이템을 먹으면 내 우주선 곁에서 같이 발사해 주는 동료예요.", "ex": "10웨이브 보상은 소환 동료, 20웨이브 보상은 보스 동료예요."}, {"term": "탄속 · 공격 간격", "en": "난이도 조절", "def": "보스 발사체가 날아오는 빠르기(탄속)와 쏘는 시간 사이(공격 간격)예요. 피할 수 있게 조절해요.", "ex": "너무 빠르면 못 피하므로 직접 플레이하며 알맞은 속도를 찾아요."}]}, "6": {"label": "🎨 6차시 쉬운 낱말", "items": [{"term": "이미지 생성 AI", "en": "그림 그려 주는 AI", "def": "내가 원하는 우주선과 적의 모습을 우리말로 설명하면 새 그림으로 그려 주는 인공지능(제미나이 등)이에요.", "ex": "한 번에 한 장씩 우주선부터 먼저 그려서 기준 그림으로 삼아요."}, {"term": "투명 배경", "en": "배경 없는 그림", "def": "그림 둘레에 검은 사각형이나 흰 네모가 보이지 않고 뒤의 우주 배경이 그대로 비치게 만드는 거예요.", "ex": "그림 두 장을 겹쳐 봤을 때 검은 사각형이 보이면 배경을 지워야 해요."}, {"term": "그림체 통일", "en": "같은 느낌 맞추기", "def": "우주선·적·보스·발사체·아이템 20장이 모두 한 게임 속 그림처럼 색감과 선의 느낌을 비슷하게 맞추는 거예요.", "ex": "마음에 드는 우주선 그림을 기준으로 나머지를 차례로 그려 달라고 해요."}, {"term": "가로세로 비율", "en": "찌그러짐 방지", "def": "그림을 게임 크기에 맞게 줄이거나 키울 때 옆으로 늘어나거나 납작하게 눌리지 않게 원래 모양을 지키는 거예요.", "ex": "비율이 깨지면 동그란 아이템이 납작한 타원처럼 이상하게 보여요."}, {"term": "워터마크 · 로고", "en": "불필요한 표시", "def": "그림 구석에 자동으로 찍히는 글자나 도장 표시예요. 게임 그림에는 글자·숫자·로고를 넣지 말라고 요청해요.", "ex": "깨끗한 그림이어야 게임 화면에 넣었을 때 진짜 게임처럼 보여요."}, {"term": "그림 방향", "en": "바라보는 쪽", "def": "내 우주선과 내 발사체는 위쪽(↑)을, 적·보스·적 발사체는 아래쪽(↓)을 향하게 그리는 규칙이에요.", "ex": "우주선이 아래를 보고 있으면 거꾸로 날아가는 것처럼 보여요!"}]}, "7": {"label": "🏆 7차시 쉬운 낱말", "items": [{"term": "콜사인 (Callsign)", "en": "영어 3글자 별명", "def": "진짜 이름이나 전화번호 대신 쓰는 비행사 별명(영어 대문자 3글자, 예: ACE)이에요. 개인정보를 지켜 줘요.", "ex": "한 번 고른 콜사인은 다음에 게임을 열어도 기억하게 만들어요."}, {"term": "데이터 저장소", "en": "기록 창고", "def": "게임이 끝나거나 새로고침해도 콜사인·점수·웨이브 기록이 사라지지 않게 쌓아 두는 온라인 창고예요.", "ex": "내 기기뿐 아니라 친구 휴대폰에서 열어도 같은 순위를 볼 수 있어요."}, {"term": "데이터 추가 · 보기", "en": "저장·불러오기 노드", "def": "'데이터 추가'는 새 기록 1줄을 창고에 쌓는 노드이고, '데이터 보기'는 쌓인 기록을 꺼내 오는 노드예요.", "ex": "게임이 끝나면 데이터 추가, 시작·게임오버 화면에서는 데이터 보기를 써요."}, {"term": "워크플로우 API", "en": "연결 통로 주소", "def": "내 게임 코드와 AI Canvas 데이터 저장소가 기록을 주고받을 수 있게 연결해 주는 인터넷 주소예요.", "ex": "데이터 추가용 주소 1개, 데이터 보기용 주소 1개, 총 2개가 필요해요."}, {"term": "순위 정렬 (상위 5명)", "en": "등수 줄 세우기", "def": "불러온 기록을 점수가 높은 순으로 줄 세우고, 점수가 같으면 웨이브가 높은 쪽을 앞에 두어 5명만 보여 주는 거예요.", "ex": "기록이 10개 쌓여 있어도 순위표에는 1등부터 5등까지만 깔끔히 나와요."}, {"term": "개인 인증 키 (Bearer)", "en": "비밀 열쇠 금지", "def": "나만 써야 하는 비밀 암호 열쇠예요. 게임 코드에는 절대 넣지 않고 공개 워크플로우 API 주소만 사용해요!", "ex": "비밀 키가 코드에 들어가면 다른 사람이 내 계정에 접근할 수 있어 위험해요."}]}, "8": {"label": "🎉 8차시 쉬운 낱말", "items": [{"term": "클리어 연출", "en": "승리 축하 화면", "def": "30웨이브 마지막 보스를 물리쳤을 때 마지막 전투 화면 위로 'MISSION CLEAR'가 떠오르는 멋진 마무리 효과예요.", "ex": "게임오버와 다르게 끝까지 이겼을 때만 나오는 특별한 축하 화면이에요."}, {"term": "크레딧 (Credit)", "en": "만든 사람 소개", "def": "영화가 끝날 때처럼 화면 아래에서 위로 천천히 올라가며 'MISSION CLEAR'와 제작자 이름을 보여 주는 글이에요.", "ex": "휴대폰 화면에서도 글자가 옆으로 잘리지 않게 크기를 잘 맞춰요."}, {"term": "초기화 (다시 시작)", "en": "새 판 준비", "def": "다시 시작 버튼을 누르면 지난 판의 적·발사체·보스를 모두 지우고 WAVE 01, 목숨 3개, 무기 1단계로 되돌리는 거예요.", "ex": "지난 판의 적이 남아 있으면 새 판을 시작하자마자 맞을 수 있어요."}, {"term": "재배포", "en": "최신 버전 올리기", "def": "게임 코드를 고친 뒤 페이지(샌드박스 넣기) → 애플리케이션 → 배포하기를 다시 실행해 바뀐 게임을 주소에 반영하는 거예요.", "ex": "코드만 고치고 재배포를 안 하면 배포 주소에는 예전 게임이 그대로 나와요."}, {"term": "QR코드 공유", "en": "카메라로 바로 열기", "def": "배포하기 노드가 만든 긴 게임 주소를 네모난 점 그림으로 만들어 친구들이 휴대폰 카메라로 찍어 바로 열게 하는 거예요.", "ex": "칠판에 QR코드를 띄우면 반 친구들이 서로의 게임을 쉽게 체험해요."}, {"term": "기기별 점검", "en": "마지막 확인", "def": "PC, 태블릿, 휴대폰에서 모두 열어 보며 화면이 잘리지 않는지, 버튼과 순위 저장이 잘 되는지 확인하는 과정이에요.", "ex": "여러 기기에서 모두 잘 작동하면 나만의 스타레이드 완성!"}]}};
+let curGlossKey = '1';
+let curGlossScope = 'cur';
+
+function renderGlossary(){
+  const listEl = $('glossList');
+  if(!listEl) return;
+  const q = ($('glossSearch') ? $('glossSearch').value.trim().toLowerCase() : '');
+  const group = STAR_GLOSSARY[curGlossKey] || STAR_GLOSSARY['1'];
+  if($('glossCtxLabel')){
+    $('glossCtxLabel').textContent = (curGlossScope === 'all' || q) ? '📚 스타레이드 전체 낱말' : group.label;
+  }
+
+  let items = [];
+  if(curGlossScope === 'all' || q){
+    const seen = new Set();
+    Object.values(STAR_GLOSSARY).forEach(g => {
+      g.items.forEach(it => {
+        if(!seen.has(it.term)){
+          seen.add(it.term);
+          items.push(it);
+        }
+      });
+    });
+  } else {
+    items = group.items;
+  }
+
+  if(q){
+    items = items.filter(it =>
+      it.term.toLowerCase().includes(q) ||
+      (it.en && it.en.toLowerCase().includes(q)) ||
+      it.def.toLowerCase().includes(q) ||
+      it.ex.toLowerCase().includes(q)
+    );
+  }
+
+  if(!items.length){
+    listEl.innerHTML = '<div class="gloss-empty">찾는 낱말이 없어요.<br>다른 말로 검색해 보세요!</div>';
+    return;
+  }
+
+  listEl.innerHTML = items.map(it => `
+    <div class="gcard">
+      <div class="gcard-top">
+        <b>${it.term}</b>
+        ${it.en ? `<small>${it.en}</small>` : ''}
+      </div>
+      <p>${it.def}</p>
+      <div class="gex">💡 ${it.ex}</div>
+    </div>
+  `).join('');
+}
+
+function setGlossaryContext(key){
+  curGlossKey = STAR_GLOSSARY[key] ? key : '1';
+  curGlossScope = 'cur';
+  if($('glossSearch')) $('glossSearch').value = '';
+  document.querySelectorAll('.gscope-btn').forEach(b => b.classList.toggle('on', b.dataset.scope === 'cur'));
+  renderGlossary();
+}
+
+(function initGlossaryUI(){
+  const layoutEl = document.querySelector('main.layout');
+  const asideEl = $('sideGloss');
+  const backdropEl = $('glossBackdrop');
+  const btnHide = $('btnHideGloss');
+  const btnOpen = $('btnOpenGloss');
+
+  function isDrawerMode(){ return window.innerWidth <= 1240; }
+
+  function closeGloss(){
+    if(isDrawerMode()){
+      asideEl.classList.remove('drawer-open');
+      backdropEl.classList.remove('open');
+    } else {
+      layoutEl.classList.add('gloss-collapsed');
+      document.body.classList.add('gloss-show-fab');
+    }
+  }
+
+  function openGloss(){
+    if(isDrawerMode()){
+      asideEl.classList.add('drawer-open');
+      backdropEl.classList.add('open');
+    } else {
+      layoutEl.classList.remove('gloss-collapsed');
+      document.body.classList.remove('gloss-show-fab');
+    }
+  }
+
+  if(btnHide) btnHide.onclick = closeGloss;
+  if(btnOpen) btnOpen.onclick = openGloss;
+  if(backdropEl) backdropEl.onclick = closeGloss;
+
+  document.querySelectorAll('.gscope-btn').forEach(btn => {
+    btn.onclick = () => {
+      curGlossScope = btn.dataset.scope;
+      document.querySelectorAll('.gscope-btn').forEach(b => b.classList.toggle('on', b === btn));
+      renderGlossary();
+    };
+  });
+
+  if($('glossSearch')){
+    $('glossSearch').addEventListener('input', renderGlossary);
+  }
+
+  window.addEventListener('resize', () => {
+    if(!isDrawerMode()){
+      asideEl.classList.remove('drawer-open');
+      backdropEl.classList.remove('open');
+    }
+  });
+})();
+
 const hm=location.hash.match(/^#lesson-([1-8])$/);
 if(hm) idx=Number(hm[1])-1;
 render();
