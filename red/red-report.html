@@ -3,1591 +3,742 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3단계 레드 · AI 탐구 보고서 (1~3차시)</title>
+<meta name="theme-color" content="#fde4e7">
+<title>초등 레드 단계 AI 탐구 보고서 (1~3차시 · A4 양면 인쇄 양식)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Jua&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink: #261c1d;
-  --muted: #665658;
-  --line: #e9d1d5;
-  --line-strong: #e39aa5;
-  --soft: #fdf6f7;
-  --bg: #f1e6e8;
-  --acc: #d63b4b;
-  --acc-d: #a92332;
-  --acc-s: #fdecef;
-  --warn-bg: #fff8e6;
-  --warn-bd: #f0c975;
-  --warn-ink: #7d5200;
-  --bug-bg: #fff2f0;
-  --bug-bd: #f2b8b0;
-  --bug-ink: #9e2a1c;
-  --ml-acc: #6d28d9;
-  --ml-bd: #c4b5fd;
-  --ml-s: #f5f3ff;
-  --reg-acc: #d97706;
-  --reg-d: #92400e;
-  --reg-s: #fef3c7;
-  --reg-bd: #fcd34d;
-  --bin-acc: #1d4ed8;
-  --bin-d: #1e3a8a;
-  --bin-s: #eff6ff;
-  --bin-bd: #93c5fd;
+  --ink:#261c1d; --muted:#6e5e60; --line:#e4d3d6; --soft:#faf4f5; --bg:#fdf8f8; --card:#ffffff;
+  --acc:#d63b4b; --acc-d:#a92332; --acc-s:#fdecef; --bd:#f3c4cb;
+  --ok:#1f7a55; --ok-s:#e6f5ec; --purple:#6d28d9; --purple-s:#f5f3ff; --blue:#1d4ed8; --blue-s:#eff6ff;
 }
-*{box-sizing: border-box;}
-body{
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  font-size: 13px;
-  line-height: 1.46;
-  word-break: keep-all;
-}
-code{
-  background: #f3e8ea;
-  color: var(--acc-d);
-  padding: 0 4px;
-  border-radius: 4px;
-  font-size: 11.2px;
-  font-weight: 700;
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16.5px;line-height:1.68;word-break:keep-all}
+code{background:#f3e8ea;color:var(--acc-d);padding:2px 6px;border-radius:6px;font-size:.92em;font-weight:700}
+
+/* 2단 프레임 레이아웃 (교안과 동일한 왼쪽 차시 목차 프레임 + 오른쪽 탐구 보고서) */
+.report-layout{
+  max-width:1280px;width:100%;margin:0 auto;padding:22px 24px 42px;
+  display:grid;grid-template-columns:268px minmax(0,1fr);gap:28px;align-items:start;
 }
 
-/* 상단 고정 툴바 */
-.toolbar{
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: #a92332;
-  color: #fff;
-  padding: 10px 20px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  box-shadow: 0 3px 10px rgba(0,0,0,.15);
+/* 왼쪽 차시 프레임 (교안 .side-toc와 완전 통일) */
+.side-toc{
+  position:sticky;top:18px;max-height:calc(100vh - 36px);overflow-y:auto;
+  background:var(--card);border:1.5px solid var(--line);border-radius:18px;
+  padding:16px 14px;box-shadow:0 6px 20px rgba(169,35,50,.07);
 }
-.toolbar-left{
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+.side-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-bottom:11px;margin-bottom:12px;border-bottom:2px solid var(--acc-s);
 }
-.toolbar b{
-  font-family: "Jua", sans-serif;
-  font-size: 18px;
-  font-weight: 400;
-  letter-spacing: .01em;
+.side-head b{font-size:17px;font-weight:900;color:var(--acc-d);letter-spacing:-.01em}
+.side-back{
+  font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:none;
+  background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap;
 }
-.back-link{
-  color: #6b1520;
-  background: #ffd43b;
-  text-decoration: none;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
+.side-back:hover{border-color:var(--acc);color:var(--acc-d);background:var(--acc-s)}
+.toc-grp{margin-bottom:14px}
+.toc-grp:last-child{margin-bottom:0}
+.toc-label{
+  font-size:12.5px;font-weight:900;color:var(--muted);letter-spacing:.03em;
+  padding:0 6px 6px;display:flex;align-items:center;gap:6px;
 }
-.back-link:hover{filter: brightness(1.06);}
-.nav-pills{
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.nav-pills a{
-  color: #fdecef;
-  text-decoration: none;
-  background: rgba(255,255,255,.16);
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-}
-.nav-pills a:hover{
-  background: #fff;
-  color: #a92332;
-}
-.btn-print{
-  background: #ffd43b;
-  color: #2b2100;
-  border: 0;
-  border-radius: 999px;
-  padding: 7px 18px;
-  font-family: "Jua", sans-serif;
-  font-size: 15px;
-  cursor: pointer;
-  box-shadow: 0 2px 0 #c99a00;
-}
-.btn-print:hover{filter: brightness(1.05);}
+.toc-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.toc-list{display:flex;flex-direction:column;gap:6px}
 
-/* A4 시트 컨테이너 */
-.sheets-wrap{
-  padding: 20px 12px 48px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
+.toc-btn,.toc-link{
+  width:100%;display:flex;align-items:center;gap:9px;text-align:left;text-decoration:none;
+  font:inherit;font-size:15px;font-weight:700;color:var(--ink);
+  background:var(--soft);border:1.5px solid transparent;border-radius:12px;
+  padding:9px 10px;cursor:pointer;transition:.15s;line-height:1.35;
 }
-.sheet{
-  width: 210mm;
-  min-height: 296mm;
-  background: #fff;
-  border-radius: 6px;
-  box-shadow: 0 8px 24px rgba(84, 24, 34, .12);
-  padding: 10mm 12.5mm 9.5mm;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  scroll-margin-top: 72px;
-}
-
-/* 헤더 */
-.rp-head{
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: 10px;
-  border-bottom: 2.5px solid var(--acc);
-  padding-bottom: 6px;
-  margin-bottom: 6px;
-}
-.sheet.reg-theme .rp-head{border-bottom-color: var(--reg-acc);}
-.sheet.bin-theme .rp-head{border-bottom-color: var(--bin-acc);}
-
-.rp-badge-box{
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-.chasi-circle{
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
-  background: var(--acc);
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  line-height: 1.1;
-}
-.sheet.reg-theme .chasi-circle{background: var(--reg-acc);}
-.sheet.bin-theme .chasi-circle{background: var(--bin-acc);}
-.chasi-circle b{
-  font-family: "Jua", sans-serif;
-  font-size: 21px;
-  font-weight: 400;
-}
-.chasi-circle span{font-size: 10px; font-weight: 700;}
-
-.rp-title-area .sub-tag{
-  display: inline-block;
-  font-size: 10.8px;
-  font-weight: 700;
-  color: var(--acc-d);
-  background: var(--acc-s);
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 1px 9px;
-  margin-bottom: 2px;
-}
-.sheet.reg-theme .rp-title-area .sub-tag{
-  color: var(--reg-d);
-  background: var(--reg-s);
-  border-color: var(--reg-bd);
-}
-.sheet.bin-theme .rp-title-area .sub-tag{
-  color: var(--bin-d);
-  background: var(--bin-s);
-  border-color: var(--bin-bd);
-}
-.rp-title-area h1{
-  margin: 0;
-  font-family: "Jua", sans-serif;
-  font-size: 20.5px;
-  font-weight: 400;
-  color: var(--ink);
-  letter-spacing: -.01em;
-}
-.rp-title-area h1 small{
-  font-family: "Noto Sans KR", sans-serif;
-  font-size: 11.8px;
-  font-weight: 700;
-  color: var(--muted);
-  margin-left: 5px;
-}
-
-.rp-head.compact-head{align-items: center; gap: 8px;}
-.rp-head.compact-head .chasi-circle{width: 42px; height: 42px;}
-.rp-head.compact-head .rp-title-area h1{font-size: 18px; line-height: 1.25;}
-.rp-head.compact-head .rp-title-area h1 small{display: inline-block; font-size: 10.8px; margin-left: 4px;}
-
-.student-meta{
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 3px;
-  font-size: 11.8px;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--soft);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 4px 10px;
-  min-width: 170px;
-}
-.student-meta div{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.student-meta input{
-  border: 0;
-  border-bottom: 1.5px solid #c69ea5;
-  background: transparent;
-  width: 102px;
-  font: inherit;
-  font-size: 11.8px;
-  text-align: center;
-  color: var(--ink);
-  padding: 1px 2px;
-}
-.student-meta input:focus{outline: none; border-bottom-color: var(--acc);}
-
-/* 스텝퍼 */
-.stepper{
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 5px;
-  margin-bottom: 6px;
-}
-.step-pill{
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--soft);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 2.5px 7px 2.5px 4px;
-  font-size: 10.8px;
-  font-weight: 700;
-  color: var(--muted);
-}
-.step-pill i{
-  font-style: normal;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: #d5c1c5;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 900;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.step-pill.on{background: var(--acc-s); border-color: var(--acc); color: var(--acc-d);}
-.step-pill.on i{background: var(--acc);}
-.sheet.reg-theme .step-pill.on{background: var(--reg-s); border-color: var(--reg-acc); color: var(--reg-d);}
-.sheet.reg-theme .step-pill.on i{background: var(--reg-acc);}
-.sheet.bin-theme .step-pill.on{background: var(--bin-s); border-color: var(--bin-acc); color: var(--bin-d);}
-.sheet.bin-theme .step-pill.on i{background: var(--bin-acc);}
-
-.stepper.head-stepper{display: flex; flex-wrap: nowrap; gap: 3px; margin: 0; flex: none;}
-.stepper.head-stepper .step-pill{padding: 2px 5px 2px 3px; font-size: 9.5px; gap: 3px; white-space: nowrap;}
-.stepper.head-stepper .step-pill i{width: 14.5px; height: 14.5px; font-size: 9px;}
-
-/* 탐구 질문 & 미니 퀴즈 */
-.q-banner{
-  background: var(--warn-bg);
-  border: 1.5px solid var(--warn-bd);
-  border-radius: 11px;
-  padding: 6px 11px;
-  margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.q-banner .q-tag{
-  background: #e69d00;
-  color: #fff;
-  font-family: "Jua", sans-serif;
-  font-size: 11.8px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.q-banner p{
-  margin: 0;
-  font-weight: 700;
-  font-size: 12.4px;
-  color: var(--warn-ink);
-}
-.mini-quiz{
-  background: #fff7f8;
-  border: 1.5px dashed var(--line-strong);
-  border-radius: 10px;
-  padding: 5px 10px;
-  margin-bottom: 6px;
-  font-size: 11.4px;
-}
-.sheet.reg-theme .mini-quiz{background: #fffbeb; border-color: #f59e0b;}
-.sheet.bin-theme .mini-quiz{background: #eff6ff; border-color: #60a5fa;}
-.mini-quiz b{color: var(--acc-d);}
-.sheet.reg-theme .mini-quiz b{color: var(--reg-d);}
-.sheet.bin-theme .mini-quiz b{color: var(--bin-d);}
-.mini-quiz .mq-row{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-top: 2px;
-}
-
-/* 섹션 박스 */
-.sec-box{
-  border: 1.5px solid var(--line);
-  border-radius: 13px;
-  padding: 8px 10px;
-  margin-bottom: 6.5px;
-  background: #fff;
-}
-.sec-box.soft{background: var(--soft);}
-.sec-box.ml-card{border-color: var(--ml-bd); background: #faf8ff;}
-.sec-box.bug{border-color: var(--bug-bd); background: #fffafa;}
-
-.sec-title{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 5px;
-}
-.sec-title-left{display: flex; align-items: center; gap: 6px;}
-.sec-num{
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-  background: var(--acc);
-  color: #fff;
-  font-family: "Jua", sans-serif;
-  font-size: 12.5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.sheet.reg-theme .sec-num{background: var(--reg-acc);}
-.sheet.bin-theme .sec-num{background: var(--bin-acc);}
-.sec-box.ml-card .sec-num{background: var(--ml-acc);}
-.sec-box.bug .sec-num{background: #d9483b;}
-
-.sec-title h2{
-  margin: 0;
-  font-family: "Jua", sans-serif;
-  font-size: 15px;
-  font-weight: 400;
-  color: var(--ink);
-}
-.period-chip{
-  font-size: 10.6px;
-  font-weight: 700;
-  color: var(--acc-d);
-  background: var(--acc-s);
-  border: 1px solid var(--line-strong);
-  padding: 1px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.sheet.reg-theme .period-chip{color: var(--reg-d); background: var(--reg-s); border-color: var(--reg-bd);}
-.sheet.bin-theme .period-chip{color: var(--bin-d); background: var(--bin-s); border-color: var(--bin-bd);}
-.sec-box.ml-card .period-chip{color: #5b21b6; background: var(--ml-s); border-color: var(--ml-bd);}
-.sec-box.bug .period-chip{color: var(--bug-ink); background: var(--bug-bg); border-color: var(--bug-bd);}
-
-/* 7개 노드 파이프라인 카드 */
-.node-chain-7{
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  margin: 3px 0 6px;
-}
-.nc7{
-  background: #fff;
-  border: 1.5px solid #c4b5fd;
-  border-radius: 8px;
-  padding: 4px 3px;
-  text-align: center;
-}
-.nc7.prep{border-color: #5eead4; background: #f0fdfa;}
-.nc7.split{border-color: #fcd34d; background: #fffbeb;}
-.nc7 b{display: block; font-size: 10.4px; color: #5b21b6; line-height: 1.25;}
-.nc7.prep b{color: #0f766e;}
-.nc7.split b{color: #b45309;}
-.nc7 small{display: block; font-size: 9.4px; color: var(--muted); line-height: 1.2; margin-top: 2px;}
-
-/* 배포 3노드 띠 */
-.deploy-bar{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  background: #fff;
-  border: 1px dashed var(--bug-bd);
-  border-radius: 8px;
-  padding: 4px 8px;
-  margin-bottom: 5px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink);
-  flex-wrap: wrap;
-}
-.deploy-bar .dp-flow{color: var(--acc-d);}
-.sheet.reg-theme .deploy-bar .dp-flow{color: var(--reg-d);}
-.sheet.bin-theme .deploy-bar .dp-flow{color: var(--bin-d);}
-
-/* 데이터 분할 바 */
-.split-bar{
-  display: flex;
-  height: 18px;
-  border-radius: 999px;
-  overflow: hidden;
-  font-size: 10.3px;
-  font-weight: 900;
-  color: #fff;
-  margin-top: 4px;
-}
-.split-bar .tr{width: 80%; background: var(--acc); display: flex; align-items: center; justify-content: center;}
-.split-bar .va{width: 20%; background: #f59e0b; display: flex; align-items: center; justify-content: center;}
-.sheet.reg-theme .split-bar .tr{background: var(--reg-acc);}
-.sheet.reg-theme .split-bar .va{background: #7c3aed;}
-.sheet.bin-theme .split-bar .tr{background: var(--bin-acc);}
-.sheet.bin-theme .split-bar .va{background: #0d9488;}
-
-/* 워크시트 테이블 & 입력 */
-table.ws-tbl{
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 11.6px;
-}
-table.ws-tbl th, table.ws-tbl td{
-  border: 1px solid var(--line);
-  padding: 4px 7px;
-  vertical-align: middle;
-}
-table.ws-tbl th{
-  background: var(--acc-s);
-  color: var(--acc-d);
-  font-weight: 700;
-  text-align: center;
-  white-space: nowrap;
-}
-.sheet.reg-theme table.ws-tbl th{background: var(--reg-s); color: var(--reg-d); border-color: #fde68a;}
-.sheet.reg-theme table.ws-tbl td{border-color: #fde68a;}
-.sheet.bin-theme table.ws-tbl th{background: var(--bin-s); color: var(--bin-d); border-color: #bfdbfe;}
-.sheet.bin-theme table.ws-tbl td{border-color: #bfdbfe;}
-.sec-box.ml-card table.ws-tbl th{background: var(--ml-s); color: #5b21b6; border-color: #ddd6fe;}
-.sec-box.ml-card table.ws-tbl td{border-color: #ddd6fe;}
-.sec-box.bug table.ws-tbl th{background: var(--bug-bg); color: var(--bug-ink); border-color: var(--bug-bd);}
-.sec-box.bug table.ws-tbl td{border-color: var(--bug-bd);}
-
-.hint-chip{
-  display: inline-block;
-  font-size: 10.6px;
-  color: var(--muted);
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 1px 6px;
-  margin-bottom: 4px;
-}
-.blank-line{
-  display: inline-block;
-  border: 0;
-  border-bottom: 1.5px solid var(--acc);
-  background: #fff6f7;
-  font: inherit;
-  font-weight: 700;
-  color: var(--acc-d);
-  padding: 0 3px;
-  min-width: 72px;
-  text-align: center;
-  border-radius: 3px 3px 0 0;
-}
-.sheet.reg-theme .blank-line{border-bottom-color: var(--reg-acc); background: #fffbeb; color: var(--reg-d);}
-.sheet.bin-theme .blank-line{border-bottom-color: var(--bin-acc); background: #eff6ff; color: var(--bin-d);}
-.sec-box.ml-card .blank-line{border-bottom-color: var(--ml-acc); background: #f5f3ff; color: #5b21b6;}
-.blank-line:focus{outline: none; background: #ffe4e8;}
-
-textarea.ws-ta, input.ws-in{
-  width: 100%;
-  border: 1px solid #e0cfd2;
-  border-radius: 6px;
-  background: #fff;
-  font: inherit;
-  font-size: 11.6px;
-  color: var(--ink);
-  padding: 3px 6px;
-  resize: none;
-}
-textarea.ws-ta:focus, input.ws-in:focus{outline: none; border-color: var(--acc); background: #fffbfc;}
-
-.ox-box{
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 700;
-  font-size: 11.5px;
-  justify-content: center;
-  width: 100%;
-  flex-wrap: wrap;
-}
-.ox-box label{display: inline-flex; align-items: center; gap: 3px; cursor: pointer;}
-.ox-box input[type="checkbox"]{width: 13px; height: 13px; accent-color: var(--acc);}
-
-/* 최종 탐구보고서 5단계 */
-.report-5{display: grid; gap: 4.5px;}
-.r5-row{
-  display: grid;
-  grid-template-columns: 166px 1fr;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-  background: #fff;
-}
-.r5-label{
-  background: var(--acc-s);
-  color: var(--acc-d);
-  font-weight: 700;
-  font-size: 11.3px;
-  padding: 5px 8px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  border-right: 1px solid var(--line);
-}
-.sheet.reg-theme .r5-label{background: var(--reg-s); color: var(--reg-d); border-right-color: #fde68a;}
-.sheet.bin-theme .r5-label{background: var(--bin-s); color: var(--bin-d); border-right-color: #bfdbfe;}
-.r5-label i{
-  font-style: normal;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--acc);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 900;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.sheet.reg-theme .r5-label i{background: var(--reg-acc);}
-.sheet.bin-theme .r5-label i{background: var(--bin-acc);}
-.r5-field textarea{
-  border: 0;
-  border-radius: 0;
-  width: 100%;
-  height: 35px;
-  padding: 4px 8px;
-  font: inherit;
-  font-size: 11.5px;
-  resize: none;
-  display: block;
-}
-.r5-field textarea:focus{outline: none; background: #fffafb;}
-
-/* 스스로 피드백 */
-.self-fb{
-  background: var(--soft);
-  border: 1.5px solid var(--line-strong);
-  border-radius: 11px;
-  padding: 6px 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 11.3px;
-}
-.sheet.reg-theme .self-fb{background: #fffbeb; border-color: var(--reg-bd);}
-.sheet.bin-theme .self-fb{background: #eff6ff; border-color: var(--bin-bd);}
-.fb-grade{display: flex; align-items: center; gap: 7px; font-weight: 700;}
-.fb-grade label{
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  background: #fff;
-  border: 1px solid var(--line);
-  padding: 2px 8px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.fb-checks{
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px 12px;
-  width: 100%;
-  padding-top: 4px;
-  border-top: 1px dashed var(--line);
-}
-.fb-checks label{display: inline-flex; align-items: center; gap: 4px; font-weight: 500; cursor: pointer;}
-.fb-checks input{width: 13px; height: 13px; accent-color: var(--acc);}
-
-/* 푸터 */
-.rp-foot{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 10.8px;
-  color: var(--muted);
-  padding-top: 4px;
-  border-top: 1px solid var(--line);
-}
-.rp-foot b{color: var(--acc-d);}
-.sheet.reg-theme .rp-foot b{color: var(--reg-d);}
-.sheet.bin-theme .rp-foot b{color: var(--bin-d);}
-
-@page{
-  size: A4 portrait;
-  margin: 9mm 11mm;
-}
-@media print{
-  body{background: #fff;}
-  .toolbar{display: none !important;}
-  .sheets-wrap{display: block; padding: 0; gap: 0;}
-  .sheet{
-    width: 100%;
-    min-height: 274mm;
-    height: 274mm;
-    padding: 0;
-    border-radius: 0;
-    box-shadow: none;
-    page-break-after: always;
-    break-after: page;
-  }
-  .sheet:last-child{
-    page-break-after: auto;
-    break-after: auto;
-  }
-  *{
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-}
-
-/* ── 왼쪽 목차 프레임 (사이드바) 레이아웃 ── */
-html{scroll-behavior:smooth}
-.rp-sidebar{
-  position:fixed;top:0;left:0;bottom:0;width:276px;z-index:120;
-  background:#fdf7f8;border-right:1.5px solid #e9d1d5;
-  display:flex;flex-direction:column;
-  box-shadow:4px 0 18px rgba(0,0,0,.07);
-}
-.rp-sb-top{
-  background:linear-gradient(165deg, #881a27 0%, #a92332 100%);color:#fff;padding:14px 15px 12px;flex:none;
-}
-.rp-sb-brand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-.rp-sb-brand b{font-family:"Jua",sans-serif;font-size:17.5px;font-weight:400;line-height:1.25}
-.rp-sb-sub{font-size:11.5px;opacity:.88;margin:0 0 10px}
-.rp-sb-top-actions{display:flex;gap:6px;flex-wrap:wrap}
-.rp-sb-back{
-  flex:1;text-align:center;color:#6b1520;background:#ffd43b;text-decoration:none;
-  padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap;
-}
-.rp-sb-back:hover{filter:brightness(1.06)}
-.rp-sb-toggle-mob{
-  display:none;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);
-  border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
-}
-.rp-sb-ctrl{
-  padding:10px 12px;border-bottom:1px solid #e9d1d5;background:#fff;flex:none;
-  display:flex;flex-direction:column;gap:8px;
-}
-.rp-sb-print{
-  width:100%;background:#ffd43b;color:#2b2100;border:0;border-radius:999px;
-  padding:8px 14px;font-family:"Jua",sans-serif;font-size:15px;cursor:pointer;
-  box-shadow:0 2px 0 #c99a00;transition:.15s;
-}
-.rp-sb-print:hover{filter:brightness(1.05);transform:translateY(-1px)}
-.rp-mode-switch{
-  display:grid;grid-template-columns:1fr 1fr;gap:4px;
-  background:#fdf7f8;border:1px solid #e9d1d5;border-radius:10px;padding:3px;
-}
-.rp-mode-btn{
-  border:0;background:transparent;color:var(--muted);border-radius:7px;
-  padding:5px 6px;font:inherit;font-size:11.8px;font-weight:700;cursor:pointer;transition:.15s;
-}
-.rp-mode-btn.on{background:#d63b4b;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14)}
-.rp-sb-toc-wrap{flex:1;overflow-y:auto;padding:10px 10px 16px}
-.rp-sb-sec-lbl{
-  font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.03em;
-  padding:2px 6px 6px;display:flex;align-items:center;gap:6px;
-}
-.rp-sb-sec-lbl::after{content:"";flex:1;height:1px;background:#e9d1d5}
-.rp-toc-list{display:flex;flex-direction:column;gap:5px}
-.rp-toc-item{
-  display:flex;align-items:center;gap:8px;width:100%;text-align:left;text-decoration:none;
-  background:#ffffff;border:1.5px solid #e9d1d5;border-radius:11px;
-  padding:7px 9px;color:var(--ink);cursor:pointer;transition:.15s;
-}
-.rp-toc-item:hover{border-color:#d63b4b;background:#fdecef}
-.rp-toc-num{
-  width:24px;height:24px;border-radius:7px;background:#fdecef;color:#a92332;
-  border:1px solid #f0bcc4;font-size:12px;font-weight:900;flex:none;
+.toc-btn:hover,.toc-link:hover{border-color:var(--bd);background:var(--acc-s);color:var(--acc-d)}
+.toc-btn .num,.toc-link .num{
+  width:25px;height:25px;flex:none;border-radius:8px;background:#fff;color:var(--acc-d);
+  border:1px solid var(--bd);font-size:13px;font-weight:900;
   display:inline-flex;align-items:center;justify-content:center;
 }
-.rp-toc-item.t-amber .rp-toc-num{background:#fef3c7;color:#92400e;border-color:#fcd34d}
-.rp-toc-item.t-blue .rp-toc-num{background:#e0f2fe;color:#075985;border-color:#7dd3fc}
-.rp-toc-item.t-navy .rp-toc-num{background:#eff6ff;color:#1e3a8a;border-color:#93c5fd}
-.rp-toc-txt{display:flex;flex-direction:column;min-width:0}
-.rp-toc-txt b{font-size:12.6px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rp-toc-txt small{font-size:10.6px;color:var(--muted);line-height:1.25;margin-top:1px}
-.rp-toc-item.active{
-  background:#d63b4b;border-color:#d63b4b;color:#fff;
-  box-shadow:0 3px 8px rgba(0,0,0,.15);
+.toc-btn .ttext,.toc-link .ttext{display:flex;flex-direction:column;min-width:0}
+.toc-btn .ttext b,.toc-link .ttext b{font-size:14.8px;font-weight:800;line-height:1.3}
+.toc-btn .ttext small,.toc-link .ttext small{font-size:12px;font-weight:500;color:var(--muted);line-height:1.3;margin-top:1px}
+.toc-btn.active{
+  background:var(--acc);border-color:var(--acc);color:#fff;
+  box-shadow:0 3px 10px rgba(214,59,75,.24);
 }
-.rp-toc-item.active .rp-toc-num{background:#fff;color:#a92332;border-color:#fff}
-.rp-toc-item.active.t-amber .rp-toc-num{color:#92400e}
-.rp-toc-item.active.t-blue .rp-toc-num{color:#075985}
-.rp-toc-item.active.t-navy .rp-toc-num{color:#1e3a8a}
-.rp-toc-item.active .rp-toc-txt small{color:rgba(255,255,255,.88)}
+.toc-btn.active .num{background:#fff;color:var(--acc-d);border-color:#fff}
+.toc-btn.active .ttext small{color:rgba(255,255,255,.88)}
 
-/* 오른쪽 A4 보고서 영역 */
-.rp-main{margin-left:276px;min-height:100vh}
-.sheet{scroll-margin-top:18px !important}
+/* 사이드바 인쇄·관리 버튼 */
+.toc-btn.print-cta{
+  background:linear-gradient(135deg,#d63b4b 0%,#a92332 100%);
+  border-color:var(--acc-d);color:#fff;box-shadow:0 3px 10px rgba(169,35,50,.22);
+}
+.toc-btn.print-cta:hover{filter:brightness(1.06);color:#fff}
+.toc-btn.print-cta .num{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.45)}
+.toc-btn.print-cta .ttext small{color:rgba(255,255,255,.88)}
+.toc-btn.reset-btn{background:#fff;border-color:var(--line);color:var(--muted)}
+.toc-btn.reset-btn:hover{border-color:var(--acc);color:var(--acc-d);background:var(--acc-s)}
+.side-tip{
+  margin-top:10px;padding:10px 11px;border-radius:12px;background:var(--acc-s);
+  border:1px dashed var(--bd);font-size:12.5px;color:#542127;line-height:1.5;
+}
+.side-tip b{color:var(--acc-d)}
 
-/* 단일 차시 보기 모드 */
-body.single-mode .sheet.chasi-hidden{display:none !important}
-body.single-mode .grp.grp-hidden{display:none !important}
-
-/* 좁은 화면(태블릿/모바일) 반응형 */
-@media (max-width:1080px){
-  .rp-sidebar{
-    position:sticky;top:0;bottom:auto;width:100%;height:auto;max-height:none;
-    border-right:0;border-bottom:2px solid #e9d1d5;
-  }
-  .rp-sb-toggle-mob{display:inline-flex;align-items:center;gap:4px}
-  .rp-sidebar.mob-closed .rp-sb-ctrl,
-  .rp-sidebar.mob-closed .rp-sb-toc-wrap{display:none}
-  .rp-sb-toc-wrap{max-height:220px}
-  .rp-toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
-  .rp-main{margin-left:0}
+/* 오른쪽 보고서 영역 (화면에서는 교안과 동일한 시원한 폭·글씨 크기) */
+.sheets-col{min-width:0;max-width:100%}
+.sheets-wrap{width:100%;max-width:960px;display:flex;flex-direction:column;gap:24px}
+.a4-sheet{
+  width:100%;max-width:100%;background:#fff;overflow:hidden;
+  border:1.5px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(38,28,29,.07);
+  padding:26px 28px 22px;display:flex;flex-direction:column;gap:16px;position:relative;
+}
+.page-tag{
+  align-self:flex-end;font-size:12.5px;font-weight:900;margin-bottom:-6px;
+  color:var(--acc-d);background:var(--acc-s);border:1px solid var(--bd);border-radius:999px;padding:2px 12px;
 }
 
-/* 인쇄 시 왼쪽 프레임 완전 숨김 & 깔끔한 A4 출력 */
+/* 앞면 헤더 */
+.rep-header{
+  background:linear-gradient(135deg,#fff5f6 0%,#fde4e7 100%);
+  border:2px solid var(--acc);border-radius:16px;padding:16px 20px;max-width:100%;overflow:hidden;
+}
+.rh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.rh-kicker{font-size:14px;font-weight:900;color:var(--acc-d);letter-spacing:.01em}
+.rep-header h1{margin:3px 0 0;font-family:"Jua","Noto Sans KR",sans-serif;font-size:28px;font-weight:400;color:var(--ink);line-height:1.25}
+.rh-badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.rh-badge{font-size:13.5px;font-weight:800;background:#fff;color:var(--acc-d);border:1px solid var(--bd);border-radius:999px;padding:2px 12px}
+.rh-badge.ml{background:var(--purple-s);color:var(--purple);border-color:#ddd6fe}
+
+/* 학년/반, 이름, 날짜 — 가로 넘침 원천 차단 (minmax(0,1fr) + width:0; flex:1) */
+.student-meta{
+  margin-top:12px;padding-top:11px;border-top:1.5px dashed var(--bd);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  font-size:15px;font-weight:800;color:#542127;width:100%;max-width:100%;
+}
+.sm-field{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.sm-field span{white-space:nowrap;flex:none}
+.sm-field input{
+  flex:1;min-width:0;width:0;max-width:100%;
+  border:0;border-bottom:2px solid #c99ca4;background:rgba(255,255,255,.85);
+  padding:4px 7px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);border-radius:5px 5px 0 0;
+}
+.sm-field input:focus{outline:none;border-bottom-color:var(--acc);background:#fff}
+
+/* 공통 섹션 박스 */
+.sec-box{border:1.5px solid var(--line);border-radius:15px;padding:16px 18px;background:#fff;min-width:0;max-width:100%}
+.sec-h{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-bottom:11px;padding-bottom:7px;border-bottom:2px solid var(--acc-s);
+}
+.sec-h b{font-size:18.5px;font-weight:900;color:var(--acc-d);display:flex;align-items:center;gap:8px}
+.sec-h b i{
+  font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--acc);color:#fff;
+  font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+.sec-h small{font-size:13.5px;font-weight:700;color:var(--muted)}
+
+
+/* 3대 ML 모델 비교 & 이번 차시 선택 하이라이트 (교안과 용어·구조 통일) */
+.ml3-mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:9px}
+.ml3-mcard{
+  background:var(--soft);border:1.5px solid var(--line);border-radius:10px;
+  padding:8px 10px;min-width:0;opacity:.74;display:flex;flex-direction:column;gap:3px;
+}
+.ml3-mcard.on{
+  opacity:1;border:2px solid var(--acc);background:linear-gradient(180deg,#fff5f6 0%,#fff 100%);
+  box-shadow:0 3px 10px rgba(214,59,75,.12);
+}
+.ml3-mtop{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.ml3-mtop b{font-size:14px;font-weight:900;color:var(--ink)}
+.ml3-mcard.on .ml3-mtop b{color:var(--acc-d)}
+.ml3-mpick{font-size:10.8px;font-weight:900;padding:1px 7px;border-radius:999px;background:var(--acc);color:#fff;white-space:nowrap}
+.ml3-mcard small{font-size:12.4px;color:var(--muted);line-height:1.4}
+.ml3-mcard.on small{color:var(--ink)}
+.ml3-mwhy{
+  background:#fff8f9;border:1px dashed var(--bd);border-radius:8px;padding:6px 10px;
+  font-size:13.8px;color:#542127;margin-bottom:9px;line-height:1.48;
+}
+.ml3-mwhy b{color:var(--acc-d)}
+
+/* 탐구 질문 & 데이터 스펙 */
+.q-strip{background:var(--acc-s);border-radius:11px;padding:10px 14px;font-size:16.5px;font-weight:800;color:#542127;margin-bottom:10px;line-height:1.55}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:14.8px}
+.spec-item{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:0;overflow-wrap:anywhere}
+.spec-item b{color:var(--acc-d);margin-right:5px}
+
+/* 파이프라인 노드 다이어그램 */
+.pipe-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:7px;margin:8px 0 10px}
+.pnode{
+  background:var(--soft);border:1.5px solid var(--bd);border-radius:11px;padding:9px 6px;text-align:center;min-width:0;
+}
+.pnode.skip{background:#fef2f2;border-color:#fca5a5}
+.pnode b{display:block;font-size:13.5px;font-weight:900;color:var(--ink);line-height:1.3}
+.pnode small{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.25}
+.pnode.skip b{color:#b91c1c}
+.pnode.skip small{color:#b91c1c;font-weight:800}
+
+.prep-note{
+  background:#f0fdfa;border:1.5px solid #99f6e4;border-radius:11px;padding:9px 13px;
+  font-size:14.5px;color:#134e4a;margin-bottom:10px;line-height:1.55;
+}
+.prep-note.warn{background:#fef2f2;border-color:#fca5a5;color:#7f1d1d}
+
+.rec-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.rec-cell{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 9px;text-align:center;min-width:0}
+.rec-cell small{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:4px}
+.rec-cell input{
+  width:100%;min-width:0;border:0;border-bottom:2px solid #d4b8bd;background:#fff;text-align:center;
+  font:inherit;font-size:15.5px;font-weight:900;color:var(--acc-d);padding:3px 4px;border-radius:4px 4px 0 0;
+}
+.rec-cell input:focus{outline:none;border-bottom-color:var(--acc)}
+
+/* 2교시 빈칸 명령어 + 체크리스트 */
+.cmd-fill{background:var(--purple-s);border:1.5px solid #ddd6fe;border-radius:11px;padding:12px 15px;font-size:15.2px;line-height:2.05;color:#3b0764;margin-bottom:10px}
+.blank-line{
+  display:inline-block;width:155px;max-width:100%;border:0;border-bottom:2px solid #7c3aed;background:#fff;
+  padding:1px 6px;font:inherit;font-size:14.5px;font-weight:800;color:#4c1d95;text-align:center;border-radius:4px 4px 0 0;
+}
+.chk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chk-item{
+  display:flex;align-items:flex-start;gap:8px;font-size:14.8px;background:var(--soft);
+  border:1px solid var(--line);border-radius:10px;padding:8px 11px;cursor:pointer;line-height:1.45;
+}
+.chk-item input{width:19px;height:19px;margin-top:3px;accent-color:var(--acc);flex:none}
+
+/* 2쪽(뒷면) 실험표 & 서술란 */
+.exp-scroll{max-width:100%;overflow-x:auto}
+.exp-table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}
+.exp-table th{background:var(--ink);color:#fff;padding:8px 8px;font-weight:800;text-align:center;border:1px solid var(--ink)}
+.exp-table td{border:1px solid #d8c4c8;padding:6px 7px;vertical-align:top}
+.exp-table td.num{width:34px;text-align:center;font-weight:900;color:var(--acc-d);background:var(--soft);vertical-align:middle}
+.exp-table textarea{
+  width:100%;min-width:0;min-height:58px;border:0;resize:vertical;font:inherit;font-size:14.2px;line-height:1.48;
+  color:var(--ink);background:transparent;padding:2px 3px;
+}
+.exp-table textarea:focus{outline:1.5px solid #f48c98;background:#fff8f9;border-radius:5px}
+
+.two-write{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wbox{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-width:0}
+.wbox label{display:block;font-size:15px;font-weight:900;color:var(--ink);margin-bottom:6px}
+.wbox textarea,.qbox textarea{
+  width:100%;min-width:0;border:1.5px solid #e2d1d4;border-radius:9px;background:#fff;
+  padding:9px 11px;font:inherit;font-size:15px;line-height:1.6;color:var(--ink);resize:vertical;
+}
+.wbox textarea:focus,.qbox textarea:focus{outline:2px solid #f7c5cc;border-color:var(--acc)}
+.wbox textarea{min-height:92px}
+.qbox{margin-bottom:11px}
+.qbox:last-child{margin-bottom:0}
+.qbox label{display:block;font-size:15.5px;font-weight:800;color:#4a1d24;margin-bottom:6px;line-height:1.45}
+.qbox textarea{min-height:84px}
+
+/* 자기평가 & 교사 피드백 */
+.eval-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,0.55fr);gap:12px;align-items:stretch}
+.eval-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.eval-tbl th,.eval-tbl td{border:1px solid var(--line);padding:7px 9px}
+.eval-tbl th{background:var(--acc-s);color:var(--acc-d);font-weight:900}
+.eval-tbl td.stars{text-align:center;white-space:nowrap;width:108px;color:#b45309;font-size:17px;letter-spacing:2px}
+.one-line-row{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;min-width:0}
+.one-line-row span{white-space:nowrap;color:var(--acc-d);flex:none}
+.one-line-row input{flex:1;min-width:0;width:0;border:0;border-bottom:2px solid #d4b8bd;padding:4px 6px;font:inherit;font-size:15px;color:var(--ink)}
+.one-line-row input:focus{outline:none;border-bottom-color:var(--acc)}
+
+.stamp-box{
+  border:1.5px dashed #d49aa4;border-radius:12px;background:var(--soft);padding:11px 12px;
+  display:flex;flex-direction:column;justify-content:space-between;font-size:14px;min-width:0;
+}
+.stamp-box b{color:var(--acc-d);font-size:15px}
+.stamp-circle{
+  width:72px;height:72px;border:2px dashed #e299a4;border-radius:50%;margin:8px auto;
+  display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#b88088;
+}
+
+.sheet-foot{
+  margin-top:auto;padding-top:8px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--muted);
+}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,12px);opacity:0;transition:.2s;background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-size:14.5px;font-weight:700;pointer-events:none;z-index:80}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 반응형 브레이크포인트 */
+@media (max-width:1040px){
+  .report-layout{grid-template-columns:1fr;gap:16px;padding:16px}
+  .side-toc{position:static;max-height:none;overflow:visible}
+  .toc-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px}
+}
+@media (max-width:760px){
+  .a4-sheet{padding:18px 15px}
+  .student-meta,.ml3-mini-grid,.spec-grid,.chk-grid,.two-write,.eval-grid{grid-template-columns:1fr}
+  .rec-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rep-header h1{font-size:23px}
+}
+
+/* ==================== A4 양면 2쪽 인쇄 전용 컴팩트 스타일 ==================== */
 @media print{
-  .rp-sidebar{display:none !important}
-  .rp-main{margin-left:0 !important;padding:0 !important}
-  body.single-mode .sheet.chasi-hidden,
-  body.single-mode .grp.grp-hidden{display:none !important}
-  body.single-mode .sheet.single-last{page-break-after:auto !important;break-after:auto !important}
-  body.single-mode .grp+.grp .sheet:first-child{break-before:auto !important;page-break-before:auto !important}
-}
+  @page{size:A4 portrait;margin:0}
+  html,body{background:#fff!important;font-size:12px!important;line-height:1.45!important}
+  .side-toc,.toast{display:none!important}
+  .report-layout{display:block!important;padding:0!important;max-width:none!important}
+  .sheets-col,.sheets-wrap{margin:0!important;padding:0!important;gap:0!important;max-width:none!important;display:block!important}
+  .a4-sheet{
+    width:210mm!important;height:297mm!important;min-height:297mm!important;max-width:none!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;
+    padding:9mm 12mm 8mm!important;gap:6px!important;
+    page-break-after:always;break-after:page;overflow:hidden!important;
+  }
+  .a4-sheet:last-child{page-break-after:auto;break-after:auto}
+  .page-tag{font-size:9.5px!important;padding:1px 8px!important;margin-bottom:-4px!important}
+  .rep-header{padding:9px 13px!important;border-radius:11px!important}
+  .rh-kicker{font-size:10.5px!important}
+  .rep-header h1{font-size:19.5px!important}
+  .rh-badges{margin-top:4px!important;gap:4px!important}
+  .rh-badge{font-size:10px!important;padding:1px 8px!important}
+  .student-meta{margin-top:7px!important;padding-top:6px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;font-size:11.5px!important}
+  .sm-field input{font-size:11.5px!important;padding:1px 4px!important;border-bottom-width:1.3px!important}
+  .sec-box{padding:7px 10px!important;border-radius:10px!important}
+  .sec-h{margin-bottom:5px!important;padding-bottom:3px!important}
+  .sec-h b{font-size:13px!important;gap:5px!important}
+  .sec-h b i{width:19px!important;height:19px!important;font-size:11px!important}
+  .sec-h small{font-size:10px!important}
+  .q-strip{font-size:11.5px!important;padding:4px 8px!important;margin-bottom:4px!important}
+  .ml3-mini-grid{gap:5px!important;margin-bottom:4px!important}
+  .ml3-mcard{padding:4px 6px!important;border-radius:7px!important}
+  .ml3-mtop b{font-size:10.5px!important}
+  .ml3-mpick{font-size:8.6px!important;padding:0 5px!important}
+  .ml3-mcard small{font-size:9px!important;line-height:1.25!important}
+  .ml3-mwhy{font-size:10.4px!important;padding:3px 7px!important;margin-bottom:5px!important;line-height:1.35!important}
 
+  .spec-grid{font-size:11px!important;gap:4px 8px!important}
+  .spec-item{padding:4px 7px!important}
+  .pipe-strip{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;margin:4px 0 5px!important}
+  .pipe-strip.cols-6{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .pnode{padding:4px 2px!important}
+  .pnode b{font-size:10px!important}
+  .pnode small{font-size:8.8px!important}
+  .prep-note{font-size:10.8px!important;padding:4px 8px!important;margin-bottom:5px!important}
+  .rec-row{gap:6px!important}
+  .rec-cell{padding:4px 6px!important}
+  .rec-cell small{font-size:9.5px!important;margin-bottom:1px!important}
+  .rec-cell input{font-size:11.5px!important;padding:1px 2px!important}
+  .cmd-fill{font-size:11.2px!important;line-height:1.75!important;padding:6px 9px!important;margin-bottom:5px!important}
+  .blank-line{width:112px!important;font-size:11px!important}
+  .chk-grid{gap:4px!important}
+  .chk-item{font-size:10.8px!important;padding:4px 7px!important}
+  .chk-item input{width:13px!important;height:13px!important;margin-top:2px!important}
+  .exp-table{font-size:11px!important}
+  .exp-table th{padding:4px 5px!important}
+  .exp-table td{padding:3px 4px!important}
+  .exp-table textarea{min-height:36px!important;font-size:10.8px!important}
+  .two-write{gap:7px!important}
+  .wbox{padding:6px 8px!important}
+  .wbox label,.qbox label{font-size:11.3px!important;margin-bottom:3px!important}
+  .wbox textarea{min-height:60px!important;font-size:11.2px!important;padding:5px 7px!important}
+  .qbox{margin-bottom:6px!important}
+  .qbox textarea{min-height:56px!important;font-size:11.2px!important;padding:5px 7px!important}
+  .eval-grid{gap:8px!important}
+  .eval-tbl{font-size:10.8px!important}
+  .eval-tbl th,.eval-tbl td{padding:4px 6px!important}
+  .eval-tbl td.stars{font-size:12.5px!important;width:86px!important}
+  .one-line-row{margin-top:5px!important;font-size:11px!important}
+  .one-line-row input{font-size:11px!important;padding:1px 4px!important}
+  .stamp-box{padding:6px 8px!important;font-size:10.5px!important}
+  .stamp-box b{font-size:11.2px!important}
+  .stamp-circle{width:48px!important;height:48px!important;font-size:9.5px!important;margin:3px auto!important}
+  .sheet-foot{font-size:9.5px!important;padding-top:4px!important}
+  textarea{resize:none!important;overflow:hidden!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
-<aside class="rp-sidebar" id="rpSidebar" aria-label="3단계 레드 탐구보고서 차시 목차">
-  <div class="rp-sb-top">
-    <div class="rp-sb-brand">
-      <b>📕 3단계 레드 · AI 탐구 보고서</b>
-      <button type="button" class="rp-sb-toggle-mob" id="rpMobToggle">✕ 목차 접기</button>
-    </div>
-    <p class="rp-sb-sub">AI 캔버스 ML 배포 · 1~3차시 (A4 6쪽)</p>
-    <div class="rp-sb-top-actions">
-      <a class="rp-sb-back" href="index.html">← 수업 자료로</a>
-    </div>
-  </div>
-  <div class="rp-sb-ctrl">
-    <button type="button" class="rp-sb-print" id="rpPrintBtn">🖨️ 전체 3차시 A4 인쇄 / PDF</button>
-    <div class="rp-mode-switch" role="group" aria-label="보기 방식 선택">
-      <button type="button" class="rp-mode-btn on" id="rpModeAll">📚 전체 보기</button>
-      <button type="button" class="rp-mode-btn" id="rpModeSingle">📄 선택 차시만</button>
-    </div>
-  </div>
-  <nav class="rp-sb-toc-wrap" aria-label="차시별 목차">
-    <div class="rp-sb-sec-lbl">차시 목차 (1~3차시)</div>
-    <div class="rp-toc-list">
-      <a class="rp-toc-item  active" href="#chasi1" data-target="1"><span class="rp-toc-num">01</span><span class="rp-toc-txt"><b>AI 아이돌 포지션 테스트</b><small>다중 분류 · 랜덤 포레스트</small></span></a>
-      <a class="rp-toc-item t-amber" href="#chasi2" data-target="2"><span class="rp-toc-num">02</span><span class="rp-toc-txt"><b>AI 아이스크림 가게 사장님</b><small>회귀 · 랜덤 포레스트 회귀</small></span></a>
-      <a class="rp-toc-item t-navy" href="#chasi3" data-target="3"><span class="rp-toc-num">03</span><span class="rp-toc-txt"><b>타이타닉 승선권 시뮬레이터</b><small>이진 분류 · 실제 결측·이상치</small></span></a>
-    </div>
-  </nav>
-</aside>
 
-<main class="rp-main">
+<div class="report-layout">
+  <!-- 왼쪽 차시 목차 프레임 (레드 교안 .side-toc와 동일 구조) -->
+  <aside class="side-toc" aria-label="레드 단계 AI 탐구 보고서 차시 목차">
+    <div class="side-head">
+      <b>📝 레드 AI 탐구 보고서</b>
+      <a class="side-back" href="index.html">← 교안으로</a>
+    </div>
 
-<div class="sheets-wrap">
+    <div class="toc-grp">
+      <div class="toc-label">차시별 보고서 (1~3차시)</div>
+      <nav class="toc-list" id="lessonTabs" role="tablist" aria-label="차시 선택"></nav>
+    </div>
 
-  <!-- ==================== 1차시 앞면 ==================== -->
-  <article data-chasi="1" class="sheet" id="chasi1">
-    <div>
-      <header class="rp-head">
-        <div class="rp-badge-box">
-          <div class="chasi-circle"><b>01</b><span>차시</span></div>
-          <div class="rp-title-area">
-            <span class="sub-tag">3단계 레드 · 다중 분류(랜덤 포레스트) · AI 캔버스 배포</span>
-            <h1>내가 K-POP 아이돌이라면? AI 포지션 테스트 <small>| ML 학습 · 샌드박스 연동</small></h1>
+    <div class="toc-grp">
+      <div class="toc-label">인쇄 및 관리</div>
+      <div class="toc-list">
+        <button type="button" class="toc-btn print-cta" id="btnPrint">
+          <span class="num">🖨️</span>
+          <span class="ttext"><b>A4 양면 인쇄 / PDF</b><small>앞·뒷면 2쪽 깔끔하게 출력</small></span>
+        </button>
+        <button type="button" class="toc-btn reset-btn" id="btnReset">
+          <span class="num">🔄</span>
+          <span class="ttext"><b>현재 차시 초기화</b><small>작성한 칸만 깔끔히 비우기</small></span>
+        </button>
+      </div>
+      <div class="side-tip">
+        <b>💡 자동 저장 &amp; 인쇄 안내:</b> 화면에서는 교안과 같은 큰 글씨로 보고, 인쇄 버튼을 누르면 왼쪽 차시 프레임이 숨겨지며 A4 앞·뒷면 2쪽에 딱 맞게 출력돼요.
+      </div>
+    </div>
+  </aside>
+
+  <!-- 오른쪽 A4 앞·뒷면 탐구 보고서 본문 -->
+  <main class="sheets-col">
+    <div class="sheets-wrap">
+      <!-- ==================== A4 1쪽 (앞면: 1교시 ML 파이프라인 + 2교시 샌드박스 연동) ==================== -->
+      <article class="a4-sheet" id="sheetFront">
+        <span class="page-tag">앞면 (1 / 2쪽) · 1~2교시 탐구</span>
+
+        <header class="rep-header">
+          <div class="rh-top">
+            <div>
+              <div class="rh-kicker" id="rhKicker">3단계 레드 · 1차시 AI 탐구 보고서</div>
+              <h1 id="rhTitle">내가 K-POP 아이돌이라면? AI 포지션 테스트</h1>
+            </div>
           </div>
-        </div>
-        <div class="student-meta">
-          <div><span>별명</span><input type="text" placeholder="실명 대신 별명"></div>
-          <div><span>날짜</span><input type="text" placeholder="2026.   .   ."></div>
-        </div>
-      </header>
+          <div class="rh-badges">
+            <span class="rh-badge ml" id="rhModelType">테이블 다중 분류</span>
+            <span class="rh-badge ml" id="rhModelName">랜덤 포레스트 (분류)</span>
+            <span class="rh-badge" id="rhDataset">아이돌 포지션 예측 (1,000명)</span>
+          </div>
+          <div class="student-meta">
+            <div class="sm-field"><span>학년/반:</span><input type="text" data-save="meta_class" placeholder="예: 6학년 2반"></div>
+            <div class="sm-field"><span>이름:</span><input type="text" data-save="meta_name" placeholder="예: 김OO"></div>
+            <div class="sm-field"><span>날짜:</span><input type="text" data-save="meta_date" placeholder="2026.  .  ."></div>
+          </div>
+        </header>
 
-      <div class="stepper">
-        <div class="step-pill on"><i>1</i>ML 이론·7노드</div>
-        <div class="step-pill on"><i>2</i>샌드박스 연동</div>
-        <div class="step-pill"><i>3</i>배포·오류수정</div>
-        <div class="step-pill"><i>4</i>앱 개선·토론</div>
-        <div class="step-pill"><i>5</i>최종 탐구보고서</div>
-      </div>
+        <!-- 섹션 1: 오늘의 탐구 질문 & 데이터 구조 -->
+        <section class="sec-box">
+          <div class="sec-h">
+            <b><i>1</i>오늘의 탐구 질문 &amp; 데이터·모델 설계</b>
+            <small>무엇을 입력해 무엇을 예측할까?</small>
+          </div>
+          <div class="q-strip" id="qStrip"></div>
+          <div class="ml3-mini-grid" id="ml3MiniGrid"></div>
+          <div class="ml3-mwhy" id="ml3MiniWhy"></div>
+          <div class="spec-grid">
+            <div class="spec-item"><b>📥 입력 열(특성):</b><span id="specInput"></span></div>
+            <div class="spec-item"><b>🎯 타겟 열(정답):</b><span id="specTarget"></span></div>
+            <div class="spec-item"><b>🧠 사용 ML 모델:</b><span id="specModel"></span></div>
+            <div class="spec-item"><b>📤 웹 앱 출력 열:</b><span id="specOutput"></span></div>
+          </div>
+        </section>
 
-      <div class="q-banner">
-        <span class="q-tag">오늘의 탐구 질문</span>
-        <p>웹 앱에 내가 학습시킨 AI 캔버스 ML 모델을 붙여서, 11개 성향 입력값을 모델에 넣고 5가지 포지션 예측 결과를 받아오려면 어떻게 해야 할까요?</p>
-      </div>
+        <!-- 섹션 2: 1교시 AI Canvas 파이프라인 & 전처리·분할 기록 -->
+        <section class="sec-box">
+          <div class="sec-h">
+            <b><i>2</i>1교시 · AI Canvas 머신러닝 노드 배치 &amp; 전처리·분할 기록</b>
+            <small id="pipeSub">전처리·분할 포함 7개 노드</small>
+          </div>
+          <div class="pipe-strip" id="pipeStrip"></div>
+          <div class="prep-note" id="prepNote"></div>
+          <div class="rec-row">
+            <div class="rec-cell">
+              <small>📄 원본 데이터 수</small>
+              <input type="text" id="recOrig" data-save="rec_orig" readonly>
+            </div>
+            <div class="rec-cell">
+              <small>🧹 전처리 후 남은 수</small>
+              <input type="text" data-save="rec_prep" placeholder="직접 기록">
+            </div>
+            <div class="rec-cell">
+              <small>✂️ 분할 비율 (훈련:검증)</small>
+              <input type="text" data-save="rec_ratio" placeholder="예: 80 : 20">
+            </div>
+            <div class="rec-cell">
+              <small>📚 훈련 / 검증 건수</small>
+              <input type="text" data-save="rec_counts" placeholder="예: 440 / 110">
+            </div>
+          </div>
+        </section>
 
-      <!-- 1교시: ML 이론 & 7개 노드 파이프라인 -->
-      <section class="sec-box ml-card">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">1</span><h2>머신러닝 7개 노드 배치 &amp; 전처리·데이터 분할 기록</h2></div>
-          <span class="period-chip">1교시 · 다중 분류 모델 학습</span>
-        </div>
-        <div class="node-chain-7">
-          <div class="nc7"><b>1. 예제 데이터</b><small>아이돌 성향<br>(1,000명)</small></div>
-          <div class="nc7 prep"><b>2. 결측치 채우기</b><small>전처리 ①<br>빈칸 채우기</small></div>
-          <div class="nc7 prep"><b>3. 이상치 제거</b><small>전처리 ②<br>엉뚱한 값 정리</small></div>
-          <div class="nc7 split"><b>4. 데이터 분할</b><small>훈련 / 검증<br>나누기</small></div>
-          <div class="nc7"><b>5. 랜덤 포레스트</b><small>분류 모델<br>다수결 투표</small></div>
-          <div class="nc7"><b>6. 모델 학습</b><small>타겟: 포지션<br>1회 학습 고정</small></div>
-          <div class="nc7"><b>7. 일괄 예측</b><small>새 답안지<br>채점 담당</small></div>
-        </div>
-        <div class="hint-chip">💡 보기: <b>결측치</b> &nbsp;|&nbsp; <b>이상치</b> &nbsp;|&nbsp; <b>다중 분류</b> &nbsp;|&nbsp; <b>포지션</b></div>
-        <table class="ws-tbl">
-          <tr><th style="width:118px">핵심 원리 채우기</th><td>1,000명의 성향으로 5개 이름표 중 하나를 고르는 <input class="blank-line" type="text"> 문제예요. 데이터 표의 빈칸인 <input class="blank-line" type="text">를 채우고, 흐름을 망치는 <input class="blank-line" type="text">를 정리한 뒤 타겟 열 <input class="blank-line" type="text">을 학습시켜요.</td></tr>
-          <tr>
-            <th>전처리·분할 기록</th>
-            <td>
-              원본 <b>1,000명</b> ➔ 전처리 후 남은 행 수: <input class="blank-line" type="text" style="min-width:56px">명 &nbsp;|&nbsp; 분할 비율:
-              <label style="font-weight:700;cursor:pointer"><input type="checkbox" style="vertical-align:-2px"> 80:20</label>
-              <label style="font-weight:700;cursor:pointer;margin-left:4px"><input type="checkbox" style="vertical-align:-2px"> 70:30</label>
-              ➔ 훈련 <input class="blank-line" type="text" style="min-width:48px">명 / 검증 <input class="blank-line" type="text" style="min-width:48px">명
-              <div class="split-bar"><div class="tr">훈련 데이터 (공부용 · 모델 학습)</div><div class="va">검증 (시험용)</div></div>
-            </td>
-          </tr>
-          <tr>
-            <th>학습 완료 확인</th>
-            <td>
-              <div class="ox-box" style="justify-content:flex-start">
-                <span>7개 노드를 모두 연결하고 <code>모델 학습</code> 초록색 완료 상태를 확인했나요?</span>
-                <label><input type="checkbox"> ○ 완료</label>
-                <label><input type="checkbox"> ✕ 점검 필요</label>
+        <!-- 섹션 3: 2교시 샌드박스 웹 앱 제작 & batchPrediction 연동 -->
+        <section class="sec-box">
+          <div class="sec-h">
+            <b><i>3</i>2교시 · 샌드박스 웹 앱 제작 &amp; 일괄 예측(batchPrediction) 연동</b>
+            <small>샌드박스 ➔ 일괄 예측 단방향 연결</small>
+          </div>
+          <div class="cmd-fill">
+            <b>🔑 핵심 통신 명령어 4단계 빈칸 복습:</b><br>
+            ① 입력 데이터를 <code><input class="blank-line" data-save="cmd1" placeholder="sendDataToOutput"></code>로 <code>일괄 예측</code> 노드에 보내고,<br>
+            ② <code><input class="blank-line" data-save="cmd2" placeholder="getNodeIds"></code>로 <b>일괄 예측</b> 노드 ID를 찾은 뒤, 학습 모델은 고정한 채<br>
+            ③ <code><input class="blank-line" data-save="cmd3" placeholder="runNodeAndWait"></code>로 단독 실행하고, ④ <code><input class="blank-line" data-save="cmd4" placeholder="getNodeOutputDataset"></code>로 결과를 화면에 띄워요!
+          </div>
+          <div class="chk-grid">
+            <label class="chk-item"><input type="checkbox" data-save="chk1"><span><b>샌드박스 → 일괄 예측</b> 단방향 파이프를 올바르게 연결했어요.</span></label>
+            <label class="chk-item"><input type="checkbox" data-save="chk2"><span>데이터셋 열 이름(띄어쓰기·영문·숫자 형식)을 100% 맞췄어요.</span></label>
+            <label class="chk-item"><input type="checkbox" data-save="chk3"><span>개인정보(실명·학교·전화번호)를 묻거나 저장하지 않았어요.</span></label>
+            <label class="chk-item"><input type="checkbox" data-save="chk4"><span>하단 교실용 디버깅 패널에서 전송·수신 JSON을 확인했어요.</span></label>
+          </div>
+        </section>
+
+        <footer class="sheet-foot">
+          <span>초등 5~6학년 레드 단계 · AI Canvas ML 모델 연동 웹 앱 제작 과정</span>
+          <span id="footFront">1차시 · 앞면 (1/2)</span>
+        </footer>
+      </article>
+
+      <!-- ==================== A4 2쪽 (뒷면: 3교시 통제 실험 + 수정·개선 패치노트 + 토론 + 자기평가) ==================== -->
+      <article class="a4-sheet" id="sheetBack">
+        <span class="page-tag">뒷면 (2 / 2쪽) · 3교시 배포·실험·성찰</span>
+
+        <!-- 섹션 4: 3교시 배포 앱 통제 실험 기록표 -->
+        <section class="sec-box">
+          <div class="sec-h">
+            <b><i>4</i>3교시 · 배포 웹 앱 통제 실험 기록표 (조건을 바꿔가며 3회 테스트!)</b>
+            <small>샌드박스(페이지) ➔ 애플리케이션 ➔ 배포 발행 후 기록</small>
+          </div>
+          <div class="exp-scroll">
+            <table class="exp-table">
+              <thead>
+                <tr id="expHeadRow"></tr>
+              </thead>
+              <tbody id="expBodyRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 섹션 5: 앱 확인 후 오류 수정 & 업그레이드 패치노트 -->
+        <section class="sec-box">
+          <div class="sec-h">
+            <b><i>5</i>배포 앱 확인 → 오류 수정 &amp; 업그레이드 패치노트 (v1.0 → v2.0)</b>
+            <small>직접 테스트하며 찾은 버그와 개선 기능</small>
+          </div>
+          <div class="two-write">
+            <div class="wbox">
+              <label>🪲 v1.1 발견한 오류 &amp; 수정한 내용 (기대와 실제 → 수정)</label>
+              <textarea data-save="patch_debug" placeholder="예: 빈칸이나 범위 초과 숫자를 넣어도 경고가 안 떠서 빨간 한글 경고 상자가 나오도록 고쳤어요."></textarea>
+            </div>
+            <div class="wbox">
+              <label>✨ v2.0 사용자 경험을 높인 앱 개선 기능</label>
+              <textarea data-save="patch_upgrade" placeholder="예: 원클릭 프리셋, 최근 5건 시뮬레이션 비교표, 로딩 안내를 추가해 친구들이 쓰기 편하게 개선했어요."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- 섹션 6: 핵심 탐구 토론 & AI 리터러시 생각 정리 -->
+        <section class="sec-box">
+          <div class="sec-h">
+            <b><i>6</i>핵심 탐구 토론 &amp; AI 데이터 리터러시 생각 정리</b>
+            <small>데이터와 실험 결과를 근거로 내 생각을 써요</small>
+          </div>
+          <div class="qbox">
+            <label id="lblDiscuss1">Q1.</label>
+            <textarea data-save="ans_d1" placeholder="실험 결과와 숫자를 근거로 내 생각을 적어 보세요."></textarea>
+          </div>
+          <div class="qbox">
+            <label id="lblDiscuss2">Q2.</label>
+            <textarea data-save="ans_d2" placeholder="데이터의 한계·공정성·윤리 또는 더 모으고 싶은 데이터를 적어 보세요."></textarea>
+          </div>
+        </section>
+
+        <!-- 섹션 7: 스스로 평가 & 선생님 확인 -->
+        <section class="sec-box">
+          <div class="sec-h">
+            <b><i>7</i>스스로 성취 평가 &amp; 오늘의 한 줄 소감</b>
+            <small>해당하는 칸에 ○ 또는 색칠해 보세요</small>
+          </div>
+          <div class="eval-grid">
+            <div>
+              <table class="eval-tbl">
+                <thead>
+                  <tr><th>평가 항목</th><th style="width:108px">스스로 평가</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>① 데이터 전처리·분할과 ML 모델 학습 파이프라인을 완성했어요.</td><td class="stars">☆ ☆ ☆</td></tr>
+                  <tr><td>② 샌드박스 웹 앱과 일괄 예측(batchPrediction) 노드를 연결했어요.</td><td class="stars">☆ ☆ ☆</td></tr>
+                  <tr><td>③ 배포 노드 3개로 앱을 발행하고 오류 수정·개선을 해냈어요.</td><td class="stars">☆ ☆ ☆</td></tr>
+                  <tr><td>④ 실험 결과를 바탕으로 AI의 원리와 한계를 설명할 수 있어요.</td><td class="stars">☆ ☆ ☆</td></tr>
+                </tbody>
+              </table>
+              <div class="one-line-row">
+                <span>💬 한 줄 소감:</span>
+                <input type="text" data-save="one_line" placeholder="오늘 AI 웹 앱을 만들고 배포하며 가장 인상 깊었던 점은?">
               </div>
-            </td>
-          </tr>
-        </table>
-      </section>
-
-      <!-- 2교시: 샌드박스 앱 제작 & 일괄 예측 명령어 4단계 -->
-      <section class="sec-box">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">2</span><h2>샌드박스 웹 앱 제작 &amp; 일괄 예측 명령어 4단계 연동</h2></div>
-          <span class="period-chip">2교시 · 바이브 코딩 &amp; 통신 연결</span>
-        </div>
-        <div class="hint-chip">💡 보기: <b>단방향</b> &nbsp;|&nbsp; <b>sendDataToOutput</b> &nbsp;|&nbsp; <b>batchPrediction</b> &nbsp;|&nbsp; <b>predicted 포지션</b> &nbsp;|&nbsp; <b>단독 실행</b></div>
-        <table class="ws-tbl">
-          <tr><th style="width:118px">파이프 연결 규칙</th><td><code>샌드박스</code> 출력 포트를 <code>일괄 예측</code> 데이터셋 입력 포트에 <input class="blank-line" type="text">으로만 연결해요. (돌아오는 선 금지!)</td></tr>
-          <tr><th>① 데이터 전송</th><td>학생이 고른 11개 성향(<code>성격_외향~셀카능력</code>)을 <input class="blank-line" type="text" style="min-width:130px"> 명령어로 출력 포트에 보내요.</td></tr>
-          <tr><th>②·③ 노드 실행</th><td><code>getNodeIds</code>로 <input class="blank-line" type="text" style="min-width:115px"> ID를 찾고, 학습된 모델을 고정한 채 <code>runNodeAndWait</code>로 <input class="blank-line" type="text">해요.</td></tr>
-          <tr><th>④ 결과 읽기</th><td><code>getNodeOutputDataset</code>에서 1등 포지션(<input class="blank-line" type="text" style="min-width:110px">)과 5개 확률(<code>scored_*</code>)을 읽어 화면에 그려요.</td></tr>
-          <tr><th>안전장치 체크</th><td>
-            <div class="ox-box" style="justify-content:flex-start">
-              <label><input type="checkbox"> 새로고침 이어받기(sessionStorage)</label>
-              <label><input type="checkbox"> 11개 열 이름 오타 없음</label>
-              <label><input type="checkbox"> 이름·학교 개인정보 미입력</label>
             </div>
-          </td></tr>
-        </table>
-      </section>
+            <div class="stamp-box">
+              <b>👩‍🏫 선생님 확인</b>
+              <div class="stamp-circle">참 잘했어요</div>
+              <div style="font-size:12px;color:var(--muted);text-align:center">확인일: 2026. &nbsp;&nbsp;. &nbsp;&nbsp;.</div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="sheet-foot">
+          <span>초등 5~6학년 레드 단계 · AI 탐구 보고서 (A4 양면 1장 인쇄용)</span>
+          <span id="footBack">1차시 · 뒷면 (2/2)</span>
+        </footer>
+      </article>
     </div>
-
-    <footer class="rp-foot">
-      <span>3단계 레드 · 01차시 앞면 (1교시 ML 파이프라인 &amp; 2교시 샌드박스 연동)</span>
-      <b>뒷면에서 3교시 '배포·오류 수정·앱 개선'과 최종 탐구보고서를 써요 ➔</b>
-    </footer>
-  </article>
-
-  <!-- ==================== 1차시 뒷면 ==================== -->
-  <article data-chasi="1" class="sheet">
-    <div>
-      <header class="rp-head compact-head">
-        <div class="rp-badge-box">
-          <div class="chasi-circle"><b>01</b><span>차시</span></div>
-          <div class="rp-title-area">
-            <span class="sub-tag">앱 배포·오류 수정·개선 &amp; 최종 정리</span>
-            <h1>AI 아이돌 포지션 테스트 <small>| 뒷면 · 3교시 배포와 탐구</small></h1>
-          </div>
-        </div>
-        <div class="stepper head-stepper">
-          <div class="step-pill"><i>1</i>7노드</div>
-          <div class="step-pill"><i>2</i>연동</div>
-          <div class="step-pill on"><i>3</i>배포·수정</div>
-          <div class="step-pill on"><i>4</i>개선·토론</div>
-          <div class="step-pill on"><i>5</i>보고서</div>
-        </div>
-      </header>
-
-      <!-- 3교시 ① 배포 확인 & 오류 수정 -->
-      <section class="sec-box bug">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">3</span><h2>배포 후 동작 확인 &amp; 오류 찾고 고치기 (디버깅 실험)</h2></div>
-          <span class="period-chip">3교시 · 배포 &amp; 디버깅</span>
-        </div>
-        <div class="deploy-bar">
-          <span class="dp-flow">📱 1. 샌드박스(페이지 넣기) ➔ 🧩 2. 애플리케이션 ➔ 🚀 3. 배포 발행!</span>
-          <span>디버깅 패널 점검: <label><input type="checkbox" style="vertical-align:-2px"> 📤 11개 JSON 전송</label> &nbsp;<label><input type="checkbox" style="vertical-align:-2px"> 📥 확률(%) 수신</label></span>
-        </div>
-        <table class="ws-tbl">
-          <tr><th style="width:115px">기대한 동작</th><td>11개 항목을 고르면 선택한 버튼이 진하게 표시되고, 빠진 항목이 있으면 안내가 나오며 결과가 보여야 해요.</td></tr>
-          <tr><th>실제 동작</th><td>일부 항목을 빼먹어도 안내가 없거나, 작은 화면에서 버튼이 옆으로 삐져나가고 선택 표시가 흐릿해요.</td></tr>
-          <tr><th>문제 재현 순서</th><td><input class="ws-in" type="text" placeholder="예: 11개 중 1개를 안 고른 채 예측 버튼을 눌러 경고창이 뜨는지, 버튼이 줄바꿈되는지 확인해요."></td></tr>
-          <tr><th>수정 요청 핵심</th><td><input class="ws-in" type="text" placeholder="예: 미선택 경고창과 진한 선택 표시·줄바꿈을 고치고, 기존 batchPrediction 연동 코드는 유지해 줘."></td></tr>
-          <tr><th>수정 후 확인</th><td>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-              <span>미선택 경고·버튼 정렬·일괄 예측 결과 출력이 모두 정상 작동하나요?</span>
-              <span class="ox-box" style="width:auto"><label><input type="checkbox"> ○ 해결됨</label><label><input type="checkbox"> ✕ 다시 고치기</label></span>
-            </div>
-          </td></tr>
-        </table>
-      </section>
-
-      <!-- 3교시 ② 앱 개선 & 핵심 관찰 토론 -->
-      <section class="sec-box soft">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">4</span><h2>앱 개선하기 &amp; 핵심 관찰 토론 ("정답일까, 확률일까?")</h2></div>
-          <span class="period-chip">3교시 · 개선 &amp; 토론</span>
-        </div>
-        <table class="ws-tbl">
-          <tr><th style="width:115px">새로 더한 기능</th><td><b>응답 진행률 바(예: 5/11)</b>, <b>🎲 랜덤 성향 채우기</b>, <b>분석 중 로딩 스피너</b>, <b>🔄 다시 테스트하기</b> 버튼을 추가해요.</td></tr>
-          <tr><th>개선 확인 결과</th><td>
-            <div class="ox-box" style="justify-content:flex-start">
-              <span>추가 기능이 잘 작동하고 기존 예측 연동도 유지되나요?</span>
-              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
-            </div>
-          </td></tr>
-          <tr><th>내 예측 실험</th><td>내 예측 포지션: <input class="blank-line" type="text" style="min-width:80px"> &nbsp;|&nbsp; 예측 확률: <input class="blank-line" type="text" style="min-width:45px">% &nbsp;|&nbsp; 100% 확신인가요? <label style="font-weight:700"><input type="checkbox" style="vertical-align:-2px"> 아니오(확률!)</label></td></tr>
-        </table>
-      </section>
-
-      <!-- 3교시 ③ 최종 탐구보고서 5단계 -->
-      <section class="sec-box">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">5</span><h2>1차시 최종 탐구보고서 ("내 AI는 어떻게 나를 아는가")</h2></div>
-          <span class="period-chip">3교시 · 핵심 결과물</span>
-        </div>
-        <div class="report-5">
-          <div class="r5-row">
-            <div class="r5-label"><i>1</i>정리→훈련→예측 순서</div>
-            <div class="r5-field"><textarea placeholder="1,000명 데이터를 전처리·분할하고 랜덤 포레스트로 학습한 뒤, 내 11개 답이 예측된 순서를 써요."></textarea></div>
-          </div>
-          <div class="r5-row">
-            <div class="r5-label"><i>2</i>확률(%)과 정답의 차이</div>
-            <div class="r5-field"><textarea placeholder="AI가 나를 100% 확신하지 않고 확률(%)로 알려주는 이유와 'AI 예측 = 정답'의 오해를 써요."></textarea></div>
-          </div>
-          <div class="r5-row">
-            <div class="r5-label"><i>3</i>샌드박스 일괄 예측 연동</div>
-            <div class="r5-field"><textarea placeholder="웹 앱과 일괄 예측 노드를 연결할 때 꼭 지킨 명령어 규칙이나 열 이름 약속을 써요."></textarea></div>
-          </div>
-          <div class="r5-row">
-            <div class="r5-label"><i>4</i>배포 후 수정·개선 결과</div>
-            <div class="r5-field"><textarea placeholder="배포 앱을 테스트하며 고친 오류와 새로 추가한 기능(진행률 바·랜덤 등)을 써요."></textarea></div>
-          </div>
-          <div class="r5-row">
-            <div class="r5-label"><i>5</i>AI를 더 키울 데이터 아이디어</div>
-            <div class="r5-field"><textarea placeholder="AI가 더 정확해지려면 훈련 데이터에 어떤 항목이나 친구 데이터를 더 넣으면 좋을까요?"></textarea></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 스스로 피드백 -->
-      <section class="self-fb">
-        <div class="fb-grade">
-          <span>🌟 오늘 나의 탐구 결과:</span>
-          <label><input type="checkbox"> 😄 아주 잘했어요</label>
-          <label><input type="checkbox"> 🙂 잘했어요</label>
-          <label><input type="checkbox"> 🤔 조금 아쉬워요</label>
-        </div>
-        <div class="fb-checks">
-          <label><input type="checkbox"> 7개 ML 노드를 연결해 모델을 1회 학습·고정했어요.</label>
-          <label><input type="checkbox"> 디버깅 패널에서 11개 전송 JSON과 확률(%)을 확인했어요.</label>
-          <label><input type="checkbox"> 실명·학교 등 개인정보를 입력하지 않았어요.</label>
-        </div>
-      </section>
-    </div>
-
-    <footer class="rp-foot">
-      <span>3단계 레드 · 01차시 뒷면 (3교시 배포·수정·개선 &amp; 최종 탐구보고서)</span>
-      <b>AI 디지털 리터러시 인쿼리 · 3단계 레드</b>
-    </footer>
-  </article>
-
-  <!-- ==================== 2차시 앞면 (회귀 테마) ==================== -->
-  <article data-chasi="2" class="sheet reg-theme" id="chasi2">
-    <div>
-      <header class="rp-head">
-        <div class="rp-badge-box">
-          <div class="chasi-circle"><b>02</b><span>차시</span></div>
-          <div class="rp-title-area">
-            <span class="sub-tag">3단계 레드 · 회귀(랜덤 포레스트 회귀) · AI 캔버스 배포</span>
-            <h1>AI 아이스크림 가게 사장님 매출 예측 웹 앱 <small>| ML 학습 · 샌드박스 연동</small></h1>
-          </div>
-        </div>
-        <div class="student-meta">
-          <div><span>별명</span><input type="text" placeholder="실명 대신 별명"></div>
-          <div><span>날짜</span><input type="text" placeholder="2026.   .   ."></div>
-        </div>
-      </header>
-
-      <!-- 2차시 미니 복습 퀴즈 -->
-      <div class="mini-quiz">
-        <b>🧠 1차시 기억 쑥쑥 미니 복습!</b>
-        <div class="mq-row">
-          <span>Q1. 1차시는 5가지 포지션 이름표를 고르는 <input class="blank-line" type="text" style="min-width:65px">였고, 2차시는 매출 숫자(천$)를 맞히는 <input class="blank-line" type="text" style="min-width:65px">예요!</span>
-          <span>(보기: <b>분류</b> / <b>회귀</b>)</span>
-        </div>
-      </div>
-
-      <div class="q-banner">
-        <span class="q-tag">오늘의 탐구 질문</span>
-        <p>아이스크림 가게 사장님에게 꼭 필요한 매출 예측 웹 앱을 만들려면, 4가지 조건(기온·가격·관광객·비)을 회귀 ML 모델에 어떻게 연결해야 할까요?</p>
-      </div>
-
-      <!-- 1교시: 회귀 7개 노드 파이프라인 -->
-      <section class="sec-box ml-card">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">1</span><h2>회귀 ML 7개 노드 배치 &amp; 장부 전처리·데이터 분할 기록</h2></div>
-          <span class="period-chip">1교시 · 회귀 모델 학습</span>
-        </div>
-        <div class="node-chain-7">
-          <div class="nc7"><b>1. 데이터 업로드</b><small>아이스크림 장부<br>(550일)</small></div>
-          <div class="nc7 prep"><b>2. 결측치 채우기</b><small>전처리 ①<br>빈칸 평균·중앙값</small></div>
-          <div class="nc7 prep"><b>3. 이상치 제거</b><small>전처리 ②<br>튀는 숫자 정리</small></div>
-          <div class="nc7 split"><b>4. 데이터 분할</b><small>훈련 / 검증<br>장부 나누기</small></div>
-          <div class="nc7"><b>5. RF 회귀</b><small>랜덤 포레스트<br>매출 숫자 평균</small></div>
-          <div class="nc7"><b>6. 모델 학습</b><small>타겟: 매출(천$)<br>1회 학습 고정</small></div>
-          <div class="nc7"><b>7. 일괄 예측</b><small>오늘 예상 매출<br>계산기 담당</small></div>
-        </div>
-        <div class="hint-chip">💡 보기: <b>연속된 숫자</b> &nbsp;|&nbsp; <b>랜덤 포레스트 회귀</b> &nbsp;|&nbsp; <b>이상치</b> &nbsp;|&nbsp; <b>아이스크림 매출(천$)</b></div>
-        <table class="ws-tbl">
-          <tr><th style="width:118px">핵심 원리 채우기</th><td>회귀 모델은 <input class="blank-line" type="text" style="min-width:85px">를 예측하므로 기온 500°F 같은 <input class="blank-line" type="text" style="min-width:65px">가 섞이면 크게 흔들려요. 반드시 <input class="blank-line" type="text" style="min-width:115px"> 노드를 고르고 타겟 열 <input class="blank-line" type="text" style="min-width:120px">를 학습해요.</td></tr>
-          <tr>
-            <th>전처리·분할 기록</th>
-            <td>
-              원본 장부 <b>550일</b> ➔ 전처리 후 남은 일수: <input class="blank-line" type="text" style="min-width:54px">일 &nbsp;|&nbsp; 분할 비율:
-              <label style="font-weight:700;cursor:pointer"><input type="checkbox" style="vertical-align:-2px"> 80:20</label>
-              <label style="font-weight:700;cursor:pointer;margin-left:4px"><input type="checkbox" style="vertical-align:-2px"> 70:30</label>
-              ➔ 훈련 <input class="blank-line" type="text" style="min-width:46px">일 / 검증 <input class="blank-line" type="text" style="min-width:46px">일
-              <div class="split-bar"><div class="tr">훈련 장부 (공부용 · 회귀 학습)</div><div class="va">검증 (시험용)</div></div>
-            </td>
-          </tr>
-          <tr>
-            <th>학습 완료 확인</th>
-            <td>
-              <div class="ox-box" style="justify-content:flex-start">
-                <span>분류가 아닌 <b>회귀</b> 노드를 선택해 <code>모델 학습</code> 완료 상태를 확인했나요?</span>
-                <label><input type="checkbox"> ○ 완료</label>
-                <label><input type="checkbox"> ✕ 점검 필요</label>
-              </div>
-            </td>
-          </tr>
-        </table>
-      </section>
-
-      <!-- 2교시: 샌드박스 사장님 앱 제작 & 일괄 예측 연동 -->
-      <section class="sec-box">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">2</span><h2>사장님 샌드박스 앱 제작 &amp; 일괄 예측 4단계 연동</h2></div>
-          <span class="period-chip">2교시 · 4개 숫자 입력 &amp; 출력 연결</span>
-        </div>
-        <div class="hint-chip">💡 보기: <b>화씨(°F)</b> &nbsp;|&nbsp; <b>0 / 1</b> &nbsp;|&nbsp; <b>scored_아이스크림 매출(천$)</b> &nbsp;|&nbsp; <b>고정 유지</b></div>
-        <table class="ws-tbl">
-          <tr><th style="width:118px">4개 입력 열 규격</th><td><code>기온(F)</code>(단위: <input class="blank-line" type="text" style="min-width:72px">), <code>아이스크림 가격($)</code>, <code>관광객 수(명)</code>, <code>강우 여부</code>(맑음/비 옴 ➔ 숫자 <input class="blank-line" type="text" style="min-width:56px">)</td></tr>
-          <tr><th>전송 &amp; 단독 실행</th><td>4개 숫자를 <code>sendDataToOutput([payload])</code>로 보내고, 1교시 회귀 모델을 <input class="blank-line" type="text" style="min-width:78px">한 채 <code>batchPrediction</code>만 단독 실행해요.</td></tr>
-          <tr><th>결과 열 읽기</th><td><code>getNodeOutputDataset</code> 마지막 행에서 <input class="blank-line" type="text" style="min-width:175px"> 값을 읽어 평균 매출(76.97천$)과 비교해요.</td></tr>
-          <tr><th>연동·안전 체크</th><td>
-            <div class="ox-box" style="justify-content:flex-start">
-              <label><input type="checkbox"> 샌드박스 ➔ 일괄 예측 단방향 연결</label>
-              <label><input type="checkbox"> 새로고침 자동 이어받기</label>
-              <label><input type="checkbox"> 개인정보 미입력</label>
-            </div>
-          </td></tr>
-        </table>
-      </section>
-    </div>
-
-    <footer class="rp-foot">
-      <span>3단계 레드 · 02차시 앞면 (1교시 회귀 파이프라인 &amp; 2교시 샌드박스 연동)</span>
-      <b>뒷면에서 3교시 '배포·오류 수정·사장님 기능 개선'과 최종 탐구보고서를 써요 ➔</b>
-    </footer>
-  </article>
-
-  <!-- ==================== 2차시 뒷면 ==================== -->
-  <article data-chasi="2" class="sheet reg-theme">
-    <div>
-      <header class="rp-head compact-head">
-        <div class="rp-badge-box">
-          <div class="chasi-circle"><b>02</b><span>차시</span></div>
-          <div class="rp-title-area">
-            <span class="sub-tag">앱 배포·오류 수정·개선 &amp; 최종 정리</span>
-            <h1>AI 아이스크림 가게 사장님 <small>| 뒷면 · 3교시 배포와 탐구</small></h1>
-          </div>
-        </div>
-        <div class="stepper head-stepper">
-          <div class="step-pill"><i>1</i>7노드</div>
-          <div class="step-pill"><i>2</i>연동</div>
-          <div class="step-pill on"><i>3</i>배포·수정</div>
-          <div class="step-pill on"><i>4</i>개선·토론</div>
-          <div class="step-pill on"><i>5</i>보고서</div>
-        </div>
-      </header>
-
-      <!-- 3교시 ① 배포 확인 & 오류 수정 -->
-      <section class="sec-box bug">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">3</span><h2>배포 후 동작 확인 &amp; 오류 찾고 고치기 (디버깅 실험)</h2></div>
-          <span class="period-chip">3교시 · 배포 &amp; 디버깅</span>
-        </div>
-        <div class="deploy-bar">
-          <span class="dp-flow">📱 1. 샌드박스(페이지 넣기) ➔ 🧩 2. 애플리케이션 ➔ 🚀 3. 배포 발행!</span>
-          <span>디버깅 패널 점검: <label><input type="checkbox" style="vertical-align:-2px"> 📤 4개 숫자 JSON</label> &nbsp;<label><input type="checkbox" style="vertical-align:-2px"> 📥 매출(천$) 수신</label></span>
-        </div>
-        <table class="ws-tbl">
-          <tr><th style="width:115px">기대한 동작</th><td>4가지 조건을 입력하고 예측 버튼을 누르면 예상 매출(천$)과 매장 운영 전략 카드가 깔끔하게 나와야 해요.</td></tr>
-          <tr><th>실제 동작</th><td>입력칸을 비워도 안내가 없고, 화씨(°F) 온도가 섭씨 몇 도(°C)인지 헷갈리며 작은 화면에서 칸이 삐져나와요.</td></tr>
-          <tr><th>문제 재현 순서</th><td><input class="ws-in" type="text" placeholder="예: 기온 칸을 비우거나 80.6°F를 입력해 섭씨 변환과 빈칸 경고창이 뜨는지 확인해요."></td></tr>
-          <tr><th>수정 요청 핵심</th><td><input class="ws-in" type="text" placeholder="예: 섭씨(°C) 실시간 변환과 빈칸 한글 경고창을 넣고, 기존 batchPrediction 연동과 4개 열 이름은 유지해 줘."></td></tr>
-          <tr><th>수정 후 확인</th><td>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-              <span>섭씨 변환·빈칸 경고·강우 버튼(0/1)·매출 예측 출력이 모두 정상인가요?</span>
-              <span class="ox-box" style="width:auto"><label><input type="checkbox"> ○ 해결됨</label><label><input type="checkbox"> ✕ 다시 고치기</label></span>
-            </div>
-          </td></tr>
-        </table>
-      </section>
-
-      <!-- 3교시 ② 사장님 앱 개선 & 조건 통제 실험 -->
-      <section class="sec-box soft">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">4</span><h2>사장님 앱 개선하기 &amp; 매출 핵심 변수 통제 실험</h2></div>
-          <span class="period-chip">3교시 · 개선 &amp; 실험</span>
-        </div>
-        <table class="ws-tbl">
-          <tr><th style="width:115px">새로 더한 기능</th><td><b>☀️ 폭염 / 🌧️ 비 오는 날 시나리오 버튼</b>, <b>권장 아이스크림 준비 박스 수(50개=1박스)</b>, <b>최근 3건 기록 비교표</b>를 추가해요.</td></tr>
-          <tr><th>개선 확인 결과</th><td>
-            <div class="ox-box" style="justify-content:flex-start">
-              <span>시나리오 버튼·준비 박스 수 계산·기록 비교표가 모두 잘 작동하나요?</span>
-              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
-            </div>
-          </td></tr>
-          <tr><th>강우 여부 실험</th><td>같은 기온·가격에서 <b>맑음(0)</b> <input class="blank-line" type="text" style="min-width:52px">천$ ➔ <b>비 옴(1)</b> <input class="blank-line" type="text" style="min-width:52px">천$ (변화: <input class="blank-line" type="text" style="min-width:58px">천$)</td></tr>
-        </table>
-      </section>
-
-      <!-- 3교시 ③ 최종 탐구보고서 5단계 -->
-      <section class="sec-box">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">5</span><h2>2차시 최종 탐구보고서 ("사장님의 AI 매출 예측기")</h2></div>
-          <span class="period-chip">3교시 · 핵심 결과물</span>
-        </div>
-        <div class="report-5">
-          <div class="r5-row">
-            <div class="r5-label"><i>1</i>분류(1차시) vs 회귀(2차시)</div>
-            <div class="r5-field"><textarea placeholder="포지션 이름표를 고른 1차시(분류)와 아이스크림 매출(천$)을 맞힌 2차시(회귀)의 가장 큰 차이를 써요."></textarea></div>
-          </div>
-          <div class="r5-row">
-            <div class="r5-label"><i>2</i>매출을 가장 크게 바꾼 조건</div>
-            <div class="r5-field"><textarea placeholder="기온(F)·가격($)·관광객 수(명)·강우 여부 중 배포 앱 실험에서 매출을 가장 크게 바꾼 2가지를 써요."></textarea></div>
-          </div>
-          <div class="r5-row">
-            <div class="r5-label"><i>3</i>사장님 웹 앱 연동 핵심</div>
-            <div class="r5-field"><textarea placeholder="4개 숫자 입력값과 scored_아이스크림 매출(천$) 결과를 연동할 때 중요했던 점을 써요."></textarea></div>
-          </div>
-          <div class="r5-row">
-            <div class="r5-label"><i>4</i>배포 후 수정·개선한 기능</div>
-            <div class="r5-field"><textarea placeholder="화씨→섭씨 변환, 권장 준비 박스 수 등 가게 사장님을 위해 직접 고치거나 추가한 기능을 써요."></textarea></div>
-          </div>
-          <div class="r5-row">
-            <div class="r5-label"><i>5</i>실제 장부에 더 넣을 데이터</div>
-            <div class="r5-field"><textarea placeholder="현실 가게 매출을 더 정확히 예측하려면 지금 4가지 외에 어떤 열(요일·방학·축제 등)을 추가할까요?"></textarea></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 스스로 피드백 -->
-      <section class="self-fb">
-        <div class="fb-grade">
-          <span>🌟 오늘 나의 탐구 결과:</span>
-          <label><input type="checkbox"> 😄 아주 잘했어요</label>
-          <label><input type="checkbox"> 🙂 잘했어요</label>
-          <label><input type="checkbox"> 🤔 조금 아쉬워요</label>
-        </div>
-        <div class="fb-checks">
-          <label><input type="checkbox"> 랜덤 포레스트 회귀 모델로 매출 숫자를 예측했어요.</label>
-          <label><input type="checkbox"> 강우 여부·기온 등을 통제해 매출 변화를 비교했어요.</label>
-          <label><input type="checkbox"> 화씨(°F)·천$ 단위를 정확히 이해하고 설명할 수 있어요.</label>
-        </div>
-      </section>
-    </div>
-
-    <footer class="rp-foot">
-      <span>3단계 레드 · 02차시 뒷면 (3교시 배포·수정·개선 &amp; 최종 탐구보고서)</span>
-      <b>AI 디지털 리터러시 인쿼리 · 3단계 레드</b>
-    </footer>
-  </article>
-
-  <!-- ==================== 3차시 앞면 (이진 분류 · 타이타닉 테마) ==================== -->
-  <article data-chasi="3" class="sheet bin-theme" id="chasi3">
-    <div>
-      <header class="rp-head">
-        <div class="rp-badge-box">
-          <div class="chasi-circle"><b>03</b><span>차시</span></div>
-          <div class="rp-title-area">
-            <span class="sub-tag">3단계 레드 · 이진 분류(실제 결측치·이상치 전처리) · AI 캔버스 배포</span>
-            <h1>1912년 타이타닉 승선권 &amp; 탈출 시뮬레이터 <small>| ML 학습 · 샌드박스 연동</small></h1>
-          </div>
-        </div>
-        <div class="student-meta">
-          <div><span>별명</span><input type="text" placeholder="실명 대신 별명"></div>
-          <div><span>날짜</span><input type="text" placeholder="2026.   .   ."></div>
-        </div>
-      </header>
-
-      <!-- 3차시 미니 복습 퀴즈 -->
-      <div class="mini-quiz">
-        <b>🧠 1·2차시 기억 쑥쑥 미니 복습!</b>
-        <div class="mq-row">
-          <span>Q1. 1차시는 다중 분류, 2차시는 회귀, 오늘 3차시는 <b>생존(1) / 미생존(0)</b> 둘 중 하나와 확률을 구하는 <input class="blank-line" type="text" style="min-width:75px">예요!</span>
-          <span>(보기: <b>이진 분류</b> / <b>다중 분류</b>)</span>
-        </div>
-      </div>
-
-      <div class="q-banner">
-        <span class="q-tag">오늘의 탐구 질문</span>
-        <p>내가 1912년 타이타닉호에 탑승했다면 구명보트에 탈 수 있었을까? 실제 결측치(나이 177개)와 이상치(요금 $512)를 다듬고 생존 확률(%)을 예측해 보자!</p>
-      </div>
-
-      <!-- 1교시: 타이타닉 실제 전처리 & 7노드 파이프라인 -->
-      <section class="sec-box ml-card">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">1</span><h2>타이타닉 실제 결측치·이상치 전처리 &amp; 7노드 모델 학습 기록</h2></div>
-          <span class="period-chip">1교시 · 실전 전처리 &amp; 이진 분류</span>
-        </div>
-        <div class="node-chain-7">
-          <div class="nc7"><b>1. 데이터 업로드</b><small>Titanic-train<br>(891명)</small></div>
-          <div class="nc7 prep"><b>2. 결측치 채우기</b><small>Age 177칸<br>Embarked 2칸</small></div>
-          <div class="nc7 prep"><b>3. 이상치 제거</b><small>Fare $512 등<br>튀는 요금 정리</small></div>
-          <div class="nc7 split"><b>4. 데이터 분할</b><small>훈련 / 검증<br>승객 나누기</small></div>
-          <div class="nc7"><b>5. 랜덤 포레스트</b><small>이진 분류<br>0/1 확률 투표</small></div>
-          <div class="nc7"><b>6. 모델 학습</b><small>타겟: Survived<br>핵심 7열 학습</small></div>
-          <div class="nc7"><b>7. 일괄 예측</b><small>구명보트 탑승<br>확률 판정</small></div>
-        </div>
-        <div class="hint-chip">💡 보기: <b>177개</b> &nbsp;|&nbsp; <b>$512</b> &nbsp;|&nbsp; <b>PassengerId·Name·Ticket·Cabin</b> &nbsp;|&nbsp; <b>Survived</b></div>
-        <table class="ws-tbl">
-          <tr><th style="width:118px">실전 전처리 채우기</th><td>실제 승객 명부에는 <code>Age</code> 빈칸 <input class="blank-line" type="text" style="min-width:52px">와 최대 요금 <input class="blank-line" type="text" style="min-width:48px"> 이상치가 들어 있어요. 식별자·빈칸 과다 열(<input class="blank-line" type="text" style="min-width:165px">)은 빼고 타겟 <input class="blank-line" type="text" style="min-width:65px">를 학습해요.</td></tr>
-          <tr>
-            <th>전처리·분할 기록</th>
-            <td>
-              원본 <b>891명</b> ➔ 이상치 제거 후 남은 승객: <input class="blank-line" type="text" style="min-width:54px">명 (제거 <input class="blank-line" type="text" style="min-width:42px">명) &nbsp;|&nbsp;
-              <label style="font-weight:700;cursor:pointer"><input type="checkbox" style="vertical-align:-2px"> 80:20</label>
-              <label style="font-weight:700;cursor:pointer;margin-left:3px"><input type="checkbox" style="vertical-align:-2px"> 70:30</label>
-              ➔ 훈련 <input class="blank-line" type="text" style="min-width:46px"> / 검증 <input class="blank-line" type="text" style="min-width:46px">명
-              <div class="split-bar"><div class="tr">훈련 승객 데이터 (공부용 · 랜덤 포레스트 분류)</div><div class="va">검증 (시험용)</div></div>
-            </td>
-          </tr>
-          <tr>
-            <th>학습 완료 확인</th>
-            <td>
-              <div class="ox-box" style="justify-content:flex-start">
-                <span>핵심 7개 열(<code>Pclass~Embarked</code>)만 골라 <code>Survived</code> 학습을 완료했나요?</span>
-                <label><input type="checkbox"> ○ 완료</label>
-                <label><input type="checkbox"> ✕ 점검 필요</label>
-              </div>
-            </td>
-          </tr>
-        </table>
-      </section>
-
-      <!-- 2교시: 승선권 샌드박스 앱 제작 & 일괄 예측 연동 -->
-      <section class="sec-box">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">2</span><h2>1912년 타이타닉 승선권 앱 제작 &amp; 일괄 예측 4단계 연동</h2></div>
-          <span class="period-chip">2교시 · 7개 영문 열 &amp; 이진 분류 연결</span>
-        </div>
-        <div class="hint-chip">💡 보기: <b>female / male</b> &nbsp;|&nbsp; <b>S / C / Q</b> &nbsp;|&nbsp; <b>predicted_Survived</b> &nbsp;|&nbsp; <b>scored_Survived</b></div>
-        <table class="ws-tbl">
-          <tr><th style="width:118px">7개 영문 입력 열</th><td><code>Pclass</code>(1~3등석), <code>Sex</code>(<input class="blank-line" type="text" style="min-width:90px">), <code>Age</code>, <code>SibSp</code>, <code>Parch</code>, <code>Fare</code>, <code>Embarked</code>(<input class="blank-line" type="text" style="min-width:62px">)</td></tr>
-          <tr><th>전송 &amp; 단독 실행</th><td><code>sendDataToOutput</code>로 7개 승객 정보를 보내고, 1교시 모델을 고정한 채 <code>batchPrediction</code>만 단독 실행해요.</td></tr>
-          <tr><th>결과 열 &amp; 배려 표현</th><td><input class="blank-line" type="text" style="min-width:118px">(1=생존/0=위험)과 생존 확률(<input class="blank-line" type="text" style="min-width:105px">)을 받아 "구명보트 탑승 확률(%)"로 부드럽게 보여줘요.</td></tr>
-          <tr><th>연동·안전 체크</th><td>
-            <div class="ox-box" style="justify-content:flex-start">
-              <label><input type="checkbox"> 샌드박스 ➔ 일괄 예측 단방향 연결</label>
-              <label><input type="checkbox"> 새로고침 자동 이어받기</label>
-              <label><input type="checkbox"> 실명·학교 개인정보 미입력</label>
-            </div>
-          </td></tr>
-        </table>
-      </section>
-    </div>
-
-    <footer class="rp-foot">
-      <span>3단계 레드 · 03차시 앞면 (1교시 실전 전처리·이진 분류 &amp; 2교시 승선권 연동)</span>
-      <b>뒷면에서 3교시 '배포·수정·개선'과 역사·AI 공정성 탐구보고서를 써요 ➔</b>
-    </footer>
-  </article>
-
-  <!-- ==================== 3차시 뒷면 ==================== -->
-  <article data-chasi="3" class="sheet bin-theme">
-    <div>
-      <header class="rp-head compact-head">
-        <div class="rp-badge-box">
-          <div class="chasi-circle"><b>03</b><span>차시</span></div>
-          <div class="rp-title-area">
-            <span class="sub-tag">앱 배포·오류 수정·개선 &amp; AI 윤리 정리</span>
-            <h1>타이타닉 승선권 &amp; 탈출 시뮬레이터 <small>| 뒷면 · 3교시 배포와 탐구</small></h1>
-          </div>
-        </div>
-        <div class="stepper head-stepper">
-          <div class="step-pill"><i>1</i>7노드</div>
-          <div class="step-pill"><i>2</i>연동</div>
-          <div class="step-pill on"><i>3</i>배포·수정</div>
-          <div class="step-pill on"><i>4</i>개선·토론</div>
-          <div class="step-pill on"><i>5</i>보고서</div>
-        </div>
-      </header>
-
-      <!-- 3교시 ① 배포 확인 & 오류 수정 -->
-      <section class="sec-box bug">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">3</span><h2>배포 후 동작 확인 &amp; 오류 찾고 고치기 (디버깅 실험)</h2></div>
-          <span class="period-chip">3교시 · 배포 &amp; 디버깅</span>
-        </div>
-        <div class="deploy-bar">
-          <span class="dp-flow">📱 1. 샌드박스(페이지 넣기) ➔ 🧩 2. 애플리케이션 ➔ 🚀 3. 배포 발행!</span>
-          <span>디버깅 패널 점검: <label><input type="checkbox" style="vertical-align:-2px"> 📤 7개 영문 JSON</label> &nbsp;<label><input type="checkbox" style="vertical-align:-2px"> 📥 생존 확률(%) 수신</label></span>
-        </div>
-        <table class="ws-tbl">
-          <tr><th style="width:115px">기대한 동작</th><td>객실 등급을 바꾸면 등급별 평균 요금(<code>Fare</code>)이 자동 추천되고, 빈칸 경고가 뜨며 승선권 카드가 나와야 해요.</td></tr>
-          <tr><th>실제 동작</th><td>1등석에서 3등석으로 바꿔도 요금 추천값이 그대로이고, 나이·요금을 비워도 한글 경고가 안 떠요.</td></tr>
-          <tr><th>문제 재현 순서</th><td><input class="ws-in" type="text" placeholder="예: 1등석→3등석 버튼을 눌렀을 때 Fare가 8.0으로 바뀌는지, 나이를 비우고 예측을 눌러 확인해요."></td></tr>
-          <tr><th>수정 요청 핵심</th><td><input class="ws-in" type="text" placeholder="예: 1등석 60.5·2등석 14.5·3등석 8.0 자동 추천과 빈칸 경고를 넣고, 기존 batchPrediction 연동은 유지해 줘."></td></tr>
-          <tr><th>수정 후 확인</th><td>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-              <span>등급별 요금 추천·빈칸 경고·승선권 카드와 생존 확률(%) 출력이 정상인가요?</span>
-              <span class="ox-box" style="width:auto"><label><input type="checkbox"> ○ 해결됨</label><label><input type="checkbox"> ✕ 다시 고치기</label></span>
-            </div>
-          </td></tr>
-        </table>
-      </section>
-
-      <!-- 3교시 ② 승선권 앱 개선 & 역사 데이터 통제 실험 -->
-      <section class="sec-box soft">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">4</span><h2>승선권 앱 개선하기 &amp; '여성과 어린이 먼저' 통제 실험</h2></div>
-          <span class="period-chip">3교시 · 개선 &amp; 역사 검증</span>
-        </div>
-        <table class="ws-tbl">
-          <tr><th style="width:115px">새로 더한 기능</th><td><b>유리·불리 요인 배지</b>, <b>최근 승객 시뮬레이션 기록표(최대 5건)</b>, <b>1912년 기록 분석 로딩 애니메이션</b>을 추가해요.</td></tr>
-          <tr><th>개선 확인 결과</th><td>
-            <div class="ox-box" style="justify-content:flex-start">
-              <span>유리·불리 배지와 최근 5건 비교표가 잘 작동하고 기존 예측 연동도 유지되나요?</span>
-              <label><input type="checkbox"> ○ 예</label><label><input type="checkbox"> ✕ 아니오</label>
-            </div>
-          </td></tr>
-          <tr><th>조건 비교 실험</th><td>1등석 12세 소녀: <input class="blank-line" type="text" style="min-width:48px">% &nbsp;|&nbsp; 3등석 12세 소년: <input class="blank-line" type="text" style="min-width:48px">% &nbsp;|&nbsp; 3등석 25세 청년: <input class="blank-line" type="text" style="min-width:48px">%</td></tr>
-        </table>
-      </section>
-
-      <!-- 3교시 ③ 최종 탐구보고서 5단계 -->
-      <section class="sec-box">
-        <div class="sec-title">
-          <div class="sec-title-left"><span class="sec-num">5</span><h2>3차시 최종 탐구보고서 ("역사 데이터와 AI의 공정성")</h2></div>
-          <span class="period-chip">3교시 · 핵심 결과물</span>
-        </div>
-        <div class="report-5">
-          <div class="r5-row">
-            <div class="r5-label"><i>1</i>실제 결측치·이상치 전처리</div>
-            <div class="r5-field"><textarea placeholder="타이타닉 데이터에서 Age 빈칸 177개와 Fare $512 이상치를 꼭 전처리해야 했던 이유를 써요."></textarea></div>
-          </div>
-          <div class="r5-row">
-            <div class="r5-label"><i>2</i>생존 확률을 바꾼 조건 2가지</div>
-            <div class="r5-field"><textarea placeholder="배포 앱에서 성별·객실 등급·나이를 바꿔 실험했을 때 구명보트 탑승 확률을 가장 크게 바꾼 2가지를 써요."></textarea></div>
-          </div>
-          <div class="r5-row">
-            <div class="r5-label"><i>3</i>승선권 앱 배포·수정·개선</div>
-            <div class="r5-field"><textarea placeholder="배포 후 디버깅 패널로 확인하고 직접 고친 오류나 추가한 편리한 기능 1가지를 써요."></textarea></div>
-          </div>
-          <div class="r5-row">
-            <div class="r5-label"><i>4</i>과거 데이터와 AI 편향(윤리)</div>
-            <div class="r5-field"><textarea placeholder="1등석 우선 구조 같은 과거 차별이 담긴 데이터로 오늘날 구조 AI를 학습시키면 왜 불공정할까요?"></textarea></div>
-          </div>
-          <div class="r5-row">
-            <div class="r5-label"><i>5</i>1~3차시 레드 단계 소감</div>
-            <div class="r5-field"><textarea placeholder="다중 분류·회귀·이진 분류 3개 ML 웹 앱을 직접 배포해 보며 새롭게 깨달은 점을 정리해요."></textarea></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 스스로 피드백 -->
-      <section class="self-fb">
-        <div class="fb-grade">
-          <span>🌟 오늘 나의 탐구 결과:</span>
-          <label><input type="checkbox"> 😄 아주 잘했어요</label>
-          <label><input type="checkbox"> 🙂 잘했어요</label>
-          <label><input type="checkbox"> 🤔 조금 아쉬워요</label>
-        </div>
-        <div class="fb-checks">
-          <label><input type="checkbox"> 실제 결측치·이상치를 전처리하고 식별자 열을 제외했어요.</label>
-          <label><input type="checkbox"> 데이터 속 과거 편향을 AI가 따라 할 수 있음을 이해했어요.</label>
-          <label><input type="checkbox"> 정서적 배려 표현("구명보트 탑승 확률")을 지켰어요.</label>
-        </div>
-      </section>
-    </div>
-
-    <footer class="rp-foot">
-      <span>3단계 레드 · 03차시 뒷면 (3교시 배포·개선 &amp; 역사·AI 윤리 탐구보고서)</span>
-      <b>AI 디지털 리터러시 인쿼리 · 3단계 레드 (1~3차시)</b>
-    </footer>
-  </article>
-
+  </main>
 </div>
-</main>
+
+<div class="toast" id="toast"></div>
 
 <script>
-(function initReportSidebar(){
-  const sidebar = document.getElementById('rpSidebar');
-  const tocItems = Array.from(document.querySelectorAll('.rp-toc-item'));
-  const sheets = Array.from(document.querySelectorAll('.sheet[data-chasi]'));
-  const grps = Array.from(document.querySelectorAll('.grp'));
-  const btnAll = document.getElementById('rpModeAll');
-  const btnSingle = document.getElementById('rpModeSingle');
-  const btnPrint = document.getElementById('rpPrintBtn');
-  const btnMob = document.getElementById('rpMobToggle');
+(function(){
+  const LESSONS = [{"no": 1, "shortTitle": "AI 아이돌 포지션 테스트", "fullTitle": "내가 K-POP 아이돌이라면? AI 포지션 테스트", "modelType": "다중 분류 (5종 포지션)", "modelName": "랜덤 포레스트", "dataset": "아이돌 포지션 예측 (1,000명 · 12열)", "targetCol": "포지션 (리더·메인댄서·메인보컬·비주얼·작곡러)", "inputSummary": "성격_외향, 성격_감성, 좋아하는 활동(20종), 스트레스 해소(10종), 야망, 패션센스, 자신감, 팀워크, 연습빈도, SNS, 셀카능력 (11열)", "outputSummary": "predicted 포지션, scored_리더 ~ scored_작곡러 (%)", "question": "11가지 성향을 분류 ML 모델에 넣으면 어떤 기준으로 포지션을 예측하고, 왜 100% 정답이 아닌 확률(%)로 알려줄까?", "nodeCount": 7, "skipOutlier": false, "nodes": [["1. 예제 데이터", "1,000명 성향"], ["2. 결측치 채우기", "빈칸 보완"], ["3. 이상치 제거", "엉뚱한 값 정리"], ["4. 데이터 분할", "훈련 / 검증"], ["5. 랜덤 포레스트", "다수결 심판"], ["6. 모델 학습", "타겟: 포지션"], ["7. 일괄 예측", "웹 앱 채점"]], "prepNote": "설문 데이터에서 빠진 빈칸(결측치)을 채우고, 비정상적인 오류 기록(이상치)을 정리한 뒤 훈련(80%)과 검증(20%)으로 나눠요.", "origCount": "1,000명", "expCols": ["실험 조건 (바꾼 핵심 성향)", "예측된 1등 포지션", "1등 확률(%)", "2등 포지션 & 확률(%)"], "expHints": ["예: 나의 실제 성향 11가지", "예: 좋아하는 활동만 '댄스'로 변경", "예: 야망·팀워크만 '높음/매우 좋음'으로 변경"], "discuss1": "AI가 예측한 포지션이 100% 확신이 아니라 5개 포지션의 확률(%)로 나오는 이유는 무엇인가요?", "discuss2": "훈련 데이터(1,000명)에 우리 반 친구들의 데이터를 100명 더 추가해 학습시키면 예측 결과는 어떻게 달라질까요?", "sideSub": "다중 분류 · 랜덤 포레스트", "activeModel": "rf", "modelWhy": "11가지 성격·습관의 복잡한 조합을 나무 여러 그루가 다수결 투표해 5개 포지션과 확률(%)을 안정적으로 분류해요."}, {"no": 2, "shortTitle": "AI 아이스크림 가게 사장님", "fullTitle": "나는 아이스크림 가게 사장님! AI 매출 예측 웹 앱", "modelType": "회귀 (연속 매출 숫자)", "modelName": "랜덤 포레스트", "dataset": "아이스크림_판매량.xlsx (550일 · 5열)", "targetCol": "아이스크림 매출(천$)", "inputSummary": "기온(F), 아이스크림 가격($), 관광객 수(명), 강우 여부(0=맑음 / 1=비 옴) (4열)", "outputSummary": "scored_아이스크림 매출(천$) (평균 76.97천$ 대비 증감)", "question": "회귀 ML 모델은 기온·가격·관광객 수·강우 여부를 보고 오늘의 예상 매출(천$) 숫자를 어떻게 계산할까?", "nodeCount": 7, "skipOutlier": false, "nodes": [["1. 데이터 업로드", "550일 장부"], ["2. 결측치 채우기", "빈칸 보완"], ["3. 이상치 제거", "튀는 숫자 정리"], ["4. 데이터 분할", "훈련 / 검증"], ["5. 랜덤 포레스트 회귀", "예상 매출 평균"], ["6. 모델 학습", "타겟: 매출(천$)"], ["7. 일괄 예측", "사장님 계산기"]], "prepNote": "숫자를 예측하는 회귀 모델은 500°F·$999 같은 이상치에 민감하므로 결측치 채우기와 이상치 제거를 거쳐 장부를 깔끔히 다듬어요.", "origCount": "550일", "expCols": ["장사 조건 (기온°F / 가격$ / 관광객 / 비)", "예상 매출 (천$)", "평균(76.97) 대비", "사장님 운영 전략"], "expHints": ["예: 80.6°F / $1.50 / 89,500명 / 맑음(0)", "예: 위 조건에서 강우 여부만 비 옴(1)으로 변경", "예: 폭염 85°F / $1.70 / 98,000명 / 맑음(0)"], "discuss1": "다른 조건을 모두 똑같이 두고 '강우 여부(0 ↔ 1)'만 바꿨을 때 예상 매출이 얼마나 변했나요? 매출에 가장 큰 영향을 준 변수는 무엇인가요?", "discuss2": "아이스크림 가격($)을 무조건 비싸게 올리면 실제 가게 매출도 계속 오를까요? AI 예측과 실제 손님 심리를 비교해 적어 보세요.", "sideSub": "회귀 · 랜덤 포레스트", "activeModel": "rf", "modelWhy": "기온·가격·관광객 수·강우 여부 4가지 조건으로 오늘의 연속된 아이스크림 매출(천$) 숫자를 정밀하게 평균 예측해요."}, {"no": 3, "shortTitle": "타이타닉 승선권 시뮬레이터", "fullTitle": "1912년 타이타닉 승선권 & 구명보트 탑승 시뮬레이터", "modelType": "이진 분류 (생존 0/1 · 확률 %)", "modelName": "랜덤 포레스트", "dataset": "Titanic-train.xlsx (891명 · 실제 결측치·이상치)", "targetCol": "Survived (0=위험, 1=구명보트 탑승/생존)", "inputSummary": "Pclass(1~3등석), Sex(female/male), Age, SibSp, Parch, Fare, Embarked(S/C/Q) (핵심 7열 · 식별자 4열 제외)", "outputSummary": "predicted_Survived (0/1), scored_Survived (생존 확률 %)", "question": "1912년 실제 승객 데이터 속 결측치(Age 177개)와 이상치(Fare $512)를 다듬으면, 어떤 조건이 구명보트 탑승 확률(%)을 가장 크게 바꿀까?", "nodeCount": 7, "skipOutlier": false, "nodes": [["1. 데이터 업로드", "891명 명부"], ["2. 결측치 채우기", "Age 177칸 채움"], ["3. 이상치 제거", "요금 $512 정리"], ["4. 데이터 분할", "훈련 / 검증"], ["5. 랜덤 포레스트", "다수결 심판"], ["6. 모델 학습", "타겟: Survived"], ["7. 일괄 예측", "승선권 판정"]], "prepNote": "실제 Age 빈칸 177개·Embarked 2개를 채우고 요금 이상치를 정리하며, 단순 식별자(PassengerId·Name·Ticket·Cabin)는 학습에서 제외해요.", "origCount": "891명", "expCols": ["승객 조건 (등급 / 성별 / 나이 / 요금)", "예측 판정 (0/1)", "탑승 확률(%)", "유리·불리 요인 메모"], "expHints": ["예: 1등석 / female / 12세 / $60.5", "예: 3등석 / male / 12세 / $8.0", "예: 3등석 / male / 25세 / $8.0"], "discuss1": "다른 조건을 같게 두고 성별(female ↔ male)이나 객실 등급(1등석 ↔ 3등석)만 바꿨을 때 생존 확률이 얼마나 달라졌나요?", "discuss2": "1912년 데이터에서는 1등석 승객이 훨씬 많이 구조되었어요. 오늘날 구조 AI가 이런 과거 데이터를 그대로 학습해 판단한다면 공정할까요?", "sideSub": "이진 분류 · 랜덤 포레스트", "activeModel": "rf", "modelWhy": "객실 등급×성별×나이처럼 여러 조건이 얽힌 역사 데이터에서 구명보트 탑승(0/1)과 생존 확률(%)을 정확히 예측해요."}];
+  const $ = id => document.getElementById(id);
+  let curLessonNo = 1;
+  let toastTimer = null;
 
-  let viewMode = 'all'; // 'all' | 'single'
-  let activeChasi = 1;
+  function toast(msg){
+    const el = $('toast');
+    if(!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
 
-  function setActiveToc(n, scrollToc){
-    activeChasi = n;
-    tocItems.forEach(item => {
-      const isAct = Number(item.dataset.target) === n;
-      item.classList.toggle('active', isAct);
-      if (isAct && scrollToc && window.innerWidth > 1080) {
-        item.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  function storageKey(no){ return 'RED_PRINT_REPORT_V2_L' + no; }
+
+  function loadSaved(no){
+    try { return JSON.parse(localStorage.getItem(storageKey(no)) || '{}'); }
+    catch(e){ return {}; }
+  }
+
+  function saveField(no, key, val){
+    const data = loadSaved(no);
+    data[key] = val;
+    try { localStorage.setItem(storageKey(no), JSON.stringify(data)); } catch(e){}
+  }
+
+  function bindAutoSave(){
+    document.querySelectorAll('[data-save]').forEach(el => {
+      const k = el.dataset.save;
+      const ev = el.type === 'checkbox' ? 'change' : 'input';
+      el.oninput = el.onchange = null;
+      el.addEventListener(ev, () => {
+        const v = el.type === 'checkbox' ? el.checked : el.value;
+        saveField(curLessonNo, k, v);
+      });
+    });
+  }
+
+  function renderLesson(no){
+    const d = LESSONS.find(x => x.no === no) || LESSONS[0];
+    curLessonNo = d.no;
+    const saved = loadSaved(d.no);
+
+    document.querySelectorAll('#lessonTabs .toc-btn').forEach(b => {
+      const on = Number(b.dataset.no) === d.no;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+
+    $('rhKicker').textContent = `3단계 레드 · ${d.no}차시 AI 탐구 보고서`;
+    $('rhTitle').textContent = d.fullTitle;
+    $('rhModelType').textContent = d.modelType;
+    $('rhModelName').textContent = d.modelName;
+    $('rhDataset').textContent = d.dataset;
+
+    $('qStrip').textContent = '💡 탐구 질문: ' + d.question;
+    const ML3 = [
+      { key:'rf', icon:'🌳', name:'랜덤 포레스트', desc:'나무 여러 그루가 다수결 투표(분류) · 평균(회귀)' },
+      { key:'gb', icon:'🔥', name:'그래디언트 부스팅', desc:'앞선 나무의 오차를 오답 노트처럼 이어서 보완' },
+      { key:'lr', icon:'📈', name:'로지스틱 회귀', desc:'+/- 가중치 합을 S자 곡선(0~100% 확률)으로 이진 분류' }
+    ];
+    $('ml3MiniGrid').innerHTML = ML3.map(m => {
+      const on = m.key === d.activeModel;
+      return `<div class="ml3-mcard ${on ? 'on' : ''}">
+        <div class="ml3-mtop"><b>${m.icon} ${m.name}</b>${on ? '<span class="ml3-mpick">⭐ 선택</span>' : ''}</div>
+        <small>${m.desc}</small>
+      </div>`;
+    }).join('');
+    $('ml3MiniWhy').innerHTML = `<b>💡 이번 데이터에 적합한 이유:</b> ${d.modelWhy}`;
+    $('specInput').textContent = d.inputSummary;
+    $('specTarget').textContent = d.targetCol;
+    $('specModel').textContent = d.modelName;
+    $('specOutput').textContent = d.outputSummary;
+
+    $('pipeSub').textContent = d.skipOutlier
+      ? '데이터 보존 · 이상치 제거 생략 6개 노드'
+      : `전처리·분할 포함 ${d.nodeCount}개 노드`;
+
+    const ps = $('pipeStrip');
+    ps.className = 'pipe-strip' + (d.nodes.length === 6 ? ' cols-6' : '');
+    ps.innerHTML = d.nodes.map(n => `
+      <div class="pnode ${n[1].includes('생략') ? 'skip' : ''}">
+        <b>${n[0]}</b>
+        <small>${n[1]}</small>
+      </div>`).join('');
+
+    const pn = $('prepNote');
+    pn.className = 'prep-note' + (d.skipOutlier ? ' warn' : '');
+    pn.textContent = (d.skipOutlier ? '' : '🧹 전처리 포인트: ') + d.prepNote;
+
+    $('recOrig').value = d.origCount;
+
+    $('expHeadRow').innerHTML = '<th style="width:34px">#</th>' + d.expCols.map(c => `<th>${c}</th>`).join('');
+    $('expBodyRows').innerHTML = [0, 1, 2].map(r => `
+      <tr>
+        <td class="num">${r + 1}</td>
+        ${d.expCols.map((_, c) => `
+          <td><textarea data-save="exp_${r}_${c}" placeholder="${c === 0 ? d.expHints[r] : ''}"></textarea></td>
+        `).join('')}
+      </tr>`).join('');
+
+    $('lblDiscuss1').textContent = 'Q1. ' + d.discuss1;
+    $('lblDiscuss2').textContent = 'Q2. ' + d.discuss2;
+
+    $('footFront').textContent = `${d.no}차시 · 앞면 (1/2)`;
+    $('footBack').textContent = `${d.no}차시 · 뒷면 (2/2)`;
+
+    const commonMeta = loadSaved(0);
+    document.querySelectorAll('[data-save]').forEach(el => {
+      const k = el.dataset.save;
+      if(k === 'rec_orig') return;
+      let val = saved[k];
+      if(val === undefined && k.startsWith('meta_')) val = commonMeta[k];
+      if(el.type === 'checkbox') el.checked = Boolean(val);
+      else el.value = val !== undefined ? val : '';
+    });
+
+    bindAutoSave();
+
+    ['meta_class', 'meta_name', 'meta_date'].forEach(mk => {
+      const inp = document.querySelector(`[data-save="${mk}"]`);
+      if(inp){
+        inp.addEventListener('input', () => saveField(0, mk, inp.value));
       }
     });
-    if (btnPrint) {
-      btnPrint.textContent = viewMode === 'single'
-        ? ('🖨️ ' + n + '차시만 A4 인쇄 / PDF')
-        : ('🖨️ 전체 3차시 A4 인쇄 / PDF');
+
+    if(location.hash !== '#lesson-' + d.no){
+      try { history.replaceState(null, '', '#lesson-' + d.no); } catch(e){}
     }
   }
 
-  function applyViewMode(){
-    document.body.classList.toggle('single-mode', viewMode === 'single');
-    if (btnAll) btnAll.classList.toggle('on', viewMode === 'all');
-    if (btnSingle) btnSingle.classList.toggle('on', viewMode === 'single');
+  $('lessonTabs').innerHTML = LESSONS.map(l => `
+    <button type="button" class="toc-btn" role="tab" data-no="${l.no}">
+      <span class="num">${String(l.no).padStart(2, '0')}</span>
+      <span class="ttext"><b>${l.shortTitle}</b><small>${l.sideSub}</small></span>
+    </button>`).join('');
 
-    sheets.forEach(s => {
-      s.classList.remove('single-last');
-      const hidden = (viewMode === 'single') && (Number(s.dataset.chasi) !== activeChasi);
-      s.classList.toggle('chasi-hidden', hidden);
-    });
-
-    if (viewMode === 'single') {
-      const visible = sheets.filter(s => !s.classList.contains('chasi-hidden'));
-      if (visible.length) visible[visible.length - 1].classList.add('single-last');
-    }
-
-    grps.forEach(g => {
-      const anyVisible = !!g.querySelector('.sheet:not(.chasi-hidden)');
-      g.classList.toggle('grp-hidden', viewMode === 'single' && !anyVisible);
-    });
-
-    setActiveToc(activeChasi, false);
-  }
-
-  function selectChasi(n, doScroll){
-    setActiveToc(n, false);
-    if (viewMode === 'single') {
-      applyViewMode();
-      if (doScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (doScroll) {
-      const target = document.getElementById('chasi' + n);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    try { history.replaceState(null, '', '#chasi' + n); } catch(e) {}
-    if (window.innerWidth <= 1080 && sidebar) {
-      sidebar.classList.add('mob-closed');
-      if (btnMob) btnMob.textContent = '☰ 목차 펼치기';
-    }
-  }
-
-  tocItems.forEach(item => {
-    item.addEventListener('click', e => {
-      e.preventDefault();
-      selectChasi(Number(item.dataset.target), true);
-    });
+  document.querySelectorAll('#lessonTabs .toc-btn').forEach(btn => {
+    btn.onclick = () => {
+      renderLesson(Number(btn.dataset.no));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast(`${btn.dataset.no}차시 탐구 보고서로 전환했어요!`);
+    };
   });
 
-  if (btnAll) btnAll.onclick = () => { viewMode = 'all'; applyViewMode(); const t = document.getElementById('chasi' + activeChasi); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  if (btnSingle) btnSingle.onclick = () => { viewMode = 'single'; applyViewMode(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  if (btnPrint) btnPrint.onclick = () => window.print();
+  $('btnPrint').onclick = () => window.print();
+  $('btnReset').onclick = () => {
+    if(!confirm(`${curLessonNo}차시 보고서에 적은 내용을 모두 비울까요?`)) return;
+    try { localStorage.removeItem(storageKey(curLessonNo)); } catch(e){}
+    renderLesson(curLessonNo);
+    toast(`${curLessonNo}차시 보고서를 초기화했어요.`);
+  };
 
-  if (btnMob && sidebar) {
-    btnMob.onclick = () => {
-      const closed = sidebar.classList.toggle('mob-closed');
-      btnMob.textContent = closed ? '☰ 목차 펼치기' : '✕ 목차 접기';
-    };
-  }
-
-  // Scroll-spy in 'all' mode
-  if ('IntersectionObserver' in window) {
-    const frontSheets = sheets.filter(s => s.id && /^chasi\d+$/.test(s.id));
-    const io = new IntersectionObserver(entries => {
-      if (viewMode !== 'all') return;
-      const visible = entries.filter(en => en.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (visible.length) {
-        const n = Number(visible[0].target.dataset.chasi);
-        if (n && n !== activeChasi) setActiveToc(n, true);
-      }
-    }, { rootMargin: '-12% 0px -65% 0px', threshold: [0.05, 0.2, 0.5] });
-    frontSheets.forEach(s => io.observe(s));
-  }
-
-  // Initial hash support (#chasi1 ~ #chasi3)
-  const m = location.hash.match(/^#chasi(\d+)$/);
-  if (m) {
-    const n = Number(m[1]);
-    if (n >= 1 && n <= 3) {
-      setActiveToc(n, true);
-      const t = document.getElementById('chasi' + n);
-      if (t) setTimeout(() => t.scrollIntoView({ block: 'start' }), 50);
-    }
-  } else {
-    setActiveToc(1, false);
-  }
+  const m = location.hash.match(/^#lesson-([1-3])$/);
+  renderLesson(m ? Number(m[1]) : 1);
 })();
 </script>
-
 </body>
 </html>

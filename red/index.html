@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fde4e7">
-<title>초등 레드 단계 통합 교안 (1·2·3차시) · AI 캔버스 ML 모델 연동 웹 앱 제작 및 배포</title>
+<title>초등 레드 단계 통합 교안 (1~3차시) · AI 캔버스 ML 모델 연동 웹 앱 제작 및 배포</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Jua&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:19px;line-height:1.8;word-break:keep-all}
-.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1520px;margin:0 auto;padding:0 22px}
 a{color:var(--acc-d);text-underline-offset:3px}
 h1,h2,h3,h4{line-height:1.3;margin:0}
 p{margin:.6em 0}
@@ -35,7 +35,7 @@ code{background:#f3e8ea;color:var(--acc-d);padding:2px 6px;border-radius:6px;fon
 .kpis span{font-size:15.5px;color:#6e3f45}
 
 /* 2단 프레임 레이아웃 (왼쪽 목차 사이드바 + 오른쪽 본문) */
-.layout{display:grid;grid-template-columns:268px minmax(0,1fr);gap:28px;align-items:start;padding-top:22px;padding-bottom:16px}
+.layout{display:grid;grid-template-columns:246px minmax(0,1fr) 272px;gap:22px;align-items:start;padding-top:22px;padding-bottom:16px}
 .content-col{min-width:0}
 .main-panel{display:none}
 .main-panel.active{display:block}
@@ -372,6 +372,171 @@ table{border-collapse:collapse;width:100%}
 .pcard .pex{margin-top:6px;background:#fff;border:1px dashed #5eead4;border-radius:8px;padding:6px 10px;font-size:13.8px;color:#0f766e;font-weight:700}
 @media (max-width:820px){.prep-compare{grid-template-columns:1fr}}
 
+
+/* 3. 1교시 이론·전처리 총정리 (#s3) */
+.s3-flow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.s3-flow-card{background:linear-gradient(135deg,#fff5f6 0%,#f5f3ff 100%);border:1.5px solid var(--bd);border-radius:14px;padding:15px 18px;min-width:0}
+.s3-flow-card.prep{background:linear-gradient(135deg,#f0fdfa 0%,#eff6ff 100%);border-color:#99f6e4}
+.s3-flow-card > b:first-child{display:block;font-size:17.5px;font-weight:900;color:var(--acc-d);margin-bottom:6px}
+.s3-flow-card.prep > b:first-child{color:#0f766e}
+.s3-flow-card p{margin:0;font-size:15.5px;line-height:1.65;color:var(--ink)}
+
+.s3-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.s3-card{background:var(--soft);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.s3-card.skip{border-color:#fca5a5;background:#fffafa}
+.s3-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1.5px solid var(--line)}
+.s3-card-head b{font-size:17.5px;font-weight:900;color:var(--ink);line-height:1.35}
+.s3-card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.s3-pill{font-size:12.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:#fff;border:1px solid var(--bd);color:var(--acc-d)}
+.s3-pill.ml{background:var(--purple-s);border-color:#ddd6fe;color:var(--purple)}
+.s3-pill.warn{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
+.s3-go-btn{font:inherit;font-size:13px;font-weight:800;padding:4px 11px;border-radius:999px;border:1.5px solid var(--bd);background:#fff;color:var(--acc-d);cursor:pointer;white-space:nowrap;transition:.15s}
+.s3-go-btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.s3-step{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+.s3-step > b:first-child{display:block;font-size:14.5px;font-weight:900;color:var(--purple);margin-bottom:4px}
+.s3-step.st2 > b:first-child{color:#0f766e}
+.s3-step ul{margin:0;padding-left:18px;font-size:14.8px;line-height:1.6;color:var(--ink)}
+.s3-step li{margin:2px 0}
+@media (max-width:900px){
+  .s3-flow-grid,.s3-detail-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+
+/* 1교시 1단계 공통 · 레드 단계 3대 ML 모델 비교 & 차시별 하이라이트 */
+.ml3-wrap{
+  margin:12px 0 14px;background:var(--soft);border:1.5px solid var(--line);
+  border-radius:16px;padding:13px 15px;max-width:100%;
+}
+.ml3-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-bottom:10px;padding-bottom:7px;border-bottom:1.5px dashed var(--line);
+}
+.ml3-head b{font-size:15.5px;font-weight:900;color:var(--ink)}
+.ml3-type{
+  font-size:13px;font-weight:900;padding:2px 11px;border-radius:999px;
+  background:var(--acc-s);color:var(--acc-d);border:1px solid var(--bd);white-space:nowrap;
+}
+.ml3-type.reg{background:var(--purple-s);color:var(--purple);border-color:#ddd6fe}
+.ml3-type.bin{background:var(--blue-s);color:var(--blue);border-color:#bfdbfe}
+.ml3-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ml3-card{
+  background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;
+  display:flex;flex-direction:column;gap:5px;min-width:0;opacity:.78;transition:.15s;
+}
+.ml3-card.active{
+  opacity:1;border:2.5px solid var(--acc);background:linear-gradient(180deg,#fff5f6 0%,#ffffff 100%);
+  box-shadow:0 5px 14px rgba(214,59,75,.14);
+}
+.ml3-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ml3-name{font-size:15.8px;font-weight:900;color:var(--ink)}
+.ml3-card.active .ml3-name{color:var(--acc-d)}
+.ml3-pick{
+  font-size:11.5px;font-weight:900;padding:2px 8px;border-radius:999px;
+  background:var(--acc);color:#fff;white-space:nowrap;
+}
+.ml3-role{
+  display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;
+  padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--muted);border:1px solid var(--line);
+}
+.ml3-card.active .ml3-role{background:var(--acc-s);color:var(--acc-d);border-color:var(--bd)}
+.ml3-desc{margin:0;font-size:13.8px;color:var(--muted);line-height:1.5}
+.ml3-card.active .ml3-desc{color:var(--ink)}
+.ml3-lessons{font-size:12px;font-weight:700;color:#8c787b;margin-top:auto;padding-top:4px}
+.ml3-why{
+  margin-top:6px;padding:7px 10px;border-radius:9px;background:var(--acc-s);
+  border:1px dashed var(--bd);font-size:13.2px;font-weight:700;color:#542127;line-height:1.48;
+}
+.ml3-why b{color:var(--acc-d)}
+@media (max-width:860px){.ml3-grid{grid-template-columns:minmax(0,1fr)}}
+
+
+/* 오른쪽 프레임 · 초등 5~6학년용 쉬운 용어 사전 (.side-gloss) */
+.layout.gloss-collapsed{grid-template-columns:246px minmax(0,1fr)}
+.layout.gloss-collapsed .side-gloss{display:none}
+
+.side-gloss{
+  position:sticky;top:18px;max-height:calc(100vh - 36px);overflow-y:auto;
+  background:var(--card);border:1.5px solid #ddd6fe;border-radius:18px;
+  padding:15px 13px;box-shadow:0 6px 20px rgba(109,40,217,.08);
+  display:flex;flex-direction:column;gap:10px;
+}
+.gloss-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding-bottom:9px;border-bottom:2px solid var(--purple-s);
+}
+.gloss-head b{font-size:16.5px;font-weight:900;color:var(--purple);letter-spacing:-.01em}
+.gloss-hide-btn{
+  font:inherit;font-size:12px;font-weight:800;color:var(--muted);
+  background:var(--soft);border:1px solid var(--line);border-radius:999px;
+  padding:2px 9px;cursor:pointer;white-space:nowrap;transition:.15s;
+}
+.gloss-hide-btn:hover{border-color:var(--purple);color:var(--purple);background:var(--purple-s)}
+
+.gloss-ctx{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  background:var(--purple-s);border:1px solid #ddd6fe;border-radius:11px;padding:6px 10px;
+}
+.gloss-ctx span{font-size:12.5px;font-weight:900;color:var(--purple)}
+.gloss-scope-tabs{display:inline-flex;gap:4px}
+.gscope-btn{
+  font:inherit;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;
+  border:1px solid #c4b5fd;background:#fff;color:#5b21b6;cursor:pointer;transition:.15s;
+}
+.gscope-btn.on{background:var(--purple);border-color:var(--purple);color:#fff}
+
+.gloss-search{
+  width:100%;padding:7px 10px;border:1.5px solid #ddd6fe;border-radius:10px;
+  font:inherit;font-size:13.5px;color:var(--ink);background:#faf8ff;
+}
+.gloss-search:focus{outline:2px solid #ddd6fe;border-color:var(--purple);background:#fff}
+
+.gloss-list{display:flex;flex-direction:column;gap:8px}
+.gcard{
+  background:var(--soft);border:1.3px solid var(--line);border-radius:13px;
+  padding:10px 11px;transition:.15s;
+}
+.gcard:hover{border-color:#c4b5fd;background:#faf8ff}
+.gcard-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.gcard-top b{font-size:14.5px;font-weight:900;color:var(--ink)}
+.gcard-top small{font-size:11px;font-weight:800;color:var(--purple);background:#fff;border:1px solid #ddd6fe;padding:0 6px;border-radius:999px}
+.gcard p{margin:0;font-size:13.3px;line-height:1.5;color:#3f3436}
+.gcard .gex{
+  margin-top:5px;padding:5px 8px;border-radius:8px;background:#fff;
+  border:1px dashed #d8b4fe;font-size:12.2px;line-height:1.45;color:#5b21b6;font-weight:600;
+}
+.gloss-empty{text-align:center;padding:18px 8px;font-size:13.5px;color:var(--muted)}
+
+/* 플로팅 용어 사전 열기 버튼 (접힘 상태 또는 1240px 이하 화면) */
+.gloss-fab{
+  display:none;position:fixed;right:18px;bottom:22px;z-index:55;
+  align-items:center;gap:7px;padding:10px 16px;border-radius:999px;border:2px solid #c4b5fd;
+  background:linear-gradient(135deg,#6d28d9 0%,#9333ea 100%);color:#fff;
+  font-family:"Jua","Noto Sans KR",sans-serif;font-size:16.5px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(109,40,217,.35);transition:.15s;
+}
+.gloss-fab:hover{filter:brightness(1.08);transform:translateY(-2px)}
+body.gloss-show-fab .gloss-fab{display:inline-flex}
+.gloss-backdrop{
+  display:none;position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:58;
+}
+.gloss-backdrop.open{display:block}
+
+@media (max-width:1240px){
+  .layout{grid-template-columns:246px minmax(0,1fr)}
+  .side-gloss{
+    display:none;position:fixed;top:14px;right:14px;bottom:14px;width:min(330px,calc(100vw - 28px));
+    max-height:none;z-index:60;box-shadow:0 14px 36px rgba(15,23,42,.26);
+  }
+  .side-gloss.drawer-open{display:flex}
+  .gloss-fab{display:inline-flex}
+}
+@media (max-width:980px){
+  .layout,.layout.gloss-collapsed{grid-template-columns:1fr;gap:16px;padding-top:16px}
+}
+@media print{
+  .side-gloss,.gloss-fab,.gloss-backdrop{display:none!important}
+}
+
 </style>
 
 <style id="lesson2-extra">
@@ -434,6 +599,11 @@ table{border-collapse:collapse;width:100%}
 .sbox span{font-size:13px;color:#334155;font-weight:700}
 @media (max-width:820px){.demo-tit-grid,.clf-compare3,.stat-mini{grid-template-columns:1fr}}
 </style>
+
+
+
+
+
 
 <style id="creator-report-style">
 /* ───── 탈(脫)시험지 · 레드 단계 크리에이터 탐구 스튜디오 ───── */
@@ -587,6 +757,146 @@ table{border-collapse:collapse;width:100%}
 @media (max-width:820px){.pipe-rec-grid{grid-template-columns:1fr}}
 </style>
 
+
+<style id="demo-overflow-fix">
+/* ───── 예시 앱 & 교안 컨테이너 가로 넘침(Overflow) 완벽 방지 ───── */
+html,body{overflow-x:clip}
+.wrap{max-width:1520px;width:100%}
+.content-col,.content-col>section,#lesson,.lesson-panel,.pane{min-width:0;max-width:100%}
+#lesson,.lesson-panel{overflow-x:clip}
+
+/* 교안 내 일반 그리드·코드 블록 넘침 방지 */
+.arch-flow,.ml-theory-grid,.ml3-grid,.node-cards,.pipe-rec-grid,.clf-compare3,.clf-compare4,.stat-mini,.prep-compare,.reg-compare,.safety-pills,.cr-meta-bar,.cr-rating-box,.flow3,.stages,.tabs{max-width:100%}
+.arch-flow>*,.ml-theory-grid>*,.ml3-grid>*,.node-cards>*,.pipe-rec-grid>*,.clf-compare3>*,.clf-compare4>*,.stat-mini>*,.prep-compare>*,.reg-compare>*,.safety-pills>*,.cr-meta-bar>*,.cr-rating-box>*,.flow3>*,.stages>*,.tabs>*{min-width:0;max-width:100%}
+.pipe-ascii,.snippet-pre,.scroll{max-width:100%;overflow-x:auto}
+
+/* 예시 앱 컨테이너 자체를 컨테이너 쿼리 경계로 고정 */
+.demo-app-container{
+  width:100%;max-width:100%;min-width:0;
+  overflow:hidden;
+  padding:18px;
+  container-type:inline-size;
+}
+.demo-app-header{gap:10px;flex-wrap:wrap}
+.demo-app-header b{min-width:0;flex:1;font-size:20px;line-height:1.35;overflow-wrap:anywhere}
+
+/* 1~6차시 예시 앱 내부 카드 & 모든 그리드/폼 요소 안전 너비 강제 */
+.demo-idol-card,.demo-ice-card,.demo-titanic-card,.demo-yt-card,.demo-phone-card,.demo-outfit-card,.demo-spam-card,.demo-mosq-card{
+  width:100%;max-width:100%;min-width:0;overflow:hidden;padding:18px;
+}
+.demo-app-container .demo-field,
+.demo-app-container .demo-ml-panel,
+.demo-app-container .demo-ml-panel>*,
+.demo-app-container .demo-json,
+.demo-app-container .demo-result,
+.demo-app-container .ticket-result,
+.demo-app-container .yt-studio-result,
+.demo-app-container .ph-studio-result,
+.demo-app-container .l6-box,
+.demo-app-container .l6-sec,
+.demo-app-container .l6-sub,
+.demo-app-container .l6-stage,
+.demo-app-container .l6-gal-wrap,
+.demo-app-container .l6-hist-wrap,
+.demo-app-container .l6-illust-grid>*,
+.demo-app-container .l6-act-bool-row>*,
+.demo-app-container .l6-sl-grid>*,
+.demo-app-container .l6-temp-row>*,
+.demo-app-container .l6-item-grid>*,
+.demo-app-container .l6-gallery-5>*,
+.demo-app-container .l7-box,
+.demo-app-container .l7-sec,
+.demo-app-container .l7-sub,
+.demo-app-container .l7-phone,
+.demo-app-container .l7-res-grid>*,
+.demo-app-container .l7-toggle-grid>*,
+.demo-app-container .l7-sl-grid>*,
+.demo-app-container .l8-box,
+.demo-app-container .l8-sub,
+.demo-app-container .l8-gauge-wrap,
+.demo-app-container .l8-res-grid>*,
+.demo-app-container .l8-sl-grid>*{
+  min-width:0;max-width:100%;
+}
+
+/* 1~6차시 입력/결과 그리드를 minmax(0, 1fr) + auto-fit으로 전환해 절대 삐져나가지 않게 */
+.demo-form-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}
+.demo-ice-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.demo-tit-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}
+.demo-yt-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+.demo-ph-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+.demo-ml-panel{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+
+/* 6차시 전용 그리드 보정 */
+.l6-temp-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}
+.l6-sl-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.l6-sl-ctrl{grid-template-columns:minmax(0,1fr) 60px}
+.l6-act-bool-row{grid-template-columns:minmax(0,1.3fr) minmax(0,0.9fr)}
+.l6-act-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,88px),1fr))}
+.l6-bool-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.l6-illust-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr)}
+.l6-item-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,88px),1fr))}
+.l6-gallery-5{grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr))}
+.l6-prob-row{grid-template-columns:minmax(0,104px) minmax(0,1fr) 44px}
+.l6-imp-row{grid-template-columns:minmax(0,92px) minmax(0,1fr) 40px}
+
+/* 긴 언더스코어 영문 열 이름·드롭다운·JSON·배지 줄바꿈 & 넘침 차단 */
+.demo-app-container label,
+.demo-app-container small,
+.demo-app-container h3,
+.demo-app-container p{overflow-wrap:anywhere;word-break:break-word}
+.demo-app-container input[type=number],
+.demo-app-container input[type=range],
+.demo-app-container select{min-width:0;width:100%;max-width:100%}
+.demo-app-container select{text-overflow:ellipsis}
+.demo-app-container .demo-json{overflow-x:auto}
+.demo-app-container .demo-json pre{
+  margin:0;max-width:100%;overflow-x:auto;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+.demo-app-container .btn,
+.demo-app-container .l6-pbtn,
+.demo-app-container .l6-abtn,
+.demo-app-container .l6-bpill,
+.demo-app-container .l6-pill-badge{
+  max-width:100%;white-space:normal;min-width:0;
+}
+.demo-app-container .l6-bpill{flex-wrap:wrap;gap:4px}
+.demo-app-container .yt-res-head,
+.demo-app-container .ph-res-head,
+.demo-app-container .ticket-head{flex-wrap:wrap;gap:6px}
+.demo-app-container .l6-stage svg{width:100%;max-width:100%;height:auto}
+.demo-app-container .l6-hist-wrap>div{max-width:100%;overflow-x:auto}
+
+/* 컨테이너 실제 너비 기준 반응형 (@container: 사이드바 옆 좁은 폭에서도 자동 1단 전환!) */
+@container (max-width:680px){
+  .demo-ml-panel,
+  .l6-illust-grid,
+  .l6-act-bool-row,
+  .l7-res-grid,
+  .l8-res-grid{grid-template-columns:minmax(0,1fr)!important}
+  .demo-idol-card,.demo-ice-card,.demo-titanic-card,.demo-yt-card,.demo-phone-card,.demo-outfit-card,.demo-spam-card,.demo-mosq-card{padding:14px}
+}
+@container (max-width:480px){
+  .l6-bool-row{grid-template-columns:minmax(0,1fr)!important}
+  .l6-prob-row{grid-template-columns:minmax(0,88px) minmax(0,1fr) 42px}
+  .l6-imp-row{grid-template-columns:minmax(0,78px) minmax(0,1fr) 38px}
+}
+
+/* 구형 브라우저 폴백 (@media: 1120px 이하에서 2단 결과 패널 1단 전환) */
+@media (max-width:1120px){
+  .demo-ml-panel,
+  .l6-illust-grid,
+  .l6-act-bool-row,
+  .l7-res-grid,
+  .l8-res-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:820px){
+  .demo-app-container{padding:12px}
+  .demo-idol-card,.demo-ice-card,.demo-titanic-card,.demo-yt-card,.demo-phone-card,.demo-outfit-card,.demo-spam-card,.demo-mosq-card{padding:14px}
+}
+</style>
+
 </head>
 <body>
 
@@ -596,7 +906,7 @@ table{border-collapse:collapse;width:100%}
     <h1>바이브코딩 웹 앱에<br><span>AI 캔버스 ML 모델을 붙여 배포해요</span></h1>
     <p class="sum">초등학교 5~6학년을 위한 레드 단계 통합 교안이에요. <b>1교시</b>는 머신러닝 이론과 데이터 전처리(결측치 채우기·이상치 제거)·데이터 분할 포함 7개 노드 배치·학습, <b>2교시</b>는 샌드박스 웹 앱 제작 및 일괄 예측 명령어 연동, <b>3교시</b>는 배포 노드 3개로 발행 후 앱 확인·오류 수정·앱 개선과 탐구보고서까지 완성해요.</p>
     <div class="kpis">
-      <div><b>3차시</b><span>1·2·3차시 통합 과정</span></div>
+      <div><b>3차시</b><span>1~3차시 핵심 과정</span></div>
       <div><b>40분×3</b><span>차시당 3교시 구성</span></div>
       <div><b>전처리+ML</b><span>다중분류·회귀·이진분류</span></div>
       <div><b>배포</b><span>AI 캔버스 실제 웹 앱 발행</span></div>
@@ -623,6 +933,10 @@ table{border-collapse:collapse;width:100%}
           <span class="num">2</span>
           <span class="ttext"><b>3차시 한눈에 보기</b><small>데이터셋 · 배포 앱 모음</small></span>
         </button>
+        <button type="button" class="toc-btn nav-tab" data-tab="s3">
+          <span class="num">3</span>
+          <span class="ttext"><b>1교시 이론·전처리 총정리</b><small>1~3차시 1·2단계 체계화</small></span>
+        </button>
       </div>
     </div>
 
@@ -637,7 +951,7 @@ table{border-collapse:collapse;width:100%}
           <span class="num">02</span>
           <span class="ttext"><b>AI 아이스크림 가게 사장님</b><small>회귀 · 랜덤 포레스트 회귀</small></span>
         </button>
-        <button type="button" class="toc-btn lbtn" data-lesson="3">
+                <button type="button" class="toc-btn lbtn" data-lesson="3">
           <span class="num">03</span>
           <span class="ttext"><b>타이타닉 승선권 시뮬레이터</b><small>이진 분류 · 실제 전처리</small></span>
         </button>
@@ -649,7 +963,7 @@ table{border-collapse:collapse;width:100%}
       <div class="toc-list">
         <a class="toc-link report-cta" href="red-report.html">
           <span class="num">📝</span>
-          <span class="ttext"><b>AI 탐구 보고서 (1~3차시)</b><small>A4 앞·뒷면 인쇄 양식 ↗</small></span>
+          <span class="ttext"><b>AI 탐구 보고서</b><small>A4 앞·뒷면 인쇄 양식 (1~3차시 전체) ↗</small></span>
         </a>
       </div>
     </div>
@@ -732,6 +1046,158 @@ table{border-collapse:collapse;width:100%}
           </tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- 3. 1교시 이론·전처리 총정리 -->
+  <section id="s3" class="main-panel">
+    <div class="sec-no">3</div>
+    <h2>1~3차시 1교시(1·2단계) 이론·전처리 체계 총정리</h2>
+    <p>1~3차시의 1교시 <b>1단계(이론·데이터 탐구, 10분)</b>와 <b>2단계(전처리 핵심·노드 설명, 12분)</b>가 어떤 흐름으로 심화되는지 한눈에 정리한 교사·학생 공통 가이드예요. 표의 차시 행이나 카드의 <b>열기</b> 버튼을 누르면 해당 차시 수업으로 바로 이동해요.</p>
+
+    <div class="ml3-wrap" style="margin-bottom:16px">
+      <div class="ml3-head">
+        <b>🧠 전 차시 통일 · 레드 단계 핵심 ML 모델 3가지</b>
+        <span class="ml3-type">문제 유형: 다중 분류(1) · 회귀(2) · 이진 분류(3)</span>
+      </div>
+      <div class="ml3-grid">
+        <div class="ml3-card active" style="border-width:2px;box-shadow:none">
+          <div class="ml3-top"><span class="ml3-name">🌳 랜덤 포레스트</span></div>
+          <span class="ml3-role">다중 분류 · 이진 분류 · 회귀</span>
+          <p class="ml3-desc">나무 여러 그루가 각자 판단한 뒤 <b>다수결 투표(분류)</b> 또는 <b>평균(회귀)</b>을 내는 동시 투표 팀 모델</p>
+          <div class="ml3-lessons">사용 차시: 1·2·3차시</div>
+        </div>
+        <div class="ml3-card active" style="border-width:2px;box-shadow:none">
+          <div class="ml3-top"><span class="ml3-name">🔥 그래디언트 부스팅</span></div>
+          <span class="ml3-role">정밀 회귀</span>
+          <p class="ml3-desc">앞선 나무의 오차를 다음 나무가 <b>오답 노트처럼 이어달리기하며 보완</b>하는 정밀 회귀 모델</p>
+          <div class="ml3-lessons">심화 차시 확장 모델</div>
+        </div>
+        <div class="ml3-card active" style="border-width:2px;box-shadow:none">
+          <div class="ml3-top"><span class="ml3-name">📈 로지스틱 회귀</span></div>
+          <span class="ml3-role">확률 기반 이진 분류</span>
+          <p class="ml3-desc">특징별 <b>+/- 가중치 합</b>을 <b>S자 곡선(시그모이드)</b>으로 0~100% 확률 변환해 0/1로 분류</p>
+          <div class="ml3-lessons">심화 차시 확장 모델</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s3-flow-grid">
+      <div class="s3-flow-card">
+        <b>① ML 문제 유형 확장 흐름 (1~3차시)</b>
+        <p>다중 분류 · 랜덤 포레스트(1차시) ➔ 회귀 · 랜덤 포레스트(2차시) ➔ 이진 분류 · 랜덤 포레스트(3차시) 순서로 머신러닝의 3대 기본 문제 유형을 모두 경험해요.</p>
+      </div>
+      <div class="s3-flow-card prep">
+        <b>② 데이터 전처리 사고력의 심화 흐름 (1~3차시)</b>
+        <p>결측치·이상치 기초 개념 이해(1차시) ➔ 회귀 모델이 빈칸·튀는 숫자에 민감한 이유 이해(2차시) ➔ <b>실제 결측치(Age 177개)·이상치(Fare $512) 처리 및 식별자 4열 제외</b> 실전 적용(3차시)</p>
+      </div>
+    </div>
+
+    <h3>1~3차시 1교시(1·2단계) 한눈에 비교</h3>
+    <div class="scroll">
+      <table class="grid">
+        <thead>
+          <tr><th>차시</th><th>주제 / 데이터셋</th><th>1단계 · 핵심 ML 이론 &amp; 모델</th><th>2단계 · 전처리 핵심 판단</th><th>노드 수 &amp; 파이프라인</th></tr>
+        </thead>
+        <tbody>
+          <tr class="avail" onclick="openLesson(1)">
+            <td class="cn">1</td>
+            <td><b>AI 아이돌 포지션 테스트</b><br><span class="muted" style="font-size:14px">아이돌 포지션 예측 (1,000명)</span></td>
+            <td>머신러닝 <b>5단계 기본 원리</b><br><b>다중 분류</b> · 랜덤 포레스트</td>
+            <td>결측치(빈칸)·이상치(엉뚱한 값) 기초 개념</td>
+            <td><b>7노드</b><br>예제 데이터 → 결측치 → 이상치 → 분할 → 랜덤 포레스트 → 학습 → 일괄 예측</td>
+          </tr>
+          <tr class="avail" onclick="openLesson(2)">
+            <td class="cn">2</td>
+            <td><b>AI 아이스크림 가게 사장님</b><br><span class="muted" style="font-size:14px">아이스크림_판매량.xlsx (550일)</span></td>
+            <td><b>분류 vs 회귀</b> 개념 비교<br><b>회귀</b> · 랜덤 포레스트 회귀</td>
+            <td>회귀 모델이 빈칸·튀는 숫자(<code>500°F</code>, <code>$999</code>)에 민감한 이유</td>
+            <td><b>7노드</b><br>데이터 → 결측치 → 이상치 → 분할 → 랜덤 포레스트 → 학습 → 일괄 예측</td>
+          </tr>
+          <tr class="avail" onclick="openLesson(3)">
+            <td class="cn">3</td>
+            <td><b>타이타닉 승선권 시뮬레이터</b><br><span class="muted" style="font-size:14px">Titanic-train.xlsx (891명)</span></td>
+            <td><b>이진 분류(0/1 · 확률 %)</b><br>다중분류·회귀·이진분류 3종 비교</td>
+            <td><b>실제 결측치</b>(Age 177·Embarked 2) &amp; <b>실제 이상치</b>(Fare <code>$512</code>), 식별자 4열 제외</td>
+            <td><b>7노드</b><br>데이터 → 결측치 → 이상치 → 분할 → 랜덤 포레스트 → 학습 → 일괄 예측</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>차시별 1교시 1단계(이론·탐구) · 2단계(전처리·노드) 상세 정리</h3>
+    <div class="s3-detail-grid">
+      <article class="s3-card">
+        <div class="s3-card-head">
+          <div>
+            <b>1차시 · 내가 K-POP 아이돌이라면? AI 포지션 테스트</b>
+            <div class="s3-card-tags"><span class="s3-pill ml">다중 분류 · 랜덤 포레스트</span><span class="s3-pill">7노드</span></div>
+          </div>
+          <button type="button" class="s3-go-btn" onclick="openLesson(1)">1차시 열기 ➔</button>
+        </div>
+        <div class="s3-step">
+          <b>1단계 · 머신러닝 5단계 기본 원리 (10분)</b>
+          <ul>
+            <li>규칙을 직접 코딩하지 않고 데이터에서 패턴을 학습하는 머신러닝의 정의 이해</li>
+            <li><b>5단계 흐름</b>(<code>① 데이터 → ② 전처리 → ③ 데이터 나누기 → ④ 모델 → ⑤ 학습</code>)을 AI Canvas 노드와 1:1 매칭</li>
+          </ul>
+        </div>
+        <div class="s3-step st2">
+          <b>2단계 · 전처리·분할 포함 7개 노드 설명 (12분)</b>
+          <ul>
+            <li>요리 재료 손질에 비유해 <b>결측치</b>(설문 빈칸 → 평균/최빈값 보완)와 <b>이상치</b>(연습 999시간·키 10cm → 제거) 기초 개념 학습</li>
+            <li><code>예제 데이터 → 결측치 → 이상치 → 분할 → 랜덤 포레스트 → 모델 학습(타겟: 포지션) → 일괄 예측</code> 7노드 역할 확인</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="s3-card">
+        <div class="s3-card-head">
+          <div>
+            <b>2차시 · 나는 아이스크림 가게 사장님! AI 매출 예측 웹 앱</b>
+            <div class="s3-card-tags"><span class="s3-pill ml">회귀 · 랜덤 포레스트 회귀</span><span class="s3-pill">7노드</span></div>
+          </div>
+          <button type="button" class="s3-go-btn" onclick="openLesson(2)">2차시 열기 ➔</button>
+        </div>
+        <div class="s3-step">
+          <b>1단계 · 머신러닝 회귀 이론 &amp; 5단계 원리 (10분)</b>
+          <ul>
+            <li>1차시 <b>분류</b>(이름표 고르기)와 2차시 <b>회귀</b>(연속된 숫자 <code>아이스크림 매출(천$)</code> 예측) 비교</li>
+            <li>550일 가게 장부 데이터에 머신러닝 5단계 원리 적용</li>
+          </ul>
+        </div>
+        <div class="s3-step st2">
+          <b>2단계 · 회귀 전처리 &amp; 7개 노드 설명 (12분)</b>
+          <ul>
+            <li>평균과 추세를 계산하는 회귀 모델은 빈칸(고장 난 온도계)과 튀는 숫자(<code>500°F</code>, <code>$999</code>)에 특히 민감함을 이해</li>
+            <li>심판 5명이 예상 매출 숫자를 투표해 평균 내는 <code>랜덤 포레스트 회귀</code> 포함 7노드 파이프라인 학습</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="s3-card">
+        <div class="s3-card-head">
+          <div>
+            <b>3차시 · 1912년 타이타닉 승선권 &amp; 탈출 시뮬레이터</b>
+            <div class="s3-card-tags"><span class="s3-pill ml">이진 분류 · 랜덤 포레스트</span><span class="s3-pill">7노드</span></div>
+          </div>
+          <button type="button" class="s3-go-btn" onclick="openLesson(3)">3차시 열기 ➔</button>
+        </div>
+        <div class="s3-step">
+          <b>1단계 · 1·2·3차시 ML 비교 &amp; 실제 데이터 탐구 (10분)</b>
+          <ul>
+            <li>다중 분류·회귀·<b>이진 분류(0/1 판정 + 생존 확률 %)</b> 3종 유형 비교</li>
+            <li>실제 역사 데이터 4대 수치(<code>891명</code>, <code>평균 생존율 38.4%</code>, <code>Age 결측치 177개</code>, <code>Fare 최대 $512.3</code>) 확인</li>
+          </ul>
+        </div>
+        <div class="s3-step st2">
+          <b>2단계 · 실제 결측치·이상치 확인 &amp; 7노드 설명 (12분)</b>
+          <ul>
+            <li><b>진짜 결측치</b>(<code>Age</code> 177칸 중앙값 28세, <code>Embarked</code> 2칸 최빈값 S)와 <b>진짜 이상치</b>(<code>Fare $200+</code> 20건) 전처리</li>
+            <li>식별자·결측 과다 4열(<code>PassengerId·Name·Ticket·Cabin</code>) 제외 후 핵심 7열로 <code>Survived</code> 학습</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -859,8 +1325,47 @@ table{border-collapse:collapse;width:100%}
         </div>
 
         <!-- 1단계: 머신러닝의 5단계 기본 원리 (이론) -->
-        <div class="section">1단계 · 머신러닝은 어떻게 공부할까? — 5단계 기본 원리 (10분)</div>
+        <div class="section">1단계 · 머신러닝 3대 모델(다중 분류) &amp; 5단계 기본 원리 (10분)</div>
         <p class="muted" style="font-size:16px">머신러닝(기계학습)은 사람이 일일이 규칙을 적어주지 않아도, 데이터 속에서 스스로 패턴을 찾는 기술이에요. 모든 머신러닝은 아래 <b>5단계 순서</b>로 진행돼요.</p>
+
+                  <div class="ml3-wrap">
+            <div class="ml3-head">
+              <b>🧠 레드 단계 핵심 ML 모델 3가지 비교</b>
+              <span class="ml3-type">문제 유형: 다중 분류 (5종 포지션 이름표)</span>
+            </div>
+            <div class="ml3-grid">
+            <div class="ml3-card active">
+              <div class="ml3-top">
+                <span class="ml3-name">🌳 랜덤 포레스트</span>
+                <span class="ml3-pick">⭐ 이번 차시 선택</span>
+              </div>
+              <span class="ml3-role">다중 분류 · 이진 분류 · 회귀</span>
+              <p class="ml3-desc">나무 여러 그루(심판단)가 각자 따로 판단한 뒤 <b>다수결 투표(분류)</b> 또는 <b>평균(회귀)</b>을 내는 '동시 투표 팀' 모델이에요.</p>
+              <div class="ml3-why"><b>💡 이번 데이터에 적합한 이유:</b> 11가지 성격·습관의 복잡한 조합을 나무 여러 그루가 다수결 투표해 5개 포지션과 확률(%)을 안정적으로 분류해요.</div>
+              <div class="ml3-lessons">사용 차시: 1·2·3차시</div>
+            </div>
+            <div class="ml3-card">
+              <div class="ml3-top">
+                <span class="ml3-name">🔥 그래디언트 부스팅</span>
+                
+              </div>
+              <span class="ml3-role">정밀 회귀</span>
+              <p class="ml3-desc">앞선 나무가 틀린 오차를 다음 나무가 <b>'오답 노트'처럼 이어달리기하며 보완</b>해 복잡한 숫자 패턴을 정밀하게 예측해요.</p>
+              
+              <div class="ml3-lessons">심화 차시 확장 모델</div>
+            </div>
+            <div class="ml3-card">
+              <div class="ml3-top">
+                <span class="ml3-name">📈 로지스틱 회귀</span>
+                
+              </div>
+              <span class="ml3-role">확률 기반 이진 분류</span>
+              <p class="ml3-desc">각 특징에 <b>+/- 가중치 점수</b>를 곱해 더한 뒤 <b>S자 곡선(시그모이드)</b>으로 0~100% 확률을 구해 두 가지(0/1)로 나눠요.</p>
+              
+              <div class="ml3-lessons">심화 차시 확장 모델</div>
+            </div>
+            </div>
+          </div>
 
         <div class="ml-theory-grid">
           <div class="tstep">
@@ -1459,19 +1964,47 @@ table{border-collapse:collapse;width:100%}
         </div>
 
         <!-- 1단계: 분류 vs 회귀 + 머신러닝 5단계 기본 원리 -->
-        <div class="section">1단계 · 머신러닝 회귀 이론 &amp; 5단계 기본 원리 (10분)</div>
-        <div class="reg-compare">
-          <div class="reg-card">
-            <b>🏷️ 1차시: 분류 (Classification)</b>
-            <p>정해진 선택지(리더·메인보컬 등 <b>이름표</b>) 중 어디에 속하는지 고르는 문제예요.</p>
+        <div class="section">1단계 · 머신러닝 3대 모델(회귀) &amp; 5단계 기본 원리 (10분)</div>
+                  <div class="ml3-wrap">
+            <div class="ml3-head">
+              <b>🧠 레드 단계 핵심 ML 모델 3가지 비교</b>
+              <span class="ml3-type reg">문제 유형: 회귀 (연속된 매출 숫자 예측)</span>
+            </div>
+            <div class="ml3-grid">
+            <div class="ml3-card active">
+              <div class="ml3-top">
+                <span class="ml3-name">🌳 랜덤 포레스트</span>
+                <span class="ml3-pick">⭐ 이번 차시 선택</span>
+              </div>
+              <span class="ml3-role">다중 분류 · 이진 분류 · 회귀</span>
+              <p class="ml3-desc">나무 여러 그루(심판단)가 각자 따로 판단한 뒤 <b>다수결 투표(분류)</b> 또는 <b>평균(회귀)</b>을 내는 '동시 투표 팀' 모델이에요.</p>
+              <div class="ml3-why"><b>💡 이번 데이터에 적합한 이유:</b> 기온·가격·관광객 수·강우 여부 4가지 조건으로 오늘의 연속된 아이스크림 매출(천$) 숫자를 정밀하게 평균 예측해요.</div>
+              <div class="ml3-lessons">사용 차시: 1·2·3차시</div>
+            </div>
+            <div class="ml3-card">
+              <div class="ml3-top">
+                <span class="ml3-name">🔥 그래디언트 부스팅</span>
+                
+              </div>
+              <span class="ml3-role">정밀 회귀</span>
+              <p class="ml3-desc">앞선 나무가 틀린 오차를 다음 나무가 <b>'오답 노트'처럼 이어달리기하며 보완</b>해 복잡한 숫자 패턴을 정밀하게 예측해요.</p>
+              
+              <div class="ml3-lessons">심화 차시 확장 모델</div>
+            </div>
+            <div class="ml3-card">
+              <div class="ml3-top">
+                <span class="ml3-name">📈 로지스틱 회귀</span>
+                
+              </div>
+              <span class="ml3-role">확률 기반 이진 분류</span>
+              <p class="ml3-desc">각 특징에 <b>+/- 가중치 점수</b>를 곱해 더한 뒤 <b>S자 곡선(시그모이드)</b>으로 0~100% 확률을 구해 두 가지(0/1)로 나눠요.</p>
+              
+              <div class="ml3-lessons">심화 차시 확장 모델</div>
+            </div>
+            </div>
           </div>
-          <div class="reg-card hl">
-            <b>📈 2차시: 회귀 (Regression) — 오늘의 주제!</b>
-            <p>기온·가격·관광객 수·강우 여부를 보고 <code>85.4 천$</code>처럼 <b>연속된 숫자(매출액)</b>를 예측하는 문제예요.</p>
-          </div>
-        </div>
 
-        <div class="ml-theory-grid">
+          <div class="ml-theory-grid">
           <div class="tstep">
             <div class="tnum"><i>1</i>데이터</div>
             <span class="tsub">재료 모으기</span>
@@ -2096,19 +2629,43 @@ table{border-collapse:collapse;width:100%}
           </div>
 
           <!-- 1단계: 1·2·3차시 ML 유형 비교 + 타이타닉 데이터 특징 -->
-          <div class="section">1단계 · 1·2·3차시 ML 비교 &amp; 타이타닉 실제 데이터 탐구 (10분)</div>
-          <div class="clf-compare3">
-            <div class="ccard">
-              <b>🎤 1차시: 다중 분류</b>
-              <p>5가지 아이돌 포지션 이름표 중 1개 고르기 (랜덤 포레스트 분류)</p>
+          <div class="section">1단계 · 머신러닝 3대 모델(이진 분류) &amp; 타이타닉 실제 데이터 탐구 (10분)</div>
+                    <div class="ml3-wrap">
+            <div class="ml3-head">
+              <b>🧠 레드 단계 핵심 ML 모델 3가지 비교</b>
+              <span class="ml3-type bin">문제 유형: 이진 분류 (생존 1 / 위험 0 + 확률 %)</span>
             </div>
-            <div class="ccard">
-              <b>🍦 2차시: 회귀 (숫자 예측)</b>
-              <p>연속된 아이스크림 매출 숫자(천$) 맞히기 (랜덤 포레스트 회귀)</p>
+            <div class="ml3-grid">
+            <div class="ml3-card active">
+              <div class="ml3-top">
+                <span class="ml3-name">🌳 랜덤 포레스트</span>
+                <span class="ml3-pick">⭐ 이번 차시 선택</span>
+              </div>
+              <span class="ml3-role">다중 분류 · 이진 분류 · 회귀</span>
+              <p class="ml3-desc">나무 여러 그루(심판단)가 각자 따로 판단한 뒤 <b>다수결 투표(분류)</b> 또는 <b>평균(회귀)</b>을 내는 '동시 투표 팀' 모델이에요.</p>
+              <div class="ml3-why"><b>💡 이번 데이터에 적합한 이유:</b> 객실 등급×성별×나이처럼 여러 조건이 얽힌 역사 데이터에서 구명보트 탑승(0/1)과 생존 확률(%)을 정확히 예측해요.</div>
+              <div class="ml3-lessons">사용 차시: 1·2·3차시</div>
             </div>
-            <div class="ccard hl">
-              <b>🚢 3차시: 이진 분류 (오늘!)</b>
-              <p><b>생존(1) / 미생존(0)</b> 두 가지 중 하나를 고르고 생존 확률(%) 계산! (랜덤 포레스트 분류)</p>
+            <div class="ml3-card">
+              <div class="ml3-top">
+                <span class="ml3-name">🔥 그래디언트 부스팅</span>
+                
+              </div>
+              <span class="ml3-role">정밀 회귀</span>
+              <p class="ml3-desc">앞선 나무가 틀린 오차를 다음 나무가 <b>'오답 노트'처럼 이어달리기하며 보완</b>해 복잡한 숫자 패턴을 정밀하게 예측해요.</p>
+              
+              <div class="ml3-lessons">심화 차시 확장 모델</div>
+            </div>
+            <div class="ml3-card">
+              <div class="ml3-top">
+                <span class="ml3-name">📈 로지스틱 회귀</span>
+                
+              </div>
+              <span class="ml3-role">확률 기반 이진 분류</span>
+              <p class="ml3-desc">각 특징에 <b>+/- 가중치 점수</b>를 곱해 더한 뒤 <b>S자 곡선(시그모이드)</b>으로 0~100% 확률을 구해 두 가지(0/1)로 나눠요.</p>
+              
+              <div class="ml3-lessons">심화 차시 확장 모델</div>
+            </div>
             </div>
           </div>
 
@@ -2585,12 +3142,31 @@ table{border-collapse:collapse;width:100%}
         </div>
       </div>
 
-    </div>
+      </div>
   </section>
   </div>
+  <!-- 오른쪽 프레임 · 차시별 쉬운 용어 사전 -->
+  <aside class="side-gloss" id="sideGloss" aria-label="쉬운 용어 사전">
+    <div class="gloss-head">
+      <b>📖 쉬운 용어 사전</b>
+      <button type="button" class="gloss-hide-btn" id="btnHideGloss" title="용어 사전 접기">접기 ✕</button>
+    </div>
+    <div class="gloss-ctx">
+      <span id="glossCtxLabel">📌 공통 필수 용어</span>
+      <div class="gloss-scope-tabs" role="tablist">
+        <button type="button" class="gscope-btn on" id="btnGScopeCur" data-scope="cur">이번 차시</button>
+        <button type="button" class="gscope-btn" id="btnGScopeAll" data-scope="all">전체</button>
+      </div>
+    </div>
+    <input type="search" class="gloss-search" id="glossSearch" placeholder="🔍 어려운 단어 검색 (예: 결측치, 회귀)" aria-label="용어 검색">
+    <div class="gloss-list" id="glossList"></div>
+  </aside>
 </main>
 
-<footer class="wrap foot">AI 디지털 리터러시 인쿼리 · 레드 단계 통합 교안 (1·2·3차시 ML 모델 연동·배포) · 2026</footer>
+<div class="gloss-backdrop" id="glossBackdrop"></div>
+<button type="button" class="gloss-fab" id="btnOpenGloss" aria-label="쉬운 용어 사전 열기">📖 용어 사전</button>
+
+<footer class="wrap foot">AI 디지털 리터러시 인쿼리 · 레드 단계 통합 교안 (1~3차시 ML 모델 연동·배포) · 2026</footer>
 <div id="toast" class="toast"></div>
 
 <script>
@@ -2603,11 +3179,34 @@ function toast(t){
   toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1700);
 }
 
+
+function fallbackCopyText(txt){
+  return new Promise(resolve=>{
+    const ta=document.createElement('textarea');
+    ta.value=txt;
+    ta.style.position='fixed';
+    ta.style.left='-9999px';
+    ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{document.execCommand('copy');}catch(e){}
+    ta.remove();
+    resolve();
+  });
+}
+function copyTextSafe(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return copyTextSafe(txt).catch(()=>fallbackCopyText(txt));
+  }
+  return fallbackCopyText(txt);
+}
+
 /* 왼쪽 목차 프레임 전환 (과정 안내 탭 / 차시별 수업) */
 function openMainTab(tabId, scrollTop=true){
   document.querySelectorAll('.side-toc .nav-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tabId));
   if(tabId !== 'lessonsec'){
     document.querySelectorAll('#lessonNav .lbtn').forEach(b=>b.classList.remove('active'));
+    if(typeof setGlossaryContext === 'function') setGlossaryContext('common');
     try { history.replaceState(null, '', '#' + tabId); } catch(e) {}
   }
   document.querySelectorAll('.main-panel').forEach(p=>p.classList.toggle('active', p.id===tabId));
@@ -2622,6 +3221,7 @@ function openLesson(num, scrollTop=true){
   document.querySelectorAll('.lesson-panel').forEach(p=>p.classList.toggle('active', p.dataset.lesson===target));
   document.querySelectorAll('#s2 tbody tr[data-row-lesson]').forEach(r=>r.classList.toggle('hl', r.dataset.rowLesson===target));
   if ($('lessonSecNo')) $('lessonSecNo').textContent = target;
+  if(typeof setGlossaryContext === 'function') setGlossaryContext(target);
   try { history.replaceState(null, '', '#lesson-' + target); } catch(e) {}
   if (scrollTop) window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -2686,7 +3286,7 @@ document.querySelectorAll('.prompt-form').forEach(form=>{
       }
     });
     const text=lines.join('\n').trim();
-    navigator.clipboard.writeText(text).then(()=>{
+    copyTextSafe(text).then(()=>{
       if(msgEl) msgEl.textContent='복사했어요! HTML 샌드박스에 붙여넣어 실행해 보세요.';
       toast('요청문을 클립보드에 복사했어요!');
       if(msgEl) setTimeout(()=>{msgEl.textContent='';},2800);
@@ -2695,7 +3295,7 @@ document.querySelectorAll('.prompt-form').forEach(form=>{
 });
 
 /* =========================================================================
-   공통 1교시 7노드 전처리·데이터 분할 기록 헬퍼 (1·2·3차시)
+   공통 1교시 전처리·데이터 분할 기록 헬퍼 (1~8차시)
    ========================================================================= */
 const PIPE_SUMMARIES = {};
 function initPipeRecord(cfg){
@@ -2771,7 +3371,7 @@ function initPipeRecord(cfg){
   if(copyLlmBtn){
     copyLlmBtn.onclick=()=>{
       const txt=$('l1_llmSnippetText').textContent.trim();
-      navigator.clipboard.writeText(txt).then(()=>toast('1차시 일괄 예측 명령어 요청 블록을 복사했어요!'));
+      copyTextSafe(txt).then(()=>toast('1차시 일괄 예측 명령어 요청 블록을 복사했어요!'));
     };
   }
 
@@ -2867,7 +3467,7 @@ function initPipeRecord(cfg){
   if(copyLlmBtn){
     copyLlmBtn.onclick=()=>{
       const txt=$('l2_llmSnippetText').textContent.trim();
-      navigator.clipboard.writeText(txt).then(()=>toast('2차시 일괄 예측 명령어 요청 블록을 복사했어요!'));
+      copyTextSafe(txt).then(()=>toast('2차시 일괄 예측 명령어 요청 블록을 복사했어요!'));
     };
   }
 
@@ -3001,7 +3601,7 @@ function initPipeRecord(cfg){
   if(copyLlmBtn){
     copyLlmBtn.onclick=()=>{
       const txt=$('l3_llmSnippetText').textContent.trim();
-      navigator.clipboard.writeText(txt).then(()=>toast('3차시 타이타닉 일괄 예측 명령어 요청 블록을 복사했어요!'));
+      copyTextSafe(txt).then(()=>toast('3차시 타이타닉 일괄 예측 명령어 요청 블록을 복사했어요!'));
     };
   }
 
@@ -3133,7 +3733,7 @@ function initPipeRecord(cfg){
 
 
 /* =========================================================================
-   레드 단계 · 탈(脫)시험지 크리에이터 탐구 스튜디오 (1·2·3차시 통합)
+   레드 단계 · 탈(脫)시험지 크리에이터 탐구 스튜디오 (1~8차시 통합)
    ========================================================================= */
 (function initRedCreatorReports(){
   const crEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3706,7 +4306,7 @@ function initPipeRecord(cfg){
 
       studio.querySelector('.cr-btn-copy').onclick = async () => {
         const txt = buildCopyText();
-        try { await navigator.clipboard.writeText(txt); }
+        try { await copyTextSafe(txt); }
         catch {
           const tmp = document.createElement('textarea');
           tmp.value = txt; document.body.appendChild(tmp); tmp.select();
@@ -3767,12 +4367,136 @@ function initPipeRecord(cfg){
   });
 })();
 
-/* URL 해시(#s1, #s2, #lesson-1~3)로 열렸을 때 자동 이동 */
+
+/* =========================================================================
+   오른쪽 프레임 · 차시별 쉬운 용어 사전 (초등 5~6학년 눈높이 자동 연동)
+   ========================================================================= */
+const RED_GLOSSARY = {"common": {"label": "📌 공통 필수 용어", "items": [{"term": "머신러닝 (ML)", "en": "Machine Learning", "def": "사람이 규칙을 하나하나 적어 주지 않아도, AI가 많은 데이터를 보고 스스로 패턴을 배우는 기술이에요.", "ex": "1,000명의 성향 표를 보고 포지션 규칙을 스스로 찾아요."}, {"term": "데이터셋", "en": "Dataset", "def": "AI가 공부할 수 있게 표(엑셀) 모양으로 차곡차곡 정리해 놓은 자료 모음이에요.", "ex": "가로 한 줄은 사람·날짜 1건, 세로 한 칸(열)은 특징 1개예요."}, {"term": "전처리", "en": "Preprocessing", "def": "AI가 공부하기 전에 빈칸을 채우고 엉뚱한 값을 정리해 데이터를 깨끗하게 손질하는 과정이에요.", "ex": "요리하기 전에 상한 채소를 골라내고 씻는 것과 같아요."}, {"term": "결측치", "en": "Missing Value", "def": "데이터 표에서 실수로 답이 빠지거나 비어 있는 '빈칸'을 말해요.", "ex": "설문지에서 나이 칸을 안 적고 비워 둔 경우예요."}, {"term": "이상치", "en": "Outlier", "def": "다른 값들과 비교해 지나치게 크거나 작아서 전체 흐름을 망치는 '엉뚱한 값'이에요.", "ex": "기온 500°C, 하루 연습시간 999시간 같은 오류 기록이에요."}, {"term": "데이터 분할", "en": "Data Split", "def": "AI가 답을 통째로 외우지 않았는지 확인하려고 공부용(훈련)과 시험용(검증)으로 나누는 거예요.", "ex": "보통 80%는 공부용, 20%는 모의고사 시험용으로 나눠요."}, {"term": "타겟 열", "en": "Target", "def": "AI가 최종적으로 맞혀야 하는 '정답'이 적혀 있는 열이에요.", "ex": "1차시는 '포지션', 2차시는 '아이스크림 매출(천$)', 3차시는 'Survived'가 타겟 열이에요."}, {"term": "샌드박스", "en": "Sandbox", "def": "AI Canvas 안에서 내가 만든 HTML 웹 앱 화면을 직접 실행하고 테스트하는 공간이에요.", "ex": "버튼을 누르면 일괄 예측 노드로 데이터를 보내요."}, {"term": "일괄 예측", "en": "batchPrediction", "def": "학습이 끝난 AI 모델에 새 입력 데이터를 넣어 예측 결과를 계산해 주는 노드예요.", "ex": "웹 앱의 입력값을 받아 정답을 채점해 돌려주는 채점관이에요."}]}, "1": {"label": "🎤 1차시 핵심 용어", "items": [{"term": "다중 분류", "en": "Multi-class", "def": "3가지 이상의 정해진 이름표(종류) 중에서 가장 어울리는 1개를 고르는 문제예요.", "ex": "리더·메인댄서·메인보컬·비주얼·작곡러 5개 중 1개를 골라요."}, {"term": "랜덤 포레스트", "en": "Random Forest", "def": "여러 그루의 결정나무(심판단)가 각자 판단한 뒤 다수결 투표로 결론을 내는 모델이에요.", "ex": "심판 5명이 각자 점수를 매기고 가장 많은 표를 받은 포지션을 뽑아요."}, {"term": "확률 (%)", "en": "Probability", "def": "AI가 정답을 100% 확신하는 대신, 각 선택지가 맞을 가능성을 0~100% 숫자로 알려주는 거예요.", "ex": "메인보컬 62%, 리더 21%처럼 가장 그럴듯한 후보를 보여줘요."}, {"term": "결측치 채우기", "en": "Impute", "def": "표에서 비어 있는 칸을 평균값이나 가장 많이 나온 값(최빈값)으로 채워 넣는 전처리예요.", "ex": "빈칸이 남아 있으면 AI가 계산하다 멈출 수 있어요."}, {"term": "이상치 제거", "en": "Cut Outlier", "def": "정상 범위를 크게 벗어난 엉뚱한 오류 기록을 걸러내 AI가 잘못 배우지 않게 막아요.", "ex": "하루 연습시간 999시간 같은 기록을 정리해요."}, {"term": "JSON", "en": "데이터 형식", "def": "웹 앱과 AI 모델이 데이터를 주고받을 때 쓰는 '이름: 값' 모양의 약속된 글자 형식이에요.", "ex": "{\"성격_외향\": \"외향\", \"야망\": \"높음\"}"}]}, "2": {"label": "🍦 2차시 핵심 용어", "items": [{"term": "회귀", "en": "Regression", "def": "이름표가 아니라 매출액·온도·점수처럼 이어지는 '연속된 숫자'를 예측하는 문제예요.", "ex": "오늘 예상 매출 89.85 천$처럼 정확한 숫자를 계산해요."}, {"term": "랜덤 포레스트 회귀", "en": "RF Regressor", "def": "여러 그루의 나무가 각자 예상 숫자를 계산한 뒤 '평균'을 내어 예측하는 회귀 모델이에요.", "ex": "심판 5명이 예상한 매출의 평균을 내면 오차가 줄어들어요."}, {"term": "화씨 (°F) / 섭씨 (°C)", "en": "온도 단위", "def": "미국 데이터는 화씨(°F)를 쓰는데, 80.6°F는 우리가 쓰는 섭씨로 약 27°C(더운 여름)예요.", "ex": "섭씨 = (화씨 - 32) × 5 ÷ 9 공식으로 바꿀 수 있어요."}, {"term": "강우 여부 (0 / 1)", "en": "이진 숫자", "def": "컴퓨터가 계산하기 쉽게 '맑음'은 0, '비 옴'은 1처럼 숫자로 바꿔 저장한 값이에요.", "ex": "비 오는 날(1)로 바꾸면 예상 매출이 얼마나 줄어드는지 실험해요."}, {"term": "scored_ 열", "en": "예측 출력 열", "def": "AI Canvas 일괄 예측 노드가 계산해 돌려주는 예상 숫자 결과의 열 이름이에요.", "ex": "scored_아이스크림 매출(천$) 칸에서 오늘 예상 매출을 읽어요."}, {"term": "R² (결정계수)", "en": "설명력 점수", "def": "회귀 모델이 실제 숫자를 얼마나 잘 맞히는지 0~1(0~100%)로 나타낸 점수예요. 1에 가까울수록 정확해요.", "ex": "R² = 0.99는 매출 변화의 99%를 설명한다는 뜻이에요."}]}, "3": {"label": "🚢 3차시 핵심 용어", "items": [{"term": "이진 분류", "en": "Binary Class.", "def": "예/아니오, 생존(1)/위험(0)처럼 딱 2가지 결과 중 하나를 고르는 분류 문제예요.", "ex": "구명보트에 탈 수 있을지(1) 위험할지(0)와 확률(%)을 예측해요."}, {"term": "중앙값", "en": "Median", "def": "숫자를 작은 것부터 큰 것까지 줄 세웠을 때 딱 한가운데에 있는 값이에요.", "ex": "타이타닉 승객 나이(Age) 빈칸 177개를 중앙값 28세로 채워요."}, {"term": "최빈값", "en": "Mode", "def": "데이터 표에서 가장 자주 등장한 값이에요. 글자 데이터의 빈칸을 채울 때 많이 써요.", "ex": "승선 항구(Embarked) 빈칸 2개를 가장 많은 'S'로 채워요."}, {"term": "식별자 열", "en": "Identifier", "def": "사람을 구분하기 위한 번호·이름·표 번호처럼 패턴 학습에 도움이 안 되는 열이에요.", "ex": "PassengerId, Name, Ticket은 빼고 학습해야 AI가 헷갈리지 않아요."}, {"term": "통제 실험", "en": "변인 통제", "def": "다른 조건은 모두 똑같이 두고 딱 1가지 조건만 바꿔 결과가 얼마나 변하는지 확인하는 실험이에요.", "ex": "나이·요금은 그대로 두고 1등석 ↔ 3등석만 바꿔 생존 확률을 비교해요."}, {"term": "AI 편향 (공정성)", "en": "AI Bias", "def": "과거 데이터에 치우친 차별이 들어 있으면, AI도 그 불공정한 규칙을 그대로 따라 배우는 현상이에요.", "ex": "1912년 1등석 우선 구조 데이터를 오늘날 구조 AI에 그대로 쓰면 안 돼요."}]}};
+let curGlossKey = 'common';
+let curGlossScope = 'cur';
+
+function renderGlossary(){
+  const listEl = $('glossList');
+  if(!listEl) return;
+  const q = ($('glossSearch') ? $('glossSearch').value.trim().toLowerCase() : '');
+  const group = RED_GLOSSARY[curGlossKey] || RED_GLOSSARY.common;
+  if($('glossCtxLabel')){
+    $('glossCtxLabel').textContent = (curGlossScope === 'all' || q) ? '📚 전체 용어 사전' : group.label;
+  }
+
+  let items = [];
+  if(curGlossScope === 'all' || q){
+    const seen = new Set();
+    Object.values(RED_GLOSSARY).forEach(g => {
+      g.items.forEach(it => {
+        if(!seen.has(it.term)){
+          seen.add(it.term);
+          items.push(it);
+        }
+      });
+    });
+  } else {
+    items = group.items;
+  }
+
+  if(q){
+    items = items.filter(it =>
+      it.term.toLowerCase().includes(q) ||
+      (it.en && it.en.toLowerCase().includes(q)) ||
+      it.def.toLowerCase().includes(q) ||
+      it.ex.toLowerCase().includes(q)
+    );
+  }
+
+  if(!items.length){
+    listEl.innerHTML = '<div class="gloss-empty">검색한 단어가 없어요.<br>다른 키워드로 찾아보세요!</div>';
+    return;
+  }
+
+  listEl.innerHTML = items.map(it => `
+    <div class="gcard">
+      <div class="gcard-top">
+        <b>${it.term}</b>
+        ${it.en ? `<small>${it.en}</small>` : ''}
+      </div>
+      <p>${it.def}</p>
+      <div class="gex">💡 ${it.ex}</div>
+    </div>
+  `).join('');
+}
+
+function setGlossaryContext(key){
+  curGlossKey = RED_GLOSSARY[key] ? key : 'common';
+  curGlossScope = 'cur';
+  if($('glossSearch')) $('glossSearch').value = '';
+  document.querySelectorAll('.gscope-btn').forEach(b => b.classList.toggle('on', b.dataset.scope === 'cur'));
+  renderGlossary();
+}
+
+(function initGlossaryUI(){
+  const layoutEl = document.querySelector('main.layout');
+  const asideEl = $('sideGloss');
+  const backdropEl = $('glossBackdrop');
+  const btnHide = $('btnHideGloss');
+  const btnOpen = $('btnOpenGloss');
+
+  function isDrawerMode(){ return window.innerWidth <= 1240; }
+
+  function closeGloss(){
+    if(isDrawerMode()){
+      asideEl.classList.remove('drawer-open');
+      backdropEl.classList.remove('open');
+    } else {
+      layoutEl.classList.add('gloss-collapsed');
+      document.body.classList.add('gloss-show-fab');
+    }
+  }
+
+  function openGloss(){
+    if(isDrawerMode()){
+      asideEl.classList.add('drawer-open');
+      backdropEl.classList.add('open');
+    } else {
+      layoutEl.classList.remove('gloss-collapsed');
+      document.body.classList.remove('gloss-show-fab');
+    }
+  }
+
+  if(btnHide) btnHide.onclick = closeGloss;
+  if(btnOpen) btnOpen.onclick = openGloss;
+  if(backdropEl) backdropEl.onclick = closeGloss;
+
+  document.querySelectorAll('.gscope-btn').forEach(btn => {
+    btn.onclick = () => {
+      curGlossScope = btn.dataset.scope;
+      document.querySelectorAll('.gscope-btn').forEach(b => b.classList.toggle('on', b === btn));
+      renderGlossary();
+    };
+  });
+
+  if($('glossSearch')){
+    $('glossSearch').addEventListener('input', renderGlossary);
+  }
+
+  window.addEventListener('resize', () => {
+    if(!isDrawerMode()){
+      asideEl.classList.remove('drawer-open');
+      backdropEl.classList.remove('open');
+    }
+  });
+
+  renderGlossary();
+})();
+
+
+/* URL 해시(#s1, #s2, #s3, #lesson-1~3)로 열렸을 때 자동 이동 */
 const hashMatch = location.hash.match(/^#lesson-([1-3])$/);
 if (hashMatch) {
   openLesson(Number(hashMatch[1]), false);
 } else if (location.hash === '#s2') {
   openMainTab('s2', false);
+} else if (location.hash === '#s3') {
+  openMainTab('s3', false);
 }
 </script>
 </body>
