@@ -621,6 +621,13 @@ body{line-height:1.8}
   margin-top:5px;padding:5px 8px;border-radius:8px;background:#fff;
   border:1px dashed #a8dbbd;font-size:12.4px;line-height:1.45;color:var(--acc-d);font-weight:600;
 }
+.gloss-grp-h{
+  font-size:12.5px;font-weight:900;color:var(--acc-d);
+  background:var(--acc-s);border:1px solid #b9dfc8;border-radius:9px;
+  padding:4px 9px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;
+}
+.gloss-grp-h:first-child{margin-top:0}
+.gloss-grp-h small{font-size:11px;font-weight:700;color:var(--muted)}
 .gloss-empty{text-align:center;padding:18px 8px;font-size:13.5px;color:var(--muted)}
 
 /* 플로팅 용어 사전 열기 버튼 (접힘 상태 또는 1240px 이하 화면) */
@@ -988,7 +995,7 @@ function render(){const x=L[idx],Q=QUIZ[x.n],G=guides(x);makeNav();
   '<div class="question-wrap"><div class="question"><small>오늘의 탐구 질문</small><b>'+esc(x.q)+'</b></div></div>'+
   '<div class="tabs">'+tabs.map((t,i)=>'<button class="tab'+(i?'':' on')+'" data-i="'+i+'">'+t+'</button>').join('')+'</div>'+
   [p1,p2,p3].map((h,i)=>'<div class="sr-pane'+(i?'':' on')+'">'+h+G[i]+'</div>').join('');
- document.querySelectorAll('#lesson .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lesson .tab').forEach(t=>t.classList.toggle('on',t===b));document.querySelectorAll('#lesson .sr-pane').forEach((p,i)=>p.classList.toggle('on',i===+b.dataset.i));fitAll();if(typeof setGlossaryContext==='function')setGlossaryContext(String(x.n));});fitAll()}
+ document.querySelectorAll('#lesson .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lesson .tab').forEach(t=>t.classList.toggle('on',t===b));document.querySelectorAll('#lesson .sr-pane').forEach((p,i)=>p.classList.toggle('on',i===+b.dataset.i));fitAll()});fitAll();if(typeof setGlossaryContext==='function')setGlossaryContext(String(x.n));}
 const fit=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
 const fitAll=()=>document.querySelectorAll('.sr-pane.on .prompt-row textarea').forEach(fit);
 document.addEventListener('input',e=>{if(e.target.matches('.prompt-row textarea'))fit(e.target)});
@@ -1022,45 +1029,8 @@ const STAR_GLOSSARY = {"1": {"label": "🚀 1차시 쉬운 낱말", "items": [{"
 let curGlossKey = '1';
 let curGlossScope = 'cur';
 
-function renderGlossary(){
-  const listEl = $('glossList');
-  if(!listEl) return;
-  const q = ($('glossSearch') ? $('glossSearch').value.trim().toLowerCase() : '');
-  const group = STAR_GLOSSARY[curGlossKey] || STAR_GLOSSARY['1'];
-  if($('glossCtxLabel')){
-    $('glossCtxLabel').textContent = (curGlossScope === 'all' || q) ? '📚 스타레이드 전체 낱말' : group.label;
-  }
-
-  let items = [];
-  if(curGlossScope === 'all' || q){
-    const seen = new Set();
-    Object.values(STAR_GLOSSARY).forEach(g => {
-      g.items.forEach(it => {
-        if(!seen.has(it.term)){
-          seen.add(it.term);
-          items.push(it);
-        }
-      });
-    });
-  } else {
-    items = group.items;
-  }
-
-  if(q){
-    items = items.filter(it =>
-      it.term.toLowerCase().includes(q) ||
-      (it.en && it.en.toLowerCase().includes(q)) ||
-      it.def.toLowerCase().includes(q) ||
-      it.ex.toLowerCase().includes(q)
-    );
-  }
-
-  if(!items.length){
-    listEl.innerHTML = '<div class="gloss-empty">찾는 낱말이 없어요.<br>다른 말로 검색해 보세요!</div>';
-    return;
-  }
-
-  listEl.innerHTML = items.map(it => `
+function renderGlossaryCard(it){
+  return `
     <div class="gcard">
       <div class="gcard-top">
         <b>${it.term}</b>
@@ -1069,7 +1039,47 @@ function renderGlossary(){
       <p>${it.def}</p>
       <div class="gex">💡 ${it.ex}</div>
     </div>
-  `).join('');
+  `;
+}
+
+function renderGlossary(){
+  const listEl = $('glossList');
+  if(!listEl) return;
+  const q = ($('glossSearch') ? $('glossSearch').value.trim().toLowerCase() : '');
+  const group = STAR_GLOSSARY[curGlossKey] || STAR_GLOSSARY['1'];
+  if($('glossCtxLabel')){
+    $('glossCtxLabel').textContent = (curGlossScope === 'all' || q) ? '📚 스타레이드 전체 낱말 (차시별)' : group.label;
+  }
+
+  if(curGlossScope === 'all' || q){
+    const sections = [];
+    Object.keys(STAR_GLOSSARY).sort((a,b)=>Number(a)-Number(b)).forEach(k => {
+      const g = STAR_GLOSSARY[k];
+      let matched = g.items;
+      if(q){
+        matched = matched.filter(it =>
+          it.term.toLowerCase().includes(q) ||
+          (it.en && it.en.toLowerCase().includes(q)) ||
+          it.def.toLowerCase().includes(q) ||
+          it.ex.toLowerCase().includes(q)
+        );
+      }
+      if(matched.length){
+        sections.push(
+          `<div class="gloss-grp-h"><span>${g.label}</span><small>${matched.length}개</small></div>`
+          + matched.map(renderGlossaryCard).join('')
+        );
+      }
+    });
+    if(!sections.length){
+      listEl.innerHTML = '<div class="gloss-empty">찾는 낱말이 없어요.<br>다른 말로 검색해 보세요!</div>';
+      return;
+    }
+    listEl.innerHTML = sections.join('');
+    return;
+  }
+
+  listEl.innerHTML = group.items.map(renderGlossaryCard).join('');
 }
 
 function setGlossaryContext(key){
@@ -1131,6 +1141,8 @@ function setGlossaryContext(key){
       backdropEl.classList.remove('open');
     }
   });
+
+  renderGlossary();
 })();
 
 const hm=location.hash.match(/^#lesson-([1-8])$/);
