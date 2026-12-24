@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:19px;line-height:1.7;word-break:keep-all}
-.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1520px;margin:0 auto;padding:0 22px}
 a{color:var(--acc-d);text-underline-offset:3px}
 h1,h2,h3,h4{line-height:1.3;margin:0}
 p{margin:.6em 0}
@@ -27,7 +27,7 @@ p{margin:.6em 0}
 .kpis span{font-size:16px;color:#4f6b5a}
 
 /* 2단 프레임 레이아웃 (왼쪽 목차 사이드바 + 오른쪽 본문) */
-.layout{display:grid;grid-template-columns:276px minmax(0,1fr);gap:28px;align-items:start;padding-top:22px;padding-bottom:16px}
+.layout{display:grid;grid-template-columns:256px minmax(0,1fr) 272px;gap:22px;align-items:start;padding-top:22px;padding-bottom:16px}
 .content-col{min-width:0}
 .main-panel{display:none}
 .main-panel.active{display:block}
@@ -551,6 +551,96 @@ body{line-height:1.8}
 @media (max-width:820px){
   #lesson .l6 .road,#lesson .l6 .wgrid{grid-template-columns:1fr}
 }
+
+/* 오른쪽 프레임 · 초등 3~4학년용 쉬운 용어 사전 (.side-gloss) */
+.layout.gloss-collapsed{grid-template-columns:256px minmax(0,1fr)}
+.layout.gloss-collapsed .side-gloss{display:none}
+
+.side-gloss{
+  position:sticky;top:18px;max-height:calc(100vh - 36px);overflow-y:auto;
+  background:var(--card);border:1.5px solid #b9dfc8;border-radius:18px;
+  padding:15px 13px;box-shadow:0 6px 20px rgba(29,106,65,.08);
+  display:flex;flex-direction:column;gap:10px;
+}
+.side-gloss::-webkit-scrollbar{width:6px}
+.side-gloss::-webkit-scrollbar-thumb{background:#cfe0d6;border-radius:999px}
+.gloss-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding-bottom:9px;border-bottom:2px solid var(--acc-s);
+}
+.gloss-head b{font-size:16.5px;font-weight:900;color:var(--acc-d);letter-spacing:-.01em}
+.gloss-hide-btn{
+  font:inherit;font-size:12px;font-weight:800;color:var(--muted);
+  background:var(--soft);border:1px solid var(--line);border-radius:999px;
+  padding:2px 9px;cursor:pointer;white-space:nowrap;transition:.15s;
+}
+.gloss-hide-btn:hover{border-color:var(--acc);color:var(--acc-d);background:var(--acc-s)}
+
+.gloss-ctx{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  background:var(--acc-s);border:1px solid #b9dfc8;border-radius:11px;padding:6px 10px;
+}
+.gloss-ctx span{font-size:12.5px;font-weight:900;color:var(--acc-d)}
+.gloss-scope-tabs{display:inline-flex;gap:4px}
+.gscope-btn{
+  font:inherit;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;
+  border:1px solid #a8dbbd;background:#fff;color:var(--acc-d);cursor:pointer;transition:.15s;
+}
+.gscope-btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+
+.gloss-search{
+  width:100%;padding:7px 10px;border:1.5px solid #b9dfc8;border-radius:10px;
+  font:inherit;font-size:13.5px;color:var(--ink);background:#f6fbf8;
+}
+.gloss-search:focus{outline:2px solid #b9dfc8;border-color:var(--acc);background:#fff}
+
+.gloss-list{display:flex;flex-direction:column;gap:8px}
+.gcard{
+  background:var(--soft);border:1.3px solid var(--line);border-radius:13px;
+  padding:10px 11px;transition:.15s;
+}
+.gcard:hover{border-color:#a8dbbd;background:#f2fbf5}
+.gcard-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.gcard-top b{font-size:14.8px;font-weight:900;color:var(--ink)}
+.gcard-top small{font-size:11px;font-weight:800;color:var(--acc-d);background:#fff;border:1px solid #b9dfc8;padding:0 6px;border-radius:999px}
+.gcard p{margin:0;font-size:13.5px;line-height:1.52;color:#2f3e39}
+.gcard .gex{
+  margin-top:5px;padding:5px 8px;border-radius:8px;background:#fff;
+  border:1px dashed #a8dbbd;font-size:12.4px;line-height:1.45;color:var(--acc-d);font-weight:600;
+}
+.gloss-empty{text-align:center;padding:18px 8px;font-size:13.5px;color:var(--muted)}
+
+/* 플로팅 용어 사전 열기 버튼 (접힘 상태 또는 1240px 이하 화면) */
+.gloss-fab{
+  display:none;position:fixed;right:18px;bottom:22px;z-index:55;
+  align-items:center;gap:7px;padding:10px 16px;border-radius:999px;border:2px solid #a8dbbd;
+  background:linear-gradient(135deg,#2e8b57 0%,#1d6a41 100%);color:#fff;
+  font-family:"Jua","Noto Sans KR",sans-serif;font-size:17px;cursor:pointer;
+  box-shadow:0 6px 18px rgba(29,106,65,.32);transition:.15s;
+}
+.gloss-fab:hover{filter:brightness(1.07);transform:translateY(-2px)}
+body.gloss-show-fab .gloss-fab{display:inline-flex}
+.gloss-backdrop{
+  display:none;position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:58;
+}
+.gloss-backdrop.open{display:block}
+
+@media (max-width:1240px){
+  .layout{grid-template-columns:256px minmax(0,1fr)}
+  .side-gloss{
+    display:none;position:fixed;top:14px;right:14px;bottom:14px;width:min(330px,calc(100vw - 28px));
+    max-height:none;z-index:60;box-shadow:0 14px 36px rgba(15,23,42,.26);
+  }
+  .side-gloss.drawer-open{display:flex}
+  .gloss-fab{display:inline-flex}
+}
+@media (max-width:980px){
+  .layout,.layout.gloss-collapsed{grid-template-columns:1fr;gap:16px;padding-top:16px}
+}
+@media print{
+  .side-gloss,.gloss-fab,.gloss-backdrop{display:none!important}
+}
+
 </style></head><body>
 <header class="cover">
   <div class="wrap">
@@ -650,7 +740,25 @@ body{line-height:1.8}
   <div class="sec-no" id="lsno">1</div><div id="lesson"></div>
 </section>
   </div>
+  <!-- 오른쪽 프레임 · 초등 3~4학년용 쉬운 용어 사전 -->
+  <aside class="side-gloss" id="sideGloss" aria-label="쉬운 용어 사전">
+    <div class="gloss-head">
+      <b>📖 쉬운 용어 사전</b>
+      <button type="button" class="gloss-hide-btn" id="btnHideGloss" title="용어 사전 접기">접기 ✕</button>
+    </div>
+    <div class="gloss-ctx">
+      <span id="glossCtxLabel">📌 공통 필수 낱말</span>
+      <div class="gloss-scope-tabs" role="tablist">
+        <button type="button" class="gscope-btn on" id="btnGScopeCur" data-scope="cur">이번 차시</button>
+        <button type="button" class="gscope-btn" id="btnGScopeAll" data-scope="all">전체</button>
+      </div>
+    </div>
+    <input type="search" class="gloss-search" id="glossSearch" placeholder="🔍 어려운 낱말 찾기 (예: 오류, 필터)" aria-label="용어 검색">
+    <div class="gloss-list" id="glossList"></div>
+  </aside>
 </main>
+<div class="gloss-backdrop" id="glossBackdrop"></div>
+<button type="button" class="gloss-fab" id="btnOpenGloss" aria-label="쉬운 용어 사전 열기">📖 용어 사전</button>
 <footer class="wrap foot">초등 바이브코딩 생활 앱 1~12차시 수업 자료 · 2026. 10. 29.</footer>
 <div id="toast" class="toast"></div>
 <div id="demo" hidden></div>
@@ -1295,9 +1403,11 @@ L[11].empty=true;
     document.querySelectorAll('.main-panel').forEach(p=>p.classList.toggle('active',p.id===targetId));
     if(targetId!=='lessonsec'){
       document.querySelectorAll('#nav .nav button').forEach(b=>b.classList.remove('active'));
+      if(typeof setGlossaryContext==='function') setGlossaryContext('common');
       try{history.replaceState(null,'','#'+targetId)}catch(e){}
-    }else if($('lsno')){
-      $('lsno').textContent=String(idx+1);
+    }else{
+      if($('lsno')) $('lsno').textContent=String(idx+1);
+      if(typeof setGlossaryContext==='function') setGlossaryContext(String(idx+1));
     }
     if(doScroll) window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -2027,11 +2137,133 @@ L[11].empty=true;
       else headEl.insertAdjacentHTML('beforeend',linkHtml);
     }
     document.querySelectorAll('#ov-body tr').forEach((r,i)=>r.classList.toggle('hl',i===idx));
+    if(typeof setGlossaryContext==='function' && currentMainTab==='lessonsec') setGlossaryContext(String(idx+1));
   };
 })();
 
 document.head.appendChild(document.getElementById('theme'));
 render();
+
+/* =========================================================================
+   오른쪽 프레임 · 차시별 쉬운 용어 사전 (초등 3~4학년 눈높이 자동 연동)
+   ========================================================================= */
+const GREEN_GLOSSARY = {"common": {"label": "📌 공통 필수 낱말", "items": [{"term": "바이브코딩", "en": "말로 만들기", "def": "어려운 영어 명령어 대신, 우리가 쓰는 쉬운 우리말로 AI에게 설명해서 앱이나 게임을 만드는 방법이에요.", "ex": "\"오늘 할 일을 정리하는 시간표 앱을 만들어 줘!\"처럼 말로 부탁해요."}, {"term": "AI 요청문 (프롬프트)", "en": "Prompt", "def": "AI에게 내가 만들고 싶은 앱의 화면, 기능, 지켜야 할 점을 차근차근 적어 보내는 설명서예요.", "ex": "역할·목적·화면·기능·지킬 점·예시로 나누어 쓰면 AI가 잘 알아들어요."}, {"term": "오류 (버그)", "en": "Bug", "def": "내가 원한 대로 앱이 움직이지 않거나 계산이 틀리게 나오는 문제예요.", "ex": "오후 4시인데 오전 4시로 나오거나, 버튼이 안 눌리는 경우예요."}, {"term": "문제 재현", "en": "다시 해 보기", "def": "오류가 어떤 순서로 눌렀을 때 똑같이 다시 나타나는지 확인하고 적어 주는 거예요.", "ex": "\"지출 1,000원을 입력하고 기록하기를 누르면 돈이 늘어나요.\""}, {"term": "앱 개선", "en": "업그레이드", "def": "이미 잘 작동하는 앱에 더 편리하고 재미있는 새 기능을 하나씩 덧붙이는 일이에요.", "ex": "기존 기능은 망가지지 않게 유지하면서 검색이나 필터를 추가해요."}, {"term": "개인정보", "en": "비밀 정보", "def": "내 진짜 이름, 학교, 집 주소, 전화번호처럼 내가 누구인지 알 수 있는 소중한 정보예요.", "ex": "안전하게 공부하려면 앱에 개인정보를 묻거나 저장하지 않아요."}, {"term": "브라우저 저장", "en": "새로고침 유지", "def": "인터넷 창을 새로고침하거나 닫았다 열어도 내가 적은 기록이 사라지지 않게 기억해 두는 기능이에요.", "ex": "어제 적은 독서 기록이나 준비물 체크가 그대로 남아 있어요."}, {"term": "탐구보고서", "en": "활동 정리", "def": "앱을 만들며 해결하려던 불편함, 고친 오류, 새로 더한 기능과 내 생각을 정리하는 기록이에요.", "ex": "직접 눌러 보고 확인한 진짜 결과를 적는 것이 가장 중요해요."}]}, "1": {"label": "⏰ 1차시 쉬운 낱말", "items": [{"term": "시간순 정렬", "en": "차례대로 줄 세우기", "def": "일정을 입력한 순서가 아니라, 아침(이른 시간)부터 밤(늦은 시간) 순서대로 자동으로 정리해 주는 거예요.", "ex": "오후 4시 숙제를 먼저 넣어도 오전 8시 등교가 맨 위로 올라가요."}, {"term": "필터", "en": "골라 보기", "def": "많은 목록 중에서 내가 보고 싶은 조건(요일이나 활동 종류)에 맞는 것만 쏙 골라 보여 주는 기능이에요.", "ex": "'월요일' 버튼을 누르면 월요일 일정만 깔끔하게 보여요."}, {"term": "완료 현황 (%)", "en": "진행률 막대", "def": "전체 할 일 중에서 몇 개를 끝냈는지 숫자와 색칠된 막대로 한눈에 보여 주는 거예요.", "ex": "4개 중 2개를 끝내면 '2 / 4 완료 (50%)'가 돼요."}, {"term": "되돌리기", "en": "실수 취소", "def": "실수로 일정을 지웠을 때 잠깐 나타나는 버튼을 눌러 방금 지운 일정을 다시 살리는 기능이에요.", "ex": "숙제 일정을 잘못 지워도 바로 되살릴 수 있어요."}, {"term": "초기화", "en": "처음 상태로", "def": "내가 바꾼 내용을 모두 비우고 앱을 처음 열었을 때의 예시 상태로 되돌리는 거예요.", "ex": "실수로 누르지 않게 한 번 더 눌러 확인하도록 만들어요."}, {"term": "특수문자 보호", "en": "화면 안전", "def": "글자에 <, >, & 같은 기호를 써도 앱 화면이 망가지지 않고 글자 그대로 안전하게 보여 주는 약속이에요.", "ex": "할 일 이름에 '국어 <독서>'라고 써도 화면이 깨지지 않아요."}]}, "2": {"label": "🎒 2차시 쉬운 낱말", "items": [{"term": "체크리스트", "en": "확인 목록", "def": "챙겨야 할 물건 옆에 네모 칸(체크박스)을 두고, 챙길 때마다 표시하며 빠뜨리지 않게 돕는 표예요.", "ex": "알림장, 필통, 물통을 가방에 넣을 때마다 하나씩 체크해요."}, {"term": "전체 체크 해제", "en": "체크 한 번에 지우기", "def": "선택한 요일에 표시해 둔 체크 표시를 버튼 한 번으로 모두 비워 다음 주에 다시 쓰게 해 줘요.", "ex": "월요일 준비물 목록은 남기고 체크 표시만 깔끔히 지워요."}, {"term": "빠른 추가 태그", "en": "원클릭 입력", "def": "자주 쓰는 준비물 이름을 미리 버튼으로 만들어 두어, 누르기만 하면 입력칸에 자동으로 채워지는 기능이에요.", "ex": "#체육복, #물통 버튼을 콕 누르면 타자를 안 쳐도 돼요."}, {"term": "완료 배너", "en": "축하 알림판", "def": "그날의 준비물을 하나도 빠짐없이 모두 체크했을 때 화면에 반짝 나타나는 칭찬 상자예요.", "ex": "모든 칸을 체크하면 '가방 챙기기 완료!' 배너가 떠요."}, {"term": "상태 유지", "en": "기억하기", "def": "월요일에서 화요일로 화면을 바꿨다가 다시 월요일로 돌아와도 아까 체크한 표시가 그대로 남아 있는 거예요.", "ex": "체크가 사라지지 않게 요일별로 따로 저장해 둬요."}, {"term": "수정 기능", "en": "고쳐 쓰기", "def": "이미 추가한 준비물 이름을 지우고 다시 쓰지 않고, 그 자리에서 바로 글자만 바꿀 수 있는 기능이에요.", "ex": "'물통'을 '시원한 물통'으로 간편하게 고쳐요."}]}, "3": {"label": "📚 3차시 쉬운 낱말", "items": [{"term": "별점", "en": "재미 점수", "def": "책을 읽고 얼마나 재미있었는지 별 1개부터 5개까지 눌러서 점수로 표현하는 거예요.", "ex": "별 5개를 누르면 '인생 최고의 책!' 응원 메시지가 나와요."}, {"term": "카드 목록", "en": "서재 정리", "def": "저장한 책 1권의 제목, 느낀 점, 별점, 날짜를 예쁜 네모 상자(카드) 하나에 담아 차례대로 쌓아 보여 주는 거예요.", "ex": "새로 적은 책이 나의 서재 맨 위에 카드로 쌓여요."}, {"term": "설정 리셋", "en": "모두 비우기", "def": "서재에 저장된 모든 독서 기록을 깨끗하게 지워서 '총 0권'으로 만드는 버튼이에요.", "ex": "리셋을 눌렀는데 예시 책이 다시 나타나면 오류이므로 고쳐요!"}, {"term": "검색 기능", "en": "찾아보기", "def": "서재에 책이 많아졌을 때 제목의 일부 글자만 입력해 원하는 책만 빠르게 찾아내는 기능이에요.", "ex": "'왕자'라고 쓰면 '어린 왕자' 카드만 화면에 남아요."}, {"term": "예시 책 버튼", "en": "자동 채우기", "def": "무엇을 쓸지 막막할 때 누르면 예시 책 제목과 느낀 점이 입력칸에 바로 채워지는 도우미 버튼이에요.", "ex": "#어린왕자 버튼을 눌러 앱이 잘 작동하는지 빠르게 시험해요."}, {"term": "빈칸 확인", "en": "빠진 내용 안내", "def": "책 제목을 안 쓰거나 별점을 안 준 채 저장을 누르면 저장하지 않고 무엇이 빠졌는지 알려 주는 안전장치예요.", "ex": "\"책 제목을 입력해 주세요!\"라고 친절히 안내해요."}]}, "4": {"label": "🐷 4차시 쉬운 낱말", "items": [{"term": "수입과 지출", "en": "들어온 돈·쓴 돈", "def": "수입은 용돈이나 심부름으로 받은 돈(+), 지출은 간식이나 문구를 사느라 쓴 돈(-)이에요.", "ex": "수입은 남은 용돈에 더하고, 지출은 남은 용돈에서 빼요."}, {"term": "잔액 (남은 용돈)", "en": "현재 가진 돈", "def": "지금까지 받은 총 수입에서 총 지출을 뺀 뒤 현재 내 저금통에 남아 있는 돈이에요.", "ex": "15,000원을 받고 2,500원을 쓰면 잔액은 12,500원이에요."}, {"term": "음수와 소수", "en": "잘못된 금액 막기", "def": "음수는 -500원처럼 0보다 작은 수, 소수는 100.5원처럼 점이 붙은 수예요. 용돈 금액에는 받지 않아요.", "ex": "금액 칸에는 100원 이상의 깔끔한 숫자만 입력하게 약속해요."}, {"term": "빠른 금액 버튼", "en": "금액 더하기", "def": "+500원, +1천원 버튼을 누를 때마다 금액 칸에 숫자가 차곡차곡 더해지는 편리한 기능이에요.", "ex": "1천원 버튼을 두 번 누르면 2,000원이 바로 들어가요."}, {"term": "진행 막대 (게이지)", "en": "목표 채우기", "def": "내가 정한 목표 금액까지 용돈을 얼마나 모았는지 색깔 막대가 차오르는 모양으로 보여 줘요.", "ex": "목표 10,000원 중 7,000원을 모으면 막대가 70% 채워져요."}, {"term": "내역 필터", "en": "수입만·지출만", "def": "전체 용돈 기록 중에서 받은 돈(수입만)이나 쓴 돈(지출만)만 골라 보는 버튼이에요.", "ex": "'지출만'을 눌러 내가 간식에 돈을 얼마나 썼는지 살펴봐요."}]}, "5": {"label": "🍉 5차시 쉬운 낱말", "items": [{"term": "조준 점선", "en": "날아갈 방향", "def": "과일을 쏘기 전에 마우스로 가리킨 방향을 점선으로 미리 보여 주어 정확히 겨냥하게 돕는 선이에요.", "ex": "점선을 같은 과일 쪽으로 맞추고 클릭하면 곧게 날아가요."}, {"term": "중력", "en": "아래로 떨어지는 힘", "def": "지구가 물건을 아래로 잡아당기는 것처럼, 과일이 벽이나 다른 과일에 닿으면 바닥 쪽으로 떨어져 쌓이게 하는 규칙이에요.", "ex": "과일이 공중에 떠 있지 않고 상자 아래에 차곡차곡 쌓여요."}, {"term": "충돌과 합치기", "en": "게임 핵심 규칙", "def": "같은 종류의 과일 두 개가 서로 부딪히면(충돌) 사라지고 한 단계 더 큰 과일 하나로 변하는 규칙이에요.", "ex": "딸기+딸기=귤, 귤+귤=사과, 배+배=수박으로 커져요."}, {"term": "보너스 점수", "en": "추가 점수", "def": "가장 큰 과일인 수박 두 개가 만나 펑! 터질 때 특별히 크게 주는 축하 점수예요.", "ex": "수박이 터지면 상자 공간도 넓어지고 점수도 크게 올라요."}, {"term": "콤보 점수", "en": "연속 성공", "def": "과일을 합친 뒤 2초 안에 또 이어서 합치면 연속 횟수만큼 점수를 더 얹어 주는 기능이에요.", "ex": "2초 안에 못 합치면 콤보는 다시 1부터 시작해요."}, {"term": "게임 오버 (빨간 점선)", "en": "끝나는 조건", "def": "과일이 상자 위쪽의 빨간 점선을 넘어 2초 넘게 쌓여 있으면 게임이 끝나는 규칙이에요.", "ex": "끝나도 '다시하기' 버튼을 누르면 처음부터 도전할 수 있어요."}]}, "6": {"label": "🍔 6차시 AI 쉬운 낱말", "items": [{"term": "인공지능 (AI) 모델", "en": "공부하는 AI 두뇌", "def": "수많은 음식 데이터를 보고 스스로 규칙을 배워 새로운 음식의 칼로리를 맞히는 컴퓨터 두뇌예요.", "ex": "단백질·지방·탄수화물 양을 보고 칼로리를 계산해 내요."}, {"term": "데이터와 특징", "en": "공부 재료", "def": "AI가 공부할 때 참고하는 표 자료예요. 음식의 탄수화물, 단백질, 지방 같은 정보가 '특징'이에요.", "ex": "요리할 때 재료가 좋아야 맛있듯, AI도 좋은 데이터가 중요해요."}, {"term": "전처리", "en": "데이터 손질하기", "def": "AI가 공부하기 전에 비어 있는 칸을 채우고 이상한 숫자를 깨끗하게 정리하는 준비 과정이에요.", "ex": "흙 묻은 채소를 씻고 다듬는 것과 같아요."}, {"term": "학습용 / 검증용", "en": "공부용 vs 시험용", "def": "데이터를 70%는 AI가 공부하는 문제집(학습용)으로, 30%는 진짜 실력을 확인하는 시험지(검증용)로 나누는 거예요.", "ex": "답을 통째로 외웠는지, 진짜 규칙을 배웠는지 확인할 수 있어요."}, {"term": "데이터 유출", "en": "정답 미리 보기 함정", "def": "AI가 시험 볼 때 맞혀야 할 정답(칼로리)이나 정답과 똑같은 힌트가 공부 재료에 몰래 섞여 들어가는 실수예요.", "ex": "시험지 답안지를 미리 보고 시험 치면 진짜 실력이 아니에요!"}, {"term": "예측 오차 (MAE)", "en": "틀린 차이", "def": "AI가 맞힌 칼로리와 실제 칼로리가 평균적으로 얼마나 차이 나는지 보여 주는 숫자예요. 작을수록 정확해요!", "ex": "오차가 15kcal라면 실제와 평균 15kcal 정도 차이 난다는 뜻이에요."}]}, "7": {"label": "🚨 7차시 쉬운 낱말", "items": [{"term": "알레르기 유발 재료", "en": "조심할 음식 19종", "def": "우유, 계란, 밀, 땅콩처럼 어떤 사람에게는 먹으면 몸이 가렵거나 아플 수 있는 19가지 식품 재료예요.", "ex": "학교 급식표 옆에 적힌 알레르기 번호(1~19번)와 같아요."}, {"term": "스캔 (검사하기)", "en": "자동 찾기", "def": "내가 입력한 급식 메뉴 글자 속에서 내가 고른 알레르기 재료가 들어 있는지 빠르게 훑어 찾는 기능이에요.", "ex": "버튼을 누르면 위험인지 안전인지 바로 결과를 알려 줘요."}, {"term": "비슷한 말 (동의어)", "en": "숨은 재료 찾기", "def": "메뉴 이름에 재료 이름이 그대로 안 써 있어도, 관련 있는 단어로 함께 찾아내는 똑똑한 규칙이에요.", "ex": "'계란말이'는 계란으로, '돈가스'는 돼지고기로 찾아내요."}, {"term": "잘못 찾기 (오류)", "en": "글자 겹침 주의", "def": "글자만 우연히 겹쳐서 실제로는 안 들어간 재료를 위험하다고 착각하는 오류예요.", "ex": "'밀크티'에는 '밀' 글자가 들어 있지만 밀가루가 없으니 안전해야 해요!"}, {"term": "참고용 안내", "en": "안전 약속", "def": "앱은 메뉴 이름만 보고 찾은 참고용이므로, 실제 급식은 꼭 급식 알레르기 표시와 영양선생님께 확인해야 해요.", "ex": "의사 선생님처럼 병을 진단하거나 치료법을 말하지 않아요."}, {"term": "쉼표로 나누기", "en": "메뉴별 검사", "def": "'현미밥, 미역국, 우유'처럼 쉼표(,)로 구분된 반찬을 하나씩 쪼개어 반찬마다 안전/위험 색을 따로 보여 주는 거예요.", "ex": "위험한 반찬은 빨간색, 안전한 반찬은 초록색으로 표시해요."}]}, "8": {"label": "🌤️ 8차시 쉬운 낱말", "items": [{"term": "해시태그 (#)", "en": "핵심 꼬리표", "def": "글의 핵심 기분이나 상황을 '#' 기호 뒤에 짧은 낱말로 붙여 한눈에 알아보기 쉽게 하는 꼬리표예요.", "ex": "#기분좋음, #급식최고처럼 버튼으로 콕 눌러 붙여요."}, {"term": "토글 (켜기·끄기)", "en": "스위치 버튼", "def": "전등 스위치처럼 한 번 누르면 켜지고, 다시 한 번 누르면 꺼지는 버튼 동작을 말해요.", "ex": "해시태그 버튼을 다시 누르면 선택이 해제돼요."}, {"term": "글자 수 세기", "en": "300자 제한", "def": "일기 칸에 내가 지금 몇 글자를 썼는지 실시간으로 숫자를 세어 '45 / 300자'처럼 보여 주는 기능이에요.", "ex": "너무 길어지지 않게 300자까지만 쓸 수 있게 해요."}, {"term": "저장 후 초기화", "en": "입력칸 비우기", "def": "일기를 저장하고 나면 다음 일기를 깔끔하게 쓸 수 있도록 글쓰기 칸과 켜 둔 해시태그를 모두 비워 주는 거예요.", "ex": "이전 해시태그가 남아 있으면 다음 일기에 잘못 저장돼요!"}, {"term": "날씨별 개수 (통계)", "en": "마음 기록 모음", "def": "지금까지 쓴 일기 중에서 맑음·흐림·비·번개·무지개 날씨가 각각 몇 번이었는지 세어 보여 주는 거예요.", "ex": "이번 주에 기분 좋은 날이 며칠이었는지 한눈에 알 수 있어요."}, {"term": "날씨별 필터", "en": "골라 읽기", "def": "특정 날씨 캐릭터 버튼을 누르면 그 날씨로 쓴 일기만 골라 보고, '전체'를 누르면 모두 다시 보는 기능이에요.", "ex": "속상했던 날(비) 일기만 모아서 돌아볼 수 있어요."}]}, "9": {"label": "💧 9차시 쉬운 낱말", "items": [{"term": "게이지 막대", "en": "채움 막대", "def": "목표인 물 5잔 중 지금 몇 잔을 마셨는지 파란색 막대가 길어지는 모습으로 보여 주는 그래프예요.", "ex": "3잔을 마시면 게이지가 60%까지 차올라요."}, {"term": "단계 이름표", "en": "레벨 변화", "def": "물을 한 잔씩 마실 때마다 '촉촉 시작 → 생기 충전 → 완벽 수분 충전'처럼 재미있게 바뀌는 이름표예요.", "ex": "게임 레벨처럼 재미로만 보여 주고 의학 권장량처럼 말하지 않아요."}, {"term": "연타 방지", "en": "중복 클릭 막기", "def": "컵을 아주 빠르게 두 번 눌러도 마시는 동작이 끝날 때까지 기다렸다가 한 잔씩만 늘어나게 막는 안전장치예요.", "ex": "1번 컵을 두 번 빨리 눌러도 2번 컵이 건너뛰어지지 않아요."}, {"term": "되돌리기", "en": "한 잔 취소", "def": "실수로 물 마시기 버튼을 눌렀을 때 방금 마신 1잔만 취소해 컵에 물을 다시 채우는 기능이에요.", "ex": "2잔에서 되돌리기를 누르면 1잔으로 줄고 2번 컵이 다시 차요."}, {"term": "겹치지 않게 배치", "en": "화면 정리", "def": "테이블, 물컵 5개, 학생 그림이 화면 밖으로 잘리거나 서로 이상하게 겹치지 않도록 자리를 잘 맞추는 거예요.", "ex": "학생은 테이블 뒤에 서고, 물컵 5개는 테이블 위에 나란히 놓여요."}, {"term": "날짜 바뀌면 초기화", "en": "새 하루 시작", "def": "오늘 마신 잔 수는 저장해 두되, 내일이 되어 날짜가 바뀌면 컵 5개를 다시 가득 채워 새로 시작하는 기능이에요.", "ex": "매일 아침 0 / 5잔부터 새롭게 물 마시기 도전을 해요."}]}, "10": {"label": "🚀 10차시 쉬운 낱말", "items": [{"term": "방향키 · 드래그", "en": "조작 방법", "def": "키보드 왼쪽·오른쪽 화살표(← →)를 누르거나 마우스·손가락으로 끌어서(드래그) 우주선을 움직이는 방법이에요.", "ex": "우주선이 화면 벽 밖으로 나가지 않게 막아 줘요."}, {"term": "포털 (다음 단계)", "en": "행성 이동문", "def": "그 행성에서 목표 별 개수를 다 모으면 열려서 다음 행성으로 넘어가는 우주 문이에요.", "ex": "달에서 별 8개를 모으면 화성으로 가는 포털이 열려요."}, {"term": "콤보 점수", "en": "연속 별 모으기", "def": "별을 놓치지 않고 연속으로 계속 잡으면 보너스 점수가 점점 더 커지는 재미 규칙이에요.", "ex": "운석에 부딪히면 콤보가 끊어지니 조심해서 피해요."}, {"term": "게임 아이템", "en": "도움 능력", "def": "우주에서 내려오는 특별한 물건으로, 잡으면 우주선에 좋은 능력이 생겨요.", "ex": "🛡️ 방패는 충돌 1회 방어, 🧲 자석은 별 끌어당김, ❤️ 하트는 목숨 회복!"}, {"term": "최고 점수 저장", "en": "내 기록 남기기", "def": "지금까지 얻은 가장 높은 점수 숫자만 브라우저에 저장해 새로고침해도 내 최고 기록을 보여 주는 거예요.", "ex": "개인정보 보호를 위해 이름 없이 점수 숫자만 저장해요."}, {"term": "효과음 켜기·끄기", "en": "소리 버튼", "def": "별을 잡거나 부딪힐 때 나는 게임 소리를 교실 상황에 맞게 🔊 켜거나 🔇 끌 수 있는 버튼이에요.", "ex": "소리는 '시작' 버튼을 누른 뒤에만 나도록 만들어요."}]}, "11": {"label": "👀 11차시 쉬운 낱말", "items": [{"term": "탭 (Tab) 화면", "en": "화면 갈아 끼우기", "def": "한 페이지 안에서 위쪽 버튼('바른 자세' / '눈 휴식')을 눌러 서로 다른 화면으로 쉽게 바꿔 보는 구조예요.", "ex": "공책에 색인표를 붙여 필요한 쪽을 바로 펴는 것과 같아요."}, {"term": "애니메이션", "en": "움직이는 그림", "def": "멈춰 있는 그림이 아니라 척추가 반짝이거나 눈동자가 위아래·좌우로 움직이도록 만든 그림이에요.", "ex": "눈 운동 버튼을 누르면 눈동자 그림을 눈으로 따라 해 볼 수 있어요."}, {"term": "타이머 (30초 코스)", "en": "시간 자동 안내", "def": "시작을 누르면 30초부터 0초까지 남은 시간을 세어 주며 여러 눈 운동을 순서대로 자동 안내하는 시계예요.", "ex": "깜빡이기 → 위아래 → 좌우 → 굴리기 → 먼 곳 보기로 이어져요."}, {"term": "20-20-20 규칙", "en": "눈 건강 습관", "def": "20분 동안 화면을 봤다면, 20초 동안 20피트(약 6m) 이상 먼 곳을 바라보며 눈을 쉬게 해 주는 약속이에요.", "ex": "창밖의 먼 나무나 하늘 구름을 바라보면 눈이 편안해져요."}, {"term": "이전 동작 멈추기", "en": "겹침 오류 고치기", "def": "위아래 운동 중에 좌우 버튼을 눌렀을 때 이전 움직임을 깔끔히 멈추고 새 움직임만 실행하게 하는 규칙이에요.", "ex": "두 운동이 겹쳐서 눈동자가 이상하게 움직이는 오류를 막아요."}, {"term": "횟수 기록", "en": "오늘 실천 카운트", "def": "30초 눈 휴식 코스를 끝까지 마칠 때마다 오늘 몇 번 쉬었는지 숫자를 하나씩 올려 저장하는 기능이에요.", "ex": "새로고침해도 오늘 마친 눈 휴식 횟수가 그대로 남아요."}]}, "12": {"label": "🍄 12차시 AI 쉬운 낱말", "items": [{"term": "분류 (Classification)", "en": "종류 나누기", "def": "숫자를 맞히는 것이 아니라, 버섯의 특징을 보고 '식용 버섯'과 '독버섯'처럼 정해진 종류로 나누는 AI 공부법이에요.", "ex": "6차시는 칼로리 숫자(회귀), 12차시는 버섯 종류(분류)를 맞혀요!"}, {"term": "특징 (Feature)", "en": "구분 힌트", "def": "AI가 식용 버섯과 독버섯을 구별하기 위해 살펴보는 단서예요.", "ex": "버섯의 냄새, 포자 가루 색, 갓 모양, 뿌리 형태 등이 특징이에요."}, {"term": "정확도 (Accuracy)", "en": "맞힌 비율 (%)", "def": "AI가 시험 본 전체 버섯 중에서 식용과 독버섯을 바르게 맞힌 비율(%)이에요. 높을수록 똑똑해요!", "ex": "100개 중 95개를 맞히면 정확도는 95%예요."}, {"term": "혼동 행렬", "en": "채점 결과표", "def": "AI가 무엇을 맞히고 무엇을 헷갈렸는지(독버섯을 식용으로 착각했는지 등) 4칸 표로 한눈에 보여 주는 채점표예요.", "ex": "단순 점수보다 어떤 실수를 했는지 정확히 알 수 있어요."}, {"term": "재현율 (Recall)", "en": "놓치지 않고 찾기", "def": "진짜 독버섯들 중에서 AI가 독버섯이라고 빠뜨리지 않고 잘 찾아낸 비율이에요.", "ex": "독버섯을 하나라도 놓치면 위험하므로 재현율이 아주 중요해요!"}, {"term": "F1 점수", "en": "종합 성적표", "def": "AI가 정확하게 맞힌 힘과 놓치지 않고 찾은 힘(재현율)을 고루 합쳐 0~1로 나타낸 종합 점수예요.", "ex": "1에 가까울수록 식용과 독버섯을 아주 잘 구별하는 모델이에요."}]}};
+let curGlossKey = 'common';
+let curGlossScope = 'cur';
+
+function renderGlossary(){
+  const listEl = $('glossList');
+  if(!listEl) return;
+  const q = ($('glossSearch') ? $('glossSearch').value.trim().toLowerCase() : '');
+  const group = GREEN_GLOSSARY[curGlossKey] || GREEN_GLOSSARY.common;
+  if($('glossCtxLabel')){
+    $('glossCtxLabel').textContent = (curGlossScope === 'all' || q) ? '📚 전체 낱말 사전' : group.label;
+  }
+
+  let items = [];
+  if(curGlossScope === 'all' || q){
+    const seen = new Set();
+    Object.values(GREEN_GLOSSARY).forEach(g => {
+      g.items.forEach(it => {
+        if(!seen.has(it.term)){
+          seen.add(it.term);
+          items.push(it);
+        }
+      });
+    });
+  } else {
+    items = group.items;
+  }
+
+  if(q){
+    items = items.filter(it =>
+      it.term.toLowerCase().includes(q) ||
+      (it.en && it.en.toLowerCase().includes(q)) ||
+      it.def.toLowerCase().includes(q) ||
+      it.ex.toLowerCase().includes(q)
+    );
+  }
+
+  if(!items.length){
+    listEl.innerHTML = '<div class="gloss-empty">찾는 낱말이 없어요.<br>다른 말로 검색해 보세요!</div>';
+    return;
+  }
+
+  listEl.innerHTML = items.map(it => `
+    <div class="gcard">
+      <div class="gcard-top">
+        <b>${it.term}</b>
+        ${it.en ? `<small>${it.en}</small>` : ''}
+      </div>
+      <p>${it.def}</p>
+      <div class="gex">💡 ${it.ex}</div>
+    </div>
+  `).join('');
+}
+
+function setGlossaryContext(key){
+  curGlossKey = GREEN_GLOSSARY[key] ? key : 'common';
+  curGlossScope = 'cur';
+  if($('glossSearch')) $('glossSearch').value = '';
+  document.querySelectorAll('.gscope-btn').forEach(b => b.classList.toggle('on', b.dataset.scope === 'cur'));
+  renderGlossary();
+}
+
+(function initGlossaryUI(){
+  const layoutEl = document.querySelector('main.layout');
+  const asideEl = $('sideGloss');
+  const backdropEl = $('glossBackdrop');
+  const btnHide = $('btnHideGloss');
+  const btnOpen = $('btnOpenGloss');
+
+  function isDrawerMode(){ return window.innerWidth <= 1240; }
+
+  function closeGloss(){
+    if(isDrawerMode()){
+      asideEl.classList.remove('drawer-open');
+      backdropEl.classList.remove('open');
+    } else {
+      layoutEl.classList.add('gloss-collapsed');
+      document.body.classList.add('gloss-show-fab');
+    }
+  }
+
+  function openGloss(){
+    if(isDrawerMode()){
+      asideEl.classList.add('drawer-open');
+      backdropEl.classList.add('open');
+    } else {
+      layoutEl.classList.remove('gloss-collapsed');
+      document.body.classList.remove('gloss-show-fab');
+    }
+  }
+
+  if(btnHide) btnHide.onclick = closeGloss;
+  if(btnOpen) btnOpen.onclick = openGloss;
+  if(backdropEl) backdropEl.onclick = closeGloss;
+
+  document.querySelectorAll('.gscope-btn').forEach(btn => {
+    btn.onclick = () => {
+      curGlossScope = btn.dataset.scope;
+      document.querySelectorAll('.gscope-btn').forEach(b => b.classList.toggle('on', b === btn));
+      renderGlossary();
+    };
+  });
+
+  if($('glossSearch')){
+    $('glossSearch').addEventListener('input', renderGlossary);
+  }
+
+  window.addEventListener('resize', () => {
+    if(!isDrawerMode()){
+      asideEl.classList.remove('drawer-open');
+      backdropEl.classList.remove('open');
+    }
+  });
+
+  renderGlossary();
+})();
+
 (function initGreenHash(){
   const m=location.hash.match(/^#lesson-(\d+)$/);
   if(m){
