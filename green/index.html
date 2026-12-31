@@ -34,16 +34,30 @@ p{margin:.6em 0}
 
 /* 왼쪽 목차 프레임 */
 .side-toc{
-  position:sticky;top:18px;max-height:calc(100vh - 36px);overflow-y:auto;
+  position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:hidden;
+  display:flex;flex-direction:column;
   background:var(--card);border:1.5px solid var(--line);border-radius:18px;
-  padding:15px 13px;box-shadow:0 6px 20px rgba(29,106,65,.08);
+  padding:0;box-shadow:0 6px 20px rgba(29,106,65,.08);
 }
-.side-toc::-webkit-scrollbar{width:6px}
-.side-toc::-webkit-scrollbar-thumb{background:#cfe0d6;border-radius:999px}
 .side-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding-bottom:10px;margin-bottom:11px;border-bottom:2px solid var(--acc-s);
+  flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:14px 14px 10px;margin:0;border-bottom:2px solid var(--acc-s);background:var(--card);
 }
+.side-toc-body{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:11px 7px 14px 13px;margin:4px 5px 6px 0;
+  scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#a8d5bc #eef7f1;
+}
+.side-toc-body::-webkit-scrollbar,
+.gloss-list::-webkit-scrollbar{width:7px}
+.side-toc-body::-webkit-scrollbar-track,
+.gloss-list::-webkit-scrollbar-track{background:#eef7f1;border-radius:999px;margin:4px 0}
+.side-toc-body::-webkit-scrollbar-thumb,
+.gloss-list::-webkit-scrollbar-thumb{background:#a8d5bc;border-radius:999px;border:1.5px solid #eef7f1}
+.side-toc-body::-webkit-scrollbar-thumb:hover,
+.gloss-list::-webkit-scrollbar-thumb:hover{background:var(--acc)}
+.side-toc-body::-webkit-scrollbar-button,
+.gloss-list::-webkit-scrollbar-button{display:none;width:0;height:0}
 .side-head b{font-size:16.5px;font-weight:900;color:var(--acc-d);letter-spacing:-.01em}
 .side-back{
   font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;
@@ -101,6 +115,7 @@ p{margin:.6em 0}
 @media (max-width:980px){
   .layout{grid-template-columns:1fr;gap:16px;padding-top:16px}
   .side-toc{position:static;max-height:none;overflow:visible}
+  .side-toc-body{overflow:visible;margin:0;padding:11px 13px 14px;scrollbar-gutter:auto}
   .toc-list,.toc .nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:7px}
 }
 
@@ -557,16 +572,18 @@ body{line-height:1.8}
 .layout.gloss-collapsed .side-gloss{display:none}
 
 .side-gloss{
-  position:sticky;top:18px;max-height:calc(100vh - 36px);overflow-y:auto;
+  position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:hidden;
   background:var(--card);border:1.5px solid #b9dfc8;border-radius:18px;
-  padding:15px 13px;box-shadow:0 6px 20px rgba(29,106,65,.08);
-  display:flex;flex-direction:column;gap:10px;
+  padding:0;box-shadow:0 6px 20px rgba(29,106,65,.08);
+  display:flex;flex-direction:column;
 }
-.side-gloss::-webkit-scrollbar{width:6px}
-.side-gloss::-webkit-scrollbar-thumb{background:#cfe0d6;border-radius:999px}
+.gloss-top{
+  flex:none;display:flex;flex-direction:column;gap:9px;
+  padding:14px 13px 10px;background:var(--card);border-bottom:1.5px solid var(--acc-s);
+}
 .gloss-head{
   display:flex;align-items:center;justify-content:space-between;gap:6px;
-  padding-bottom:9px;border-bottom:2px solid var(--acc-s);
+  padding-bottom:8px;border-bottom:2px solid var(--acc-s);
 }
 .gloss-head b{font-size:16.5px;font-weight:900;color:var(--acc-d);letter-spacing:-.01em}
 .gloss-hide-btn{
@@ -594,7 +611,12 @@ body{line-height:1.8}
 }
 .gloss-search:focus{outline:2px solid #b9dfc8;border-color:var(--acc);background:#fff}
 
-.gloss-list{display:flex;flex-direction:column;gap:8px}
+.gloss-list{
+  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;gap:8px;
+  padding:10px 7px 14px 13px;margin:4px 5px 6px 0;
+  scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#a8d5bc #eef7f1;
+}
 .gcard{
   background:var(--soft);border:1.3px solid var(--line);border-radius:13px;
   padding:10px 11px;transition:.15s;
@@ -664,7 +686,7 @@ body.gloss-show-fab .gloss-fab{display:inline-flex}
       <b>📗 2단계 그린 목차</b>
       <a class="side-back" href="../index.html">← 전체 과정</a>
     </div>
-
+    <div class="side-toc-body">
     <div class="toc-grp">
       <div class="toc-label">과정 안내</div>
       <div class="toc-list">
@@ -692,6 +714,7 @@ body.gloss-show-fab .gloss-fab{display:inline-flex}
           <span class="ttext"><b>AI 탐구 보고서 (1~12차시)</b><small>A4 앞·뒷면 인쇄 양식 ↗</small></span>
         </a>
       </div>
+    </div>
     </div>
   </aside>
 
@@ -742,18 +765,20 @@ body.gloss-show-fab .gloss-fab{display:inline-flex}
   </div>
   <!-- 오른쪽 프레임 · 초등 3~4학년용 쉬운 용어 사전 -->
   <aside class="side-gloss" id="sideGloss" aria-label="쉬운 용어 사전">
-    <div class="gloss-head">
-      <b>📖 쉬운 용어 사전</b>
-      <button type="button" class="gloss-hide-btn" id="btnHideGloss" title="용어 사전 접기">접기 ✕</button>
-    </div>
-    <div class="gloss-ctx">
-      <span id="glossCtxLabel">📌 공통 필수 낱말</span>
-      <div class="gloss-scope-tabs" role="tablist">
-        <button type="button" class="gscope-btn on" id="btnGScopeCur" data-scope="cur">이번 차시</button>
-        <button type="button" class="gscope-btn" id="btnGScopeAll" data-scope="all">전체</button>
+    <div class="gloss-top">
+      <div class="gloss-head">
+        <b>📖 쉬운 용어 사전</b>
+        <button type="button" class="gloss-hide-btn" id="btnHideGloss" title="용어 사전 접기">접기 ✕</button>
       </div>
+      <div class="gloss-ctx">
+        <span id="glossCtxLabel">📌 공통 필수 낱말</span>
+        <div class="gloss-scope-tabs" role="tablist">
+          <button type="button" class="gscope-btn on" id="btnGScopeCur" data-scope="cur">이번 차시</button>
+          <button type="button" class="gscope-btn" id="btnGScopeAll" data-scope="all">전체</button>
+        </div>
+      </div>
+      <input type="search" class="gloss-search" id="glossSearch" placeholder="🔍 어려운 낱말 찾기 (예: 오류, 필터)" aria-label="용어 검색">
     </div>
-    <input type="search" class="gloss-search" id="glossSearch" placeholder="🔍 어려운 낱말 찾기 (예: 오류, 필터)" aria-label="용어 검색">
     <div class="gloss-list" id="glossList"></div>
   </aside>
 </main>
