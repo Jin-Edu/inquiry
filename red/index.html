@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fde4e7">
-<title>초등 레드 단계 통합 교안 (1~3차시) · AI 캔버스 ML 모델 연동 웹 앱 제작 및 배포</title>
+<title>초등 레드 단계 통합 교안 (1~5차시) · AI 캔버스 ML 모델 연동 웹 앱 제작 및 배포</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Jua&display=swap" rel="stylesheet">
@@ -600,10 +600,66 @@ body.gloss-show-fab .gloss-fab{display:inline-flex}
 @media (max-width:820px){.demo-tit-grid,.clf-compare3,.stat-mini{grid-template-columns:1fr}}
 </style>
 
+<style id="lesson4-extra">
+.demo-yt-card{background:linear-gradient(135deg,#18121a 0%,#7f1d1d 55%,#b91c1c 100%);color:#fff;border-radius:20px;padding:22px;border:2px solid #fca5a5}
+.demo-yt-card h3{border:0;padding:0;margin:0 0 4px;font-family:Jua,"Noto Sans KR",sans-serif;font-size:26px;color:#fef08a;font-weight:400}
+.demo-yt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.demo-yt-grid .demo-field{background:rgba(255,255,255,.96);color:var(--ink);border-radius:12px;padding:10px 12px}
+.demo-yt-grid .demo-field label{display:block;font-size:12.5px;font-weight:900;color:#9f1239;margin-bottom:4px}
+.demo-yt-grid .demo-field input,.demo-yt-grid .demo-field select{width:100%;padding:7px 9px;border:2px solid #fecdd3;border-radius:8px;font:inherit;font-size:14.5px;font-weight:700}
+.demo-yt-grid .demo-field small{display:block;font-size:11.6px;color:var(--muted);margin-top:3px;line-height:1.35}
+.yt-studio-result{background:linear-gradient(180deg,#18181b 0%,#27272a 100%);color:#fff;border-radius:16px;padding:16px 18px;text-align:center;border:2px solid #fb7185}
+.yt-res-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px dashed #fb7185;padding-bottom:6px;margin-bottom:8px;font-size:12px;font-weight:900;color:#fda4af}
+.yt-res-views{font-family:Jua,"Noto Sans KR",sans-serif;font-size:32px;color:#fef08a;margin:2px 0;line-height:1.15}
+.yt-res-badge{display:inline-block;padding:3px 11px;border-radius:999px;background:#fde047;color:#18181b;font-size:12.5px;font-weight:900;margin-bottom:4px}
+.yt-meter-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#cbd5e1;margin:10px 0 5px}
+.yt-meter-head span.mval{color:#fde047}
+.yt-meter-stage{position:relative;height:18px;display:flex;align-items:center}
+.yt-meter{position:relative;width:100%;height:14px;border-radius:999px;overflow:hidden;border:1px solid #52525b;background:linear-gradient(90deg,#22c55e 0%,#4ade80 22.3%,#f59e0b 22.5%,#fb923c 39.9%,#e11d48 40.1%,#f43f5e 66.6%,#9333ea 66.8%,#c084fc 100%)}
+.yt-meter .yt-mask{position:absolute;top:0;right:0;bottom:0;width:60.9%;background:rgba(39,39,42,.84);transition:width .4s cubic-bezier(.2,.85,.3,1)}
+.yt-meter .yt-tick{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.72);z-index:2;pointer-events:none}
+.yt-meter-pin{position:absolute;top:50%;left:39.1%;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #f59e0b;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,255,255,.22),0 2px 8px rgba(0,0,0,.45);transition:left .4s cubic-bezier(.2,.85,.3,1),border-color .25s;z-index:3;pointer-events:none}
+.yt-scale{position:relative;height:32px;margin-top:6px;font-size:10.5px;color:#cbd5e1;font-weight:700;line-height:1.25}
+.yt-scale .tk{position:absolute;top:0;white-space:nowrap;text-align:center;transform:translateX(-50%)}
+.yt-scale .tk.tk-start{left:0%;transform:none;text-align:left}
+.yt-scale .tk.tk-end{left:100%;transform:translateX(-100%);text-align:right}
+.yt-scale .tk small{display:block;font-size:9.8px;color:#a1a1aa;font-weight:700}
+.yt-factor{margin-top:10px;background:rgba(255,255,255,.96);border:1.5px solid #fcd34d;border-radius:10px;padding:8px 11px;font-size:13.5px;font-weight:700;color:#1e293b;text-align:left;line-height:1.5}
+.clf-compare4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
+.clf-compare4 .ccard{padding:11px 12px}
+.clf-compare4 .ccard.hl{border-color:#fda4af;background:#fff1f2}
+.clf-compare4 .ccard.hl > b:first-child{color:#be123c}
+.stat-mini.yt .sbox{background:#fff1f2;border-color:#fecdd3}
+.stat-mini.yt .sbox b{color:#be123c}
+.gold-callout{background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;padding:12px 15px;margin:12px 0;font-size:15px;line-height:1.6}
+.gold-callout b{color:#b45309}
+@media (max-width:860px){.demo-yt-grid,.clf-compare4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.demo-yt-grid,.clf-compare4{grid-template-columns:1fr}}
+</style>
 
-
-
-
+<style id="lesson5-extra">
+.demo-phone-card{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 52%,#0d9488 100%);color:#fff;border-radius:20px;padding:22px;border:2px solid #93c5fd}
+.demo-phone-card h3{border:0;padding:0;margin:0 0 4px;font-family:Jua,"Noto Sans KR",sans-serif;font-size:26px;color:#fef08a;font-weight:400}
+.demo-ph-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.demo-ph-grid .demo-field{background:rgba(255,255,255,.96);color:var(--ink);border-radius:12px;padding:10px 12px}
+.demo-ph-grid .demo-field label{display:block;font-size:12.5px;font-weight:900;color:#1e3a8a;margin-bottom:4px}
+.demo-ph-grid .demo-field input,.demo-ph-grid .demo-field select{width:100%;padding:7px 9px;border:2px solid #bfdbfe;border-radius:8px;font:inherit;font-size:14.5px;font-weight:700}
+.demo-ph-grid .demo-field small{display:block;font-size:11.6px;color:var(--muted);margin-top:3px;line-height:1.35}
+.ph-studio-result{background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);color:#fff;border-radius:16px;padding:16px 18px;text-align:center;border:2px solid #60a5fa}
+.ph-res-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px dashed #60a5fa;padding-bottom:6px;margin-bottom:8px;font-size:12px;font-weight:900;color:#93c5fd}
+.ph-res-score{font-family:Jua,"Noto Sans KR",sans-serif;font-size:34px;color:#fef08a;margin:2px 0;line-height:1.15}
+.ph-res-badge{display:inline-block;padding:3px 11px;border-radius:999px;background:#6ee7b7;color:#064e3b;font-size:12.5px;font-weight:900;margin-bottom:4px}
+.ph-meter{height:15px;background:#334155;border-radius:999px;overflow:hidden;margin:10px 0 4px;border:1px solid #475569}
+.ph-meter i{display:block;height:100%;background:linear-gradient(90deg,#10b981 0%,#f59e0b 55%,#e11d48 100%);border-radius:999px;transition:width .4s}
+.ph-scale{display:flex;justify-content:space-between;font-size:11.5px;color:#cbd5e1;font-weight:700}
+.ph-factor{margin-top:10px;background:rgba(255,255,255,.96);border:1.5px solid #93c5fd;border-radius:10px;padding:8px 11px;font-size:13.5px;font-weight:700;color:#1e293b;text-align:left;line-height:1.5}
+.stat-mini.ph .sbox{background:#eff6ff;border-color:#93c5fd}
+.stat-mini.ph .sbox b{color:#1d4ed8}
+.blue-callout{background:#eff6ff;border:2px solid #93c5fd;border-radius:14px;padding:12px 15px;margin:12px 0;font-size:15px;line-height:1.6}
+.blue-callout b{color:#1d4ed8}
+@media (max-width:860px){.demo-ph-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.demo-ph-grid{grid-template-columns:1fr}}
+</style>
 
 <style id="creator-report-style">
 /* ───── 탈(脫)시험지 · 레드 단계 크리에이터 탐구 스튜디오 ───── */
@@ -781,7 +837,7 @@ html,body{overflow-x:clip}
 .demo-app-header b{min-width:0;flex:1;font-size:20px;line-height:1.35;overflow-wrap:anywhere}
 
 /* 1~6차시 예시 앱 내부 카드 & 모든 그리드/폼 요소 안전 너비 강제 */
-.demo-idol-card,.demo-ice-card,.demo-titanic-card,.demo-yt-card,.demo-phone-card,.demo-outfit-card,.demo-spam-card,.demo-mosq-card{
+.demo-idol-card,.demo-ice-card,.demo-titanic-card,.demo-yt-card,.demo-phone-card,.demo-outfit-card,.demo-spam-card,.demo-mosq-card,.demo-used-card{
   width:100%;max-width:100%;min-width:0;overflow:hidden;padding:18px;
 }
 .demo-app-container .demo-field,
@@ -875,7 +931,7 @@ html,body{overflow-x:clip}
   .l6-act-bool-row,
   .l7-res-grid,
   .l8-res-grid{grid-template-columns:minmax(0,1fr)!important}
-  .demo-idol-card,.demo-ice-card,.demo-titanic-card,.demo-yt-card,.demo-phone-card,.demo-outfit-card,.demo-spam-card,.demo-mosq-card{padding:14px}
+  .demo-idol-card,.demo-ice-card,.demo-titanic-card,.demo-yt-card,.demo-phone-card,.demo-outfit-card,.demo-spam-card,.demo-mosq-card,.demo-used-card{padding:14px}
 }
 @container (max-width:480px){
   .l6-bool-row{grid-template-columns:minmax(0,1fr)!important}
@@ -893,7 +949,7 @@ html,body{overflow-x:clip}
 }
 @media (max-width:820px){
   .demo-app-container{padding:12px}
-  .demo-idol-card,.demo-ice-card,.demo-titanic-card,.demo-yt-card,.demo-phone-card,.demo-outfit-card,.demo-spam-card,.demo-mosq-card{padding:14px}
+  .demo-idol-card,.demo-ice-card,.demo-titanic-card,.demo-yt-card,.demo-phone-card,.demo-outfit-card,.demo-spam-card,.demo-mosq-card,.demo-used-card{padding:14px}
 }
 </style>
 
@@ -906,9 +962,9 @@ html,body{overflow-x:clip}
     <h1>바이브코딩 웹 앱에<br><span>AI 캔버스 ML 모델을 붙여 배포해요</span></h1>
     <p class="sum">초등학교 5~6학년을 위한 레드 단계 통합 교안이에요. <b>1교시</b>는 머신러닝 이론과 데이터 전처리(결측치 채우기·이상치 제거)·데이터 분할 포함 7개 노드 배치·학습, <b>2교시</b>는 샌드박스 웹 앱 제작 및 일괄 예측 명령어 연동, <b>3교시</b>는 배포 노드 3개로 발행 후 앱 확인·오류 수정·앱 개선과 탐구보고서까지 완성해요.</p>
     <div class="kpis">
-      <div><b>3차시</b><span>1~3차시 핵심 과정</span></div>
+      <div><b>5차시</b><span>1~5차시 통합 과정</span></div>
       <div><b>40분×3</b><span>차시당 3교시 구성</span></div>
-      <div><b>전처리+ML</b><span>다중분류·회귀·이진분류</span></div>
+      <div><b>전처리+ML</b><span>분류·회귀·그래디언트 부스팅</span></div>
       <div><b>배포</b><span>AI 캔버스 실제 웹 앱 발행</span></div>
     </div>
   </div>
@@ -931,11 +987,11 @@ html,body{overflow-x:clip}
         </button>
         <button type="button" class="toc-btn nav-tab" data-tab="s2">
           <span class="num">2</span>
-          <span class="ttext"><b>3차시 한눈에 보기</b><small>데이터셋 · 배포 앱 모음</small></span>
+          <span class="ttext"><b>5차시 한눈에 보기</b><small>데이터셋 · 배포 앱 모음</small></span>
         </button>
         <button type="button" class="toc-btn nav-tab" data-tab="s3">
           <span class="num">3</span>
-          <span class="ttext"><b>1교시 이론·전처리 총정리</b><small>1~3차시 1·2단계 체계화</small></span>
+          <span class="ttext"><b>1교시 이론·전처리 총정리</b><small>1~5차시 1·2단계 체계화</small></span>
         </button>
       </div>
     </div>
@@ -955,7 +1011,15 @@ html,body{overflow-x:clip}
           <span class="num">03</span>
           <span class="ttext"><b>타이타닉 승선권 시뮬레이터</b><small>이진 분류 · 실제 전처리</small></span>
         </button>
-      </nav>
+        <button type="button" class="toc-btn lbtn" data-lesson="4">
+          <span class="num">04</span>
+          <span class="ttext"><b>AI 유튜버 조회수 시뮬레이터</b><small>회귀 · 그래디언트 부스팅</small></span>
+        </button>
+        <button type="button" class="toc-btn lbtn" data-lesson="5">
+          <span class="num">05</span>
+          <span class="ttext"><b>AI 스마트폰 자가진단</b><small>회귀 · 디지털 밸런스</small></span>
+        </button>
+        </nav>
     </div>
 
     <div class="toc-grp">
@@ -963,7 +1027,7 @@ html,body{overflow-x:clip}
       <div class="toc-list">
         <a class="toc-link report-cta" href="red-report.html">
           <span class="num">📝</span>
-          <span class="ttext"><b>AI 탐구 보고서</b><small>A4 앞·뒷면 인쇄 양식 (1~3차시 전체) ↗</small></span>
+          <span class="ttext"><b>AI 탐구 보고서</b><small>A4 앞·뒷면 인쇄 양식 (1~5차시 전체) ↗</small></span>
         </a>
       </div>
     </div>
@@ -976,13 +1040,13 @@ html,body{overflow-x:clip}
     <h2>수업 구성</h2>
     <dl class="info">
       <div class="ir"><dt>대상</dt><dd>초등학교 5~6학년</dd></div>
-      <div class="ir"><dt>구성</dt><dd>3차시 × 3교시, 교시당 40분 안팎 (차시당 총 120분)</dd></div>
+      <div class="ir"><dt>구성</dt><dd>5차시 × 3교시, 교시당 40분 안팎 (차시당 총 120분)</dd></div>
       <div class="ir"><dt>핵심 구조</dt><dd><b>데이터 전처리·분할·머신러닝 파이프라인(AI Canvas 7노드)</b> + <b>프론트엔드 웹 앱(HTML 샌드박스 · 바이브코딩)</b>을 직접 연결해 실제 예측 결과를 확인·배포</dd></div>
       <div class="ir"><dt>결과물</dt><dd>차시별 AI 캔버스 ML 모델이 실제로 작동하는 배포 웹 앱 1개 + 인쿼리 탐구보고서 1편</dd></div>
     </dl>
     <blockquote class="key">
       <b>데이터 전처리와 학습을 거친 진짜 ML 모델을 내가 만든 웹 앱에 직접 연결해 배포해요</b>
-      <p>1차시(<b>다중 분류 · K-POP 아이돌 포지션 테스트</b>), 2차시(<b>회귀 · 아이스크림 가게 매출 예측</b>), 3차시(<b>이진 분류 · 타이타닉 승선권 &amp; 탈출 시뮬레이터</b>)에서 직접 학습시킨 머신러닝 모델을 샌드박스 웹 앱에 연동해 실제 서비스로 발행하고 개선해요.</p>
+      <p>1차시(<b>다중 분류 · K-POP 아이돌 포지션 테스트</b>), 2차시(<b>랜덤 포레스트 회귀 · 아이스크림 가게 매출 예측</b>), 3차시(<b>이진 분류 · 타이타닉 승선권 &amp; 탈출 시뮬레이터</b>), 4차시(<b>그래디언트 부스팅 회귀 · AI 유튜버 조회수 시뮬레이터</b>), 5차시(<b>그래디언트 부스팅 회귀 · AI 스마트폰 자가진단</b>)에서 직접 학습시킨 머신러닝 모델을 샌드박스 웹 앱에 연동해 실제 서비스로 발행하고 개선해요.</p>
     </blockquote>
 
     <h3>한 차시 3교시 공통 흐름 (레드 단계 확정 구성)</h3>
@@ -1024,10 +1088,10 @@ html,body{overflow-x:clip}
     </ol>
   </section>
 
-  <!-- 2. 3차시 한눈에 보기 -->
+  <!-- 2. 5차시 한눈에 보기 -->
   <section id="s2" class="main-panel">
     <div class="sec-no">2</div>
-    <h2>레드 단계 3차시 한눈에 보기</h2>
+    <h2>레드 단계 5차시 한눈에 보기</h2>
     <p>각 차시 행을 누르면 해당 차시 수업 화면으로 바로 이동해요. 모든 차시에서 <b>전처리 + ML 모델 학습 + 바이브코딩 웹 앱 연동·배포</b>를 완성해요.</p>
     <div class="scroll">
       <table class="grid">
@@ -1044,7 +1108,13 @@ html,body{overflow-x:clip}
           <tr class="avail" data-row-lesson="3" onclick="openLesson(3)">
             <td class="cn">3</td><td>테이블 이진 분류 · 타이타닉 승객 (891명)</td><td><b>1912년 타이타닉 승선권 &amp; 탈출 시뮬레이터</b> <span class="lesson-status-pill">교안</span><a href="https://application.ai-canvas.io/application/NmIxN2ExNDU3ODNjZGZhZjkzMmEwYmE2L25vZGUtcHVibGlzaC1pODR3bnY4bWp1cWx5cnhtaDZqYTli" target="_blank" rel="noopener" class="live-mini-pill" onclick="event.stopPropagation()">🚀 배포 앱 ↗</a></td><td>객실 등급·성별·나이·요금 중 구명보트 탑승 확률에 가장 큰 영향을 준 요인은?</td>
           </tr>
-        </tbody>
+                  <tr class="avail" data-row-lesson="4" onclick="openLesson(4)">
+            <td class="cn">4</td><td>테이블 회귀 · 유튜브 조회수 예측 (500편 · 그래디언트 부스팅)</td><td><b>내 영상은 떡상할까? AI 유튜버 시뮬레이터</b> <span class="lesson-status-pill">교안</span><a href="https://application.ai-canvas.io/application/NmIxOGQ0NjE0YTUyNmM0YzdmZTkwMmE5L25vZGUtcHVibGlzaC1kZGtxa2RlYWwxdnlpMDA4YWVkcHFp" target="_blank" rel="noopener" class="live-mini-pill" onclick="event.stopPropagation()">🚀 배포 앱 ↗</a></td><td>어떤 조건을 바꿔야 그래디언트 부스팅 모델의 예상 조회수가 가장 크게 오를까?</td>
+          </tr>
+          <tr class="avail" data-row-lesson="5" onclick="openLesson(5)">
+            <td class="cn">5</td><td>테이블 회귀 · 스마트폰 중독 예측 (3,000명 · 그래디언트 부스팅)</td><td><b>AI 스마트폰 자가진단 &amp; 디지털 밸런스 시뮬레이터</b> <span class="lesson-status-pill">교안</span><a href="https://application.ai-canvas.io/application/NmIyMjQxNDkxMmE1Y2RiOTE4ZDI0MDE2L25vZGUtcHVibGlzaC0xYjhyMHBqemxjOXo1cWRyOW1tdDVn" target="_blank" rel="noopener" class="live-mini-pill" onclick="event.stopPropagation()">🚀 배포 앱 ↗</a></td><td>하루 사용 시간·SNS·게임·수면 시간 중 과의존 지수를 가장 크게 바꾸는 습관은?</td>
+          </tr>
+          </tbody>
       </table>
     </div>
   </section>
@@ -1052,13 +1122,13 @@ html,body{overflow-x:clip}
   <!-- 3. 1교시 이론·전처리 총정리 -->
   <section id="s3" class="main-panel">
     <div class="sec-no">3</div>
-    <h2>1~3차시 1교시(1·2단계) 이론·전처리 체계 총정리</h2>
-    <p>1~3차시의 1교시 <b>1단계(이론·데이터 탐구, 10분)</b>와 <b>2단계(전처리 핵심·노드 설명, 12분)</b>가 어떤 흐름으로 심화되는지 한눈에 정리한 교사·학생 공통 가이드예요. 표의 차시 행이나 카드의 <b>열기</b> 버튼을 누르면 해당 차시 수업으로 바로 이동해요.</p>
+    <h2>1~5차시 1교시(1·2단계) 이론·전처리 체계 총정리</h2>
+    <p>전체 5차시의 1교시 <b>1단계(이론·데이터 탐구, 10분)</b>와 <b>2단계(전처리 핵심·노드 설명, 12분)</b>가 어떤 흐름으로 심화되는지 한눈에 정리한 교사·학생 공통 가이드예요. 표의 차시 행이나 카드의 <b>열기</b> 버튼을 누르면 해당 차시 수업으로 바로 이동해요.</p>
 
     <div class="ml3-wrap" style="margin-bottom:16px">
       <div class="ml3-head">
         <b>🧠 전 차시 통일 · 레드 단계 핵심 ML 모델 3가지</b>
-        <span class="ml3-type">문제 유형: 다중 분류(1) · 회귀(2) · 이진 분류(3)</span>
+        <span class="ml3-type">문제 유형: 다중 분류(1) · 이진 분류(3) · 회귀(2·4·5)</span>
       </div>
       <div class="ml3-grid">
         <div class="ml3-card active" style="border-width:2px;box-shadow:none">
@@ -1071,29 +1141,29 @@ html,body{overflow-x:clip}
           <div class="ml3-top"><span class="ml3-name">🔥 그래디언트 부스팅</span></div>
           <span class="ml3-role">정밀 회귀</span>
           <p class="ml3-desc">앞선 나무의 오차를 다음 나무가 <b>오답 노트처럼 이어달리기하며 보완</b>하는 정밀 회귀 모델</p>
-          <div class="ml3-lessons">심화 차시 확장 모델</div>
+          <div class="ml3-lessons">사용 차시: 4·5차시</div>
         </div>
         <div class="ml3-card active" style="border-width:2px;box-shadow:none">
           <div class="ml3-top"><span class="ml3-name">📈 로지스틱 회귀</span></div>
           <span class="ml3-role">확률 기반 이진 분류</span>
           <p class="ml3-desc">특징별 <b>+/- 가중치 합</b>을 <b>S자 곡선(시그모이드)</b>으로 0~100% 확률 변환해 0/1로 분류</p>
-          <div class="ml3-lessons">심화 차시 확장 모델</div>
+          <div class="ml3-lessons">사용 차시: 7차시</div>
         </div>
       </div>
     </div>
 
     <div class="s3-flow-grid">
       <div class="s3-flow-card">
-        <b>① ML 문제 유형 확장 흐름 (1~3차시)</b>
-        <p>다중 분류 · 랜덤 포레스트(1차시) ➔ 회귀 · 랜덤 포레스트(2차시) ➔ 이진 분류 · 랜덤 포레스트(3차시) 순서로 머신러닝의 3대 기본 문제 유형을 모두 경험해요.</p>
+        <b>① ML 모델 스펙트럼 확장 흐름</b>
+        <p>다중 분류 · 랜덤 포레스트(1차시) ➔ 회귀 · 랜덤 포레스트(2차시) ➔ 이진 분류 · 랜덤 포레스트(3차시) ➔ 회귀 · 그래디언트 부스팅(4·5차시)</p>
       </div>
       <div class="s3-flow-card prep">
-        <b>② 데이터 전처리 사고력의 심화 흐름 (1~3차시)</b>
-        <p>결측치·이상치 기초 개념 이해(1차시) ➔ 회귀 모델이 빈칸·튀는 숫자에 민감한 이유 이해(2차시) ➔ <b>실제 결측치(Age 177개)·이상치(Fare $512) 처리 및 식별자 4열 제외</b> 실전 적용(3차시)</p>
+        <b>② 데이터 전처리 사고력의 심화 흐름</b>
+        <p>결측치·이상치 개념 이해(1·2차시) ➔ 실제 결측치·이상치 처리 및 식별자 제외(3차시) ➔ 떡상 데이터 보존 판단(4차시) ➔ 개인정보 식별 열(ID·Name·Location) 윤리 제외(5차시)</p>
       </div>
     </div>
 
-    <h3>1~3차시 1교시(1·2단계) 한눈에 비교</h3>
+    <h3>1~5차시 1교시(1·2단계) 한눈에 비교</h3>
     <div class="scroll">
       <table class="grid">
         <thead>
@@ -1121,7 +1191,21 @@ html,body{overflow-x:clip}
             <td><b>실제 결측치</b>(Age 177·Embarked 2) &amp; <b>실제 이상치</b>(Fare <code>$512</code>), 식별자 4열 제외</td>
             <td><b>7노드</b><br>데이터 → 결측치 → 이상치 → 분할 → 랜덤 포레스트 → 학습 → 일괄 예측</td>
           </tr>
-        </tbody>
+          <tr class="avail" onclick="openLesson(4)">
+            <td class="cn">4</td>
+            <td><b>AI 유튜버 조회수 시뮬레이터</b><br><span class="muted" style="font-size:14px">youtube_data_final.xlsx (500편)</span></td>
+            <td><b>그래디언트 부스팅 회귀</b><br>(랜덤 포레스트 동시 투표 vs 오답 노트 이어달리기)</td>
+            <td><code>유튜버ID</code> 제외 + <b>이상치 제거의 함정</b> (떡상 영상 20편 포함 53편 삭제 주의)</td>
+            <td><b>7노드 (이상치 선택)</b><br>데이터 → 결측치 → 이상치(선택) → 분할 → 그래디언트 부스팅 → 학습 → 일괄 예측</td>
+          </tr>
+          <tr class="avail" onclick="openLesson(5)">
+            <td class="cn">5</td>
+            <td><b>AI 스마트폰 자가진단</b><br><span class="muted" style="font-size:14px">스마트폰 중독 예측.xlsx (3,000명)</span></td>
+            <td>중독 예측이 <b>회귀</b>인 이유<br>(<code>Addiction_Level</code> 1.0~10.0 연속 소수)</td>
+            <td><b>개인정보 식별 열(<code>ID·Name·Location</code>) 제외</b> 윤리 원칙 + 결측치 0개 점검</td>
+            <td><b>7노드</b><br>데이터 → 결측치 → 이상치 → 분할 → 그래디언트 부스팅 → 학습 → 일괄 예측</td>
+          </tr>
+          </tbody>
       </table>
     </div>
 
@@ -1198,7 +1282,56 @@ html,body{overflow-x:clip}
           </ul>
         </div>
       </article>
-    </div>
+
+      <article class="s3-card">
+        <div class="s3-card-head">
+          <div>
+            <b>4차시 · 내 영상은 떡상할까? AI 유튜버 조회수 시뮬레이터</b>
+            <div class="s3-card-tags"><span class="s3-pill ml">회귀 · 그래디언트 부스팅</span><span class="s3-pill">7노드 (이상치 선택)</span></div>
+          </div>
+          <button type="button" class="s3-go-btn" onclick="openLesson(4)">4차시 열기 ➔</button>
+        </div>
+        <div class="s3-step">
+          <b>1단계 · ML 모델 진화 &amp; 유튜브 데이터 탐구 (10분)</b>
+          <ul>
+            <li><b>랜덤 포레스트</b>(동시 투표) vs <b>그래디언트 부스팅 회귀</b>(앞선 나무의 오차를 보완하는 오답 노트 이어달리기) 비교</li>
+            <li>500편 통계(<code>평균 67,201회</code>, <code>최고 395,538회</code>, <code>제목 15~25자 황금구간 1.56배</code>) 확인</li>
+          </ul>
+        </div>
+        <div class="s3-step st2">
+          <b>2단계 · 전처리 비밀(떡상 보존) &amp; 7노드 설명 (12분)</b>
+          <ul>
+            <li><code>유튜버ID</code>를 학습에서 제외해 새 조건을 자유롭게 실험할 수 있게 설계</li>
+            <li><b>이상치 제거의 함정</b>: 기계적 IQR 적용 시 떡상 영상 20편 포함 53편이 삭제되므로 보존(500편) vs 제거(447편) 판단</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="s3-card">
+        <div class="s3-card-head">
+          <div>
+            <b>5차시 · AI 스마트폰 자가진단 &amp; 디지털 밸런스 시뮬레이터</b>
+            <div class="s3-card-tags"><span class="s3-pill ml">회귀 · 그래디언트 부스팅</span><span class="s3-pill">7노드</span></div>
+          </div>
+          <button type="button" class="s3-go-btn" onclick="openLesson(5)">5차시 열기 ➔</button>
+        </div>
+        <div class="s3-step">
+          <b>1단계 · ML 복습 &amp; 스마트폰 데이터 탐구 (10분)</b>
+          <ul>
+            <li>제목은 '중독 예측'이지만 타겟 <code>Addiction_Level</code>이 <code>1.0~10.0</code> 연속 소수점 숫자이므로 <b>회귀</b> 모델을 선택</li>
+            <li>3,000명 통계(<code>평균 8.88점</code>, <code>최고 상관 변수: 하루 사용시간 r=0.60</code>) 탐구</li>
+          </ul>
+        </div>
+        <div class="s3-step st2">
+          <b>2단계 · 개인정보 열 제외 윤리 &amp; 7노드 설명 (12분)</b>
+          <ul>
+            <li><b>데이터 윤리 전처리</b>: 이름(<code>Name</code>)·도시(<code>Location</code>)·번호(<code>ID</code>)로 위험도를 예측하지 않도록 3열 제외</li>
+            <li>결측치(0개) 및 극단값(약 38명) 점검 후 <code>Addiction_Level</code> 학습하는 7노드 구성</li>
+          </ul>
+        </div>
+      </article>
+
+      </div>
   </section>
 
   <!-- 3. 차시별 수업 -->
@@ -1352,7 +1485,7 @@ html,body{overflow-x:clip}
               <span class="ml3-role">정밀 회귀</span>
               <p class="ml3-desc">앞선 나무가 틀린 오차를 다음 나무가 <b>'오답 노트'처럼 이어달리기하며 보완</b>해 복잡한 숫자 패턴을 정밀하게 예측해요.</p>
               
-              <div class="ml3-lessons">심화 차시 확장 모델</div>
+              <div class="ml3-lessons">사용 차시: 4·5차시</div>
             </div>
             <div class="ml3-card">
               <div class="ml3-top">
@@ -1362,7 +1495,7 @@ html,body{overflow-x:clip}
               <span class="ml3-role">확률 기반 이진 분류</span>
               <p class="ml3-desc">각 특징에 <b>+/- 가중치 점수</b>를 곱해 더한 뒤 <b>S자 곡선(시그모이드)</b>으로 0~100% 확률을 구해 두 가지(0/1)로 나눠요.</p>
               
-              <div class="ml3-lessons">심화 차시 확장 모델</div>
+              <div class="ml3-lessons">사용 차시: 7차시</div>
             </div>
             </div>
           </div>
@@ -1989,7 +2122,7 @@ html,body{overflow-x:clip}
               <span class="ml3-role">정밀 회귀</span>
               <p class="ml3-desc">앞선 나무가 틀린 오차를 다음 나무가 <b>'오답 노트'처럼 이어달리기하며 보완</b>해 복잡한 숫자 패턴을 정밀하게 예측해요.</p>
               
-              <div class="ml3-lessons">심화 차시 확장 모델</div>
+              <div class="ml3-lessons">사용 차시: 4·5차시</div>
             </div>
             <div class="ml3-card">
               <div class="ml3-top">
@@ -1999,7 +2132,7 @@ html,body{overflow-x:clip}
               <span class="ml3-role">확률 기반 이진 분류</span>
               <p class="ml3-desc">각 특징에 <b>+/- 가중치 점수</b>를 곱해 더한 뒤 <b>S자 곡선(시그모이드)</b>으로 0~100% 확률을 구해 두 가지(0/1)로 나눠요.</p>
               
-              <div class="ml3-lessons">심화 차시 확장 모델</div>
+              <div class="ml3-lessons">사용 차시: 7차시</div>
             </div>
             </div>
           </div>
@@ -2654,7 +2787,7 @@ html,body{overflow-x:clip}
               <span class="ml3-role">정밀 회귀</span>
               <p class="ml3-desc">앞선 나무가 틀린 오차를 다음 나무가 <b>'오답 노트'처럼 이어달리기하며 보완</b>해 복잡한 숫자 패턴을 정밀하게 예측해요.</p>
               
-              <div class="ml3-lessons">심화 차시 확장 모델</div>
+              <div class="ml3-lessons">사용 차시: 4·5차시</div>
             </div>
             <div class="ml3-card">
               <div class="ml3-top">
@@ -2664,7 +2797,7 @@ html,body{overflow-x:clip}
               <span class="ml3-role">확률 기반 이진 분류</span>
               <p class="ml3-desc">각 특징에 <b>+/- 가중치 점수</b>를 곱해 더한 뒤 <b>S자 곡선(시그모이드)</b>으로 0~100% 확률을 구해 두 가지(0/1)로 나눠요.</p>
               
-              <div class="ml3-lessons">심화 차시 확장 모델</div>
+              <div class="ml3-lessons">사용 차시: 7차시</div>
             </div>
             </div>
           </div>
@@ -3142,7 +3275,1394 @@ html,body{overflow-x:clip}
         </div>
       </div>
 
+      <!-- ==================== 4차시 PANEL ==================== -->
+      <div class="lesson-panel" id="lesson-panel-4" data-lesson="4">
+        <!-- Lesson Header -->
+        <div class="head">
+          <div>
+            <div class="tags">
+              <span class="tag">4차시</span>
+              <span class="tag mint">테이블 회귀(Regression) · 그래디언트 부스팅 회귀</span>
+              <span class="tag">youtube_data_final.xlsx (500편 · 떡상 영상 포함)</span>
+            </div>
+            <h2>내 영상은 떡상할까? AI 유튜버 조회수 시뮬레이터</h2>
+            <p class="intro">유튜브 영상 500편의 실제 기록(<code>youtube_data_final.xlsx</code>)을 <b>그래디언트 부스팅 회귀(Gradient Boosting)</b> 모델로 학습시켜, 구독자 수·카테고리·영상 길이·제목 글자 수·요일·업로드 시간·초기 좋아요·댓글을 입력하면 <b>예상 조회수</b>를 예측하는 AI 유튜버 스튜디오 웹 앱을 만들어 배포해요.</p>
+          </div>
+          <span class="period-count">3교시 · 120분</span>
+        </div>
+
+        <!-- 학습 흐름 아키텍처 -->
+        <div class="arch-box">
+          <div class="arch-title">🔌 오늘 만들 AI 유튜버 웹 앱의 학습 흐름 (1교시 전처리·그래디언트 부스팅 학습 ➔ 2교시 샌드박스 앱 제작 ➔ 3교시 배포·수정·개선)</div>
+          <div class="arch-flow">
+            <div class="arch-node ml">
+              <b>① 노드 설명 &amp; 노드 놓기 (1교시)</b>
+              <small>데이터 → 결측치 채우기 → 이상치 점검 → 데이터 분할<br>→ 그래디언트 부스팅 회귀 → 모델 학습 → 일괄 예측</small>
+            </div>
+            <div class="arch-arrow">➔</div>
+            <div class="arch-node">
+              <b>② 샌드박스 앱 제작 (2교시)</b>
+              <small>8개 영상 조건 입력 스튜디오 앱을 만들고<br><code>샌드박스 → 일괄 예측</code> 연결</small>
+            </div>
+            <div class="arch-arrow">➔</div>
+            <div class="arch-node out">
+              <b>③ 배포 후 확인·수정·개선 (3교시)</b>
+              <small><code>scored_조회수</code> 예측값 확인 후<br>황금구간 실험·개선 &amp; 탐구보고서 완성</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- 핵심 질문 + 예시 앱 토글 -->
+        <div class="question-wrap">
+          <div class="question">
+            <small>💡 오늘의 탐구 질문</small>
+            <p>어떤 조건을 바꿔야 그래디언트 부스팅 AI의 예상 조회수가 가장 크게 오를까? 2차시 랜덤 포레스트와 다른 '오답 노트 복습 모델'로 떡상 영상의 비밀을 찾아보자!</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <a href="https://application.ai-canvas.io/application/NmIxOGQ0NjE0YTUyNmM0YzdmZTkwMmE5L25vZGUtcHVibGlzaC1kZGtxa2RlYWwxdnlpMDA4YWVkcHFp" target="_blank" rel="noopener" class="btn-live">🚀 최종 배포 예시 앱 열기 ↗</a>
+            <button type="button" class="btn-demo-toggle active" id="l4_demoToggleBtn" aria-expanded="true">
+              <span>📺</span><b>예시 앱 닫기</b><i class="demo-arrow">▼</i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 예시 앱 컨테이너 (실제 500편 youtube_data_final.xlsx로 학습된 60-Tree Gradient Boosting 내장!) -->
+        <div id="l4_demoAppBox" class="demo-app-container">
+          <div class="demo-app-header">
+            <b>🎬 4차시 예시 앱 · AI 유튜버 조회수 시뮬레이터 (60-Tree 그래디언트 부스팅 회귀 내장 미리보기)</b>
+            <button type="button" class="demo-close-btn" id="l4_demoCloseBtn" aria-label="닫기">✕</button>
+          </div>
+          <div class="demo-yt-card">
+            <h3>📺 내 영상은 떡상할까? AI 유튜버 조회수 시뮬레이터</h3>
+            <p style="margin:0;font-size:14.5px;opacity:.92">아래 8가지 영상 조건을 입력하면, <b>실제 500편 유튜브 데이터로 학습한 그래디언트 부스팅 회귀 모델(설명력 R² 79.7%)</b>이 예상 조회수와 떡상 등급을 실시간으로 계산해 줘요!</p>
+
+            <div class="demo-yt-grid">
+              <div class="demo-field">
+                <label>1. 구독자수 (명)</label>
+                <input type="number" id="l4_d_sub" min="100" max="5000000" step="1000" value="1150000">
+                <small id="l4_h_sub">약 115.0만 명</small>
+              </div>
+              <div class="demo-field">
+                <label>2. 카테고리</label>
+                <select id="l4_d_cat">
+                  <option value="게임" selected>🎮 게임 (157편)</option>
+                  <option value="음악">🎵 음악 (159편 · 최고 평균)</option>
+                  <option value="공부">📚 공부 (86편)</option>
+                  <option value="일상">☕ 일상 (76편)</option>
+                  <option value="테크">💻 테크 (22편)</option>
+                </select>
+                <small>데이터셋 한글 정확 일치</small>
+              </div>
+              <div class="demo-field">
+                <label>3. 영상길이_초</label>
+                <input type="number" id="l4_d_len" min="30" max="3600" step="10" value="1450">
+                <small id="l4_h_len">24분 10초</small>
+              </div>
+              <div class="demo-field">
+                <label>4. 제목글자수 (자)</label>
+                <input type="number" id="l4_d_title" min="1" max="60" step="1" value="20">
+                <small id="l4_h_title" style="color:#b45309;font-weight:800">✨ 15~25자 황금구간!</small>
+              </div>
+              <div class="demo-field">
+                <label>5. 요일</label>
+                <select id="l4_d_day">
+                  <option value="월요일">월요일</option>
+                  <option value="화요일">화요일</option>
+                  <option value="수요일" selected>수요일</option>
+                  <option value="목요일">목요일</option>
+                  <option value="금요일">금요일</option>
+                  <option value="토요일">토요일</option>
+                  <option value="일요일">일요일</option>
+                </select>
+                <small>업로드 요일 선택</small>
+              </div>
+              <div class="demo-field">
+                <label>6. 업로드시간 (0~23시)</label>
+                <input type="number" id="l4_d_hour" min="0" max="23" step="1" value="19">
+                <small id="l4_h_hour">오후 7시</small>
+              </div>
+              <div class="demo-field">
+                <label>7. 좋아요수 (개)</label>
+                <input type="number" id="l4_d_like" min="0" max="100000" step="50" value="4200">
+                <small>조회수 상관계수 0.86</small>
+              </div>
+              <div class="demo-field">
+                <label>8. 댓글수 (개)</label>
+                <input type="number" id="l4_d_comm" min="0" max="20000" step="10" value="450">
+                <small>조회수 상관계수 0.75</small>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;text-align:center;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+              <button type="button" class="btn copy-student" id="l4_demoRunBtn" style="background:#fde047;color:#18181b;border-color:#fde047">🚀 그래디언트 부스팅 조회수 예측</button>
+              <button type="button" class="btn" id="l4_demoPreViral" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">🚀 떡상 예감 음악</button>
+              <button type="button" class="btn" id="l4_demoPreGame" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">🎮 인기 게임 유튜버</button>
+              <button type="button" class="btn" id="l4_demoPreStudy" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">📚 공부 꿀팁 채널</button>
+              <button type="button" class="btn" id="l4_demoPreNewbie" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">🌱 초보 첫 영상</button>
+              <button type="button" class="btn" id="l4_demoRandBtn" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)">🎲 랜덤 조건</button>
+            </div>
+            <p id="l4_demoPresetNote" style="margin:8px 0 0;text-align:center;font-size:13px;color:#fef08a;font-weight:700">💡 프리셋 버튼을 누르면 위 입력 조건만 바뀌어요. 조건을 확인·수정한 뒤 노란색 [조회수 예측] 버튼을 눌러 실행해요!</p>
+
+            <div id="l4_demoMlPanel" class="demo-ml-panel">
+              <div class="demo-json">
+                <b>📤 웹 앱 → 그래디언트 부스팅 모델 전송 데이터 (JSON)</b>
+                <pre id="l4_d_json" style="margin:0;white-space:pre-wrap"></pre>
+              </div>
+              <div class="yt-studio-result">
+                <div class="yt-res-head">
+                  <span>📺 AI YOUTUBE STUDIO · GBM</span>
+                  <span id="l4_d_meta">🎮 게임 · 수요일 19시</span>
+                </div>
+                <div class="yt-res-badge" id="l4_d_grade">🔥 인기 급상승 영상</div>
+                <div class="yt-res-views" id="l4_d_views">117,282회</div>
+                <p id="l4_d_diff" style="margin:2px 0 0;font-size:14px;font-weight:900;color:#6ee7b7">전체 평균(67,201회)보다 +50,081회 (+74.5%)</p>
+                <div class="yt-meter-head">
+                  <span>조회수 구간 위치 (0 ~ 30만+)</span>
+                  <span class="mval" id="l4_d_barMeta">39.1% · 인기 급상승</span>
+                </div>
+                <div class="yt-meter-stage">
+                  <div class="yt-meter" id="l4_d_track" role="progressbar" aria-valuemin="0" aria-valuemax="300000" aria-valuenow="117282">
+                    <div class="yt-mask" id="l4_d_barMask" style="width:60.9%"></div>
+                    <i class="yt-tick" style="left:22.4%"></i>
+                    <i class="yt-tick" style="left:40.0%"></i>
+                    <i class="yt-tick" style="left:66.7%"></i>
+                  </div>
+                  <span class="yt-meter-pin" id="l4_d_barPin" style="left:39.1%"></span>
+                </div>
+                <div class="yt-scale">
+                  <span class="tk tk-start">0회</span>
+                  <span class="tk" style="left:22.4%">6.7만<small>평균</small></span>
+                  <span class="tk" style="left:40.0%">12만<small>실버</small></span>
+                  <span class="tk" style="left:66.7%">20만<small>떡상</small></span>
+                  <span class="tk tk-end">30만+</span>
+                </div>
+                <div class="yt-factor" id="l4_d_factor">🔎 AI 분석 포인트: 제목 15~25자 황금구간 적중 + 좋아요 반응 강세로 높은 조회수가 예측되었어요.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3교시 탭 -->
+        <div class="tabs" id="l4_periodTabs">
+          <button type="button" class="tab on" data-i="0">1교시 · AI Canvas 노드 학습<br>(그래디언트 부스팅 회귀 &amp; 7노드)</button>
+          <button type="button" class="tab" data-i="1">2교시 · 샌드박스 앱 제작<br>(AI 유튜버 스튜디오 &amp; 일괄 예측)</button>
+          <button type="button" class="tab" data-i="2">3교시 · 앱 배포 후 확인<br>수정·개선 &amp; 떡상 데이터 탐구보고서</button>
+        </div>
+
+        <!-- ==================== 1교시 PANE: 그래디언트 부스팅 회귀 + 전처리 주의점 + 7노드 배치 ==================== -->
+        <div class="pane on" data-i="0">
+          <div class="pmt ml-box">
+            <b>🧠 1교시 · 새로운 회귀 모델 '그래디언트 부스팅(Gradient Boosting)'과 떡상 데이터 전처리·7노드 배치 (40분)</b>
+            <p>1~3차시에서 배운 <b>랜덤 포레스트</b>에서 한 단계 업그레이드해요! 앞선 나무가 틀린 조회수 오차를 다음 나무가 <b>'오답 노트'처럼 집중 복습</b>하는 <b>그래디언트 부스팅 회귀</b>를 배우고, 유튜브 500편 데이터(<code>youtube_data_final.xlsx</code>)를 7개 노드로 학습시켜요.</p>
+          </div>
+
+          <div class="actions" style="margin:12px 0">
+            <a href="https://application.ai-canvas.io/application/NmIxOGQ0NjE0YTUyNmM0YzdmZTkwMmE5L25vZGUtcHVibGlzaC1kZGtxa2RlYWwxdnlpMDA4YWVkcHFp" target="_blank" rel="noopener" class="btn-live">📺 최종 배포 예시 앱 보기 ↗</a>
+          </div>
+
+          <!-- 1단계: 1~4차시 모델 진화 비교 + 유튜브 데이터 핵심 통계 -->
+          <div class="section">1단계 · 머신러닝 3대 모델(회귀) &amp; 유튜브 실제 데이터 탐구 (10분)</div>
+                    <div class="ml3-wrap">
+            <div class="ml3-head">
+              <b>🧠 레드 단계 핵심 ML 모델 3가지 비교</b>
+              <span class="ml3-type reg">문제 유형: 회귀 (연속된 조회수 예측)</span>
+            </div>
+            <div class="ml3-grid">
+            <div class="ml3-card">
+              <div class="ml3-top">
+                <span class="ml3-name">🌳 랜덤 포레스트</span>
+                
+              </div>
+              <span class="ml3-role">다중 분류 · 이진 분류 · 회귀</span>
+              <p class="ml3-desc">나무 여러 그루(심판단)가 각자 따로 판단한 뒤 <b>다수결 투표(분류)</b> 또는 <b>평균(회귀)</b>을 내는 '동시 투표 팀' 모델이에요.</p>
+              
+              <div class="ml3-lessons">사용 차시: 1·2·3차시</div>
+            </div>
+            <div class="ml3-card active">
+              <div class="ml3-top">
+                <span class="ml3-name">🔥 그래디언트 부스팅</span>
+                <span class="ml3-pick">⭐ 이번 차시 선택</span>
+              </div>
+              <span class="ml3-role">정밀 회귀</span>
+              <p class="ml3-desc">앞선 나무가 틀린 오차를 다음 나무가 <b>'오답 노트'처럼 이어달리기하며 보완</b>해 복잡한 숫자 패턴을 정밀하게 예측해요.</p>
+              <div class="ml3-why"><b>💡 이번 데이터에 적합한 이유:</b> 제목 15~25자 황금구간 같은 비선형 패턴과 조회수 오차를 오답 노트처럼 이어서 보완하며, 음수(-) 조회수 실수가 없어요.</div>
+              <div class="ml3-lessons">사용 차시: 4·5차시</div>
+            </div>
+            <div class="ml3-card">
+              <div class="ml3-top">
+                <span class="ml3-name">📈 로지스틱 회귀</span>
+                
+              </div>
+              <span class="ml3-role">확률 기반 이진 분류</span>
+              <p class="ml3-desc">각 특징에 <b>+/- 가중치 점수</b>를 곱해 더한 뒤 <b>S자 곡선(시그모이드)</b>으로 0~100% 확률을 구해 두 가지(0/1)로 나눠요.</p>
+              
+              <div class="ml3-lessons">사용 차시: 7차시</div>
+            </div>
+            </div>
+          </div>
+
+          <div class="stat-mini yt">
+            <div class="sbox"><b>500편</b><span>유튜브 학습 영상 수</span></div>
+            <div class="sbox"><b>67,201회</b><span>전체 평균 조회수</span></div>
+            <div class="sbox"><b>395,538회</b><span>최고 떡상 영상 조회수</span></div>
+            <div class="sbox"><b>15~25자</b><span>제목 황금구간 (1.56배!)</span></div>
+          </div>
+
+          <div class="gold-callout">
+            <b>🔥 랜덤 포레스트 vs 그래디언트 부스팅, 무엇이 다를까요?</b><br>
+            • <b>랜덤 포레스트(2차시):</b> 나무 심판들이 <b>각자 따로</b> 조회수를 맞힌 뒤 평균을 내는 <b>'동시 투표 팀'</b>이에요.<br>
+            • <b>그래디언트 부스팅(4차시):</b> 1번 나무가 먼저 예측하고, <b>틀린 오차(오답 노트)</b>를 2번 나무가 고치고, 또 남은 오차를 3번 나무가 고치며 <b>이어달리기</b>로 점점 정확해지는 모델이에요! (선형 회귀처럼 <b>마이너스 조회수</b>가 나오는 실수도 없어요!)
+          </div>
+
+          <div class="ml-theory-grid">
+            <div class="tstep">
+              <div class="tnum"><i>1</i>데이터</div>
+              <span class="tsub">재료 모으기</span>
+              <p>유튜브 영상 500편의 구독자·카테고리·길이·제목·요일·시간·좋아요·댓글·조회수를 불러와요.</p>
+              <div class="tmap">🔗 1. 데이터 업로드 (youtube_data_final)</div>
+            </div>
+            <div class="tstep">
+              <div class="tnum"><i>2</i>전처리</div>
+              <span class="tsub">빈칸 확인 &amp; 떡상 점검</span>
+              <p>결측치(0개)를 확인하고, <b>떡상 영상(21만~39.5만회)</b>을 이상치로 지울지 살릴지 판단해요.</p>
+              <div class="tmap">🔗 2. 결측치 채우기 · 3. 이상치 제거</div>
+            </div>
+            <div class="tstep">
+              <div class="tnum"><i>3</i>데이터 나누기</div>
+              <span class="tsub">공부용 vs 시험용</span>
+              <p>500편 기록을 공부용(훈련 80%)과 모의고사용(검증 20%)으로 나눠 진짜 예측력을 점검해요.</p>
+              <div class="tmap">🔗 4. 데이터 분할 (splitData)</div>
+            </div>
+            <div class="tstep">
+              <div class="tnum"><i>4</i>모델</div>
+              <span class="tsub">오답 노트 이어달리기</span>
+              <p>제목 15~25자 황금구간 같은 복잡한 곡선 패턴까지 잡는 <b>그래디언트 부스팅 회귀</b>를 골라요.</p>
+              <div class="tmap">🔗 5. 그래디언트 부스팅 (회귀)</div>
+            </div>
+            <div class="tstep">
+              <div class="tnum"><i>5</i>학습</div>
+              <span class="tsub">타겟 조회수 학습</span>
+              <p><code>유튜버ID</code>를 제외한 8개 입력 열로 타겟 열 <code>조회수</code>를 학습하고 모델을 고정해요.</p>
+              <div class="tmap">🔗 6. 모델 학습 (→ 7. 일괄 예측)</div>
+            </div>
+          </div>
+
+          <!-- 2단계: 유튜브 전처리 핵심 주의점 + 7노드 설명 -->
+          <div class="section">2단계 · 유튜브 데이터 전처리 비밀 &amp; 7개 노드 설명 (12분)</div>
+          <div class="prep-compare">
+            <div class="pcard">
+              <b>🩹 결측치(0개) &amp; 식별자 열 제외</b>
+              <p><code>youtube_data_final.xlsx</code>는 빈칸이 <b>0개</b>로 깨끗하지만, 실전 습관으로 <code>결측치 채우기</code>를 거쳐 확인해요.</p>
+              <div class="pex">💡 <code>유튜버ID</code>(User_01~20)는 특정 유튜버 이름표라서, 내가 새 유튜버 조건을 자유롭게 실험하려면 <b>학습 입력 열에서 제외</b>하는 것이 좋아요!</div>
+            </div>
+            <div class="pcard">
+              <b>🧹 이상치 제거의 함정 — "떡상 영상을 지워도 될까?"</b>
+              <p>전체 열에 <code>이상치 제거</code>를 기계적으로 걸면 조회수 21만~39.5만회 <b>떡상 영상 20편을 포함해 총 53편</b>이 잘려 나가, AI가 20만회 이상을 예측 못 하게 돼요!</p>
+              <div class="pex">💡 <b>교실 핵심 판단:</b> 이상치 제거를 <b>적용하지 않거나(500편 유지)</b>, 적용했을 때(447편)와 떡상 예측값이 어떻게 달라지는지 비교해 보세요!</div>
+            </div>
+          </div>
+
+          <div class="pipe-ascii">📄 1. 데이터 업로드 (youtube_data_final.xlsx · 500편 · 8개 입력 열 + 타겟 조회수)
+        ↓
+🩹 2. 결측치 채우기 (impute)           ← [전처리 ①] 빈칸(0개) 여부 자동 점검·채우기
+        ↓
+🧹 3. 이상치 제거 (cutOutlier · 선택)  ← [전처리 ②] 떡상 영상(최고 39.5만회) 보존 여부 판단!
+        ↓
+✂️ 4. 데이터 분할 (splitData)          ← 공부용(훈련 80% · 400편)과 시험용(검증 20% · 100편) 나누기
+        ↓
+🧠 5. 그래디언트 부스팅 회귀            ← "앞선 나무가 틀린 조회수 오차를 다음 나무가 오답 노트처럼 복습!"
+        ↓
+📚 6. 모델 학습 (trainModel)           ← 타겟 열: 조회수 (유튜버ID 제외 핵심 8개 열 학습)
+        ↓
+🎯 7. 일괄 예측 (batchPrediction)      ← 2교시에 만들 AI 유튜버 시뮬레이터 샌드박스 앱과 연결!</div>
+
+          <div class="node-cards">
+            <div class="ncard">
+              <div class="ntop"><span class="nico">📄</span><b>1. 데이터 업로드</b></div>
+              <span class="nrole">데이터 · 500편 기록</span>
+              <p><code>youtube_data_final.xlsx</code>(500편 영상 표)를 캔버스로 불러오는 데이터 노드예요.</p>
+            </div>
+            <div class="ncard prep">
+              <div class="ntop"><span class="nico">🩹</span><b>2. 결측치 채우기</b></div>
+              <span class="nrole">전처리 ① · 빈칸 점검</span>
+              <p>숫자·문자 열에 혹시 빠진 빈칸이 있는지 확인하고 안전하게 채워 줘요.</p>
+            </div>
+            <div class="ncard prep">
+              <div class="ntop"><span class="nico">🧹</span><b>3. 이상치 제거</b></div>
+              <span class="nrole">전처리 ② · 떡상 보존 주의</span>
+              <p>엉뚱한 입력 오류는 걸러내되, 소중한 <b>떡상 조회수</b>까지 잘려 나가지 않는지 행 수를 꼭 확인해요.</p>
+            </div>
+            <div class="ncard split">
+              <div class="ntop"><span class="nico">✂️</span><b>4. 데이터 분할</b></div>
+              <span class="nrole">분할 · 공부용/시험용</span>
+              <p>500편 영상 기록을 AI 공부용 <b>훈련(80%)</b>과 실력 평가용 <b>검증(20%)</b>으로 나눠 줘요.</p>
+            </div>
+            <div class="ncard">
+              <div class="ntop"><span class="nico">🧠</span><b>5. 그래디언트 부스팅 회귀</b></div>
+              <span class="nrole">모델 · 오답 노트 이어달리기</span>
+              <p>앞선 나무의 조회수 오차를 다음 나무가 집중 보완해 비선형 <b>제목 황금구간</b>까지 정밀하게 예측해요.</p>
+            </div>
+            <div class="ncard">
+              <div class="ntop"><span class="nico">📚</span><b>6. 모델 학습</b></div>
+              <span class="nrole">학습 · 타겟 조회수</span>
+              <p><code>유튜버ID</code>를 뺀 8개 열(<code>구독자수~댓글수</code>)로 타겟 열 <code>조회수</code>를 학습해 모델을 고정해요.</p>
+            </div>
+            <div class="ncard">
+              <div class="ntop"><span class="nico">🎯</span><b>7. 일괄 예측</b></div>
+              <span class="nrole">예측 · 2교시 조회수 계산</span>
+              <p>2교시 유튜버 스튜디오 앱의 입력을 받아 고정된 부스팅 모델로 <code>scored_조회수</code>를 돌려줘요.</p>
+            </div>
+          </div>
+
+          <!-- 3단계: 직접 노드 놓기 & 전처리·분할 기록 -->
+          <div class="section">3단계 · AI Canvas에 7개 노드 놓고 그래디언트 부스팅 모델 학습하기 (18분)</div>
+          <div class="act-card">
+            <h4><span>실습</span> 유튜브 전처리·데이터 분할 포함 7개 노드 배치 및 그래디언트 부스팅 학습 체크리스트</h4>
+            <ul class="checks">
+              <li><label><input type="checkbox"><span><b>① 1. 데이터 업로드:</b> AI Canvas 작업실에 <code>youtube_data_final.xlsx</code>를 올리고 500편 영상 표와 10개 열 이름을 확인했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>② 2. 결측치 채우기 연결:</b> <b>결측치 채우기</b> 노드를 연결해 빈칸(0개)이 없는지 점검했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>③ 3. 이상치 점검(선택):</b> <b>이상치 제거</b> 노드를 연결했을 때 떡상 영상이 지워져 행 수가 줄어드는지(예: 500편 → 447편) 확인하고, 우리 팀의 기준(떡상 보존 500편 vs 이상치 제거)을 정했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>④ 4. 데이터 분할 연결:</b> <b>데이터 분할</b>(<code>splitData</code>) 노드를 연결해 훈련(80%)과 검증(20%) 데이터로 나눴어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>⑤ 5. 그래디언트 부스팅 회귀 놓기:</b> 회귀 모델 목록에서 <b>그래디언트 부스팅(회귀)</b> 노드를 꺼냈어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>⑥ 6. 모델 학습 연결·실행:</b> <b>모델 학습</b> 노드에 훈련 데이터와 <b>그래디언트 부스팅 회귀</b>를 연결하고, 타겟 열은 <code>조회수</code>, 입력 열은 <code>유튜버ID</code>를 뺀 8개(<code>구독자수, 카테고리, 영상길이_초, 제목글자수, 요일, 업로드시간, 좋아요수, 댓글수</code>)로 설정해 학습을 완료했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>⑦ 7. 일괄 예측 준비하기:</b> <b>일괄 예측</b> 노드를 꺼내 위쪽 입력 포트에 <b>모델 학습</b>의 학습된 모델을 연결해 두었어요.</span></label></li>
+            </ul>
+          </div>
+
+          <div class="act-card">
+            <h4><span>기록 1</span> 유튜브 500편 전처리·데이터 분할 결과 기록하기</h4>
+            <p class="muted" style="font-size:15px;margin:2px 0 8px">유튜브 원본(<b>500편</b>)에서 전처리를 마친 뒤 남은 영상 수를 적어 보세요! (떡상 영상을 모두 살렸다면 <code>500</code>, 이상치 제거를 적용했다면 출력 행 수 예: <code>447</code>을 입력해요)</p>
+            <div class="pipe-rec-grid">
+              <div class="pipe-stat">
+                <small>📄 원본 유튜브 데이터</small>
+                <b>500편</b>
+                <small>타겟 열: <code>조회수</code></small>
+              </div>
+              <div class="pipe-stat">
+                <label for="l4_prepRows">🧹 전처리 후 남은 영상 수 (편)</label>
+                <input type="number" id="l4_prepRows" min="10" max="500" step="1" placeholder="예: 500 또는 447">
+                <small>떡상 영상 보존 시 500 입력</small>
+              </div>
+              <div class="pipe-stat">
+                <label for="l4_splitRatio">✂️ 데이터 분할 비율 (훈련:검증)</label>
+                <select id="l4_splitRatio">
+                  <option value="80" selected>80 : 20 (훈련 80% · 검증 20%)</option>
+                  <option value="70">70 : 30 (훈련 70% · 검증 30%)</option>
+                  <option value="75">75 : 25 (훈련 75% · 검증 25%)</option>
+                </select>
+              </div>
+            </div>
+            <div class="split-bar">
+              <div class="tr" id="l4_trBar" style="width:80%">훈련 80% (400편)</div>
+              <div class="va" id="l4_vaBar" style="width:20%">검증 20% (100편)</div>
+            </div>
+            <div style="margin-top:8px"><span class="acc-badge" id="l4_pipeBadge">전처리 후 남은 영상 수를 입력하면 제거된 편수와 분할 건수가 계산돼요!</span></div>
+          </div>
+
+          <details class="gd">
+            <summary>🗂 교사용 지도안 · 4차시 1교시: 그래디언트 부스팅 회귀 &amp; 유튜브 전처리·7노드 배치 (40분)</summary>
+            <p><b>학습 목표</b> ① <b>그래디언트 부스팅 회귀</b>가 앞선 나무의 오차를 보완하며 학습하는 원리를 2차시 랜덤 포레스트와 비교해 설명하고, ② <code>youtube_data_final.xlsx</code>(500편)에서 <b>떡상 영상 이상치 보존 여부</b>와 <code>유튜버ID</code> 제외를 판단해 7개 노드 파이프라인으로 <code>조회수</code>를 학습시킬 수 있다.</p>
+            <div class="gdt">
+              <table>
+                <tr><th>단계</th><th>시간</th><th>교사 활동</th><th>학생 활동</th><th>자료·유의점</th></tr>
+                <tr><td>도입</td><td>8분</td><td>상단 '최종 배포 예시 앱'(또는 내장 미리보기)을 시연하고, 프리셋으로 조건을 채운 뒤 제목 글자 수를 42자→20자로 바꿔 '조회수 예측' 버튼을 눌렀을 때 예측값이 뛰는 현상을 보여줍니다.</td><td>예시 앱에서 조건을 바꿔 보며 어떤 변수가 조회수에 큰 영향을 주는지 추측합니다.</td><td>제목 15~25자 황금구간 호기심 유발</td></tr>
+                <tr><td>전개1</td><td>12분</td><td><b>랜덤 포레스트(동시 투표)</b>와 <b>그래디언트 부스팅(오답 노트 이어달리기)</b>의 차이를 설명하고, 떡상 영상(39.5만회)을 이상치로 지우면 생기는 문제와 <code>유튜버ID</code> 제외 이유를 안내합니다.</td><td>비교 카드와 7개 노드 연결 구조를 보고 우리 팀의 전처리 기준을 결정합니다.</td><td>이상치 제거 시 떡상 20편 포함 53편 감소 안내</td></tr>
+                <tr><td>전개2</td><td>15분</td><td>AI Canvas 작업실에 7개 노드를 배치하고 <b>그래디언트 부스팅 회귀</b> + 타겟 <code>조회수</code>로 모델을 학습하게 순회 지도합니다.</td><td>7개 노드를 연결·실행해 모델을 완료시키고 전처리 후 남은 편수와 분할 건수를 기록합니다.</td><td>회귀 모델 노드(분류 X) 선택 여부 확인</td></tr>
+                <tr><td>정리</td><td>5분</td><td>모델 학습 완료(고정) 상태를 점검하고, 2교시에 <b>샌드박스</b> 유튜버 스튜디오 웹 앱 제작을 예고합니다.</td><td>완료된 7개 노드와 기록 1을 짝과 함께 점검합니다.</td><td>과정 평가(그래디언트 부스팅 학습 완료)</td></tr>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <!-- ==================== 2교시 PANE: 샌드박스 앱 제작 + 일괄 예측 명령어 가이드 ==================== -->
+        <div class="pane" data-i="1">
+          <div class="pmt">
+            <b>🎬 2교시 · 샌드박스 앱 제작 — AI 유튜버 스튜디오 웹 앱을 만들고 일괄 예측과 연결해요 (40분)</b>
+            <p>1교시에 학습시킨 그래디언트 부스팅 회귀 모델(<b>일괄 예측</b>) 옆에 <b>샌드박스</b> 노드를 놓고 연결선을 이어요. 그리고 <b>앱 개발 LLM에게 일괄 예측 명령어 4단계와 8개 한글 열 이름</b>을 정확히 알려줘 나만의 AI 유튜버 시뮬레이터를 완성해요!</p>
+          </div>
+
+          <!-- 1단계: 샌드박스 노드 배치 & 파이프 연결 -->
+          <div class="section">1단계 · <b>샌드박스</b> 노드 배치 &amp; 단방향 파이프 연결 (5분)</div>
+          <div class="act-card">
+            <h4><span>연결</span> 2교시 시작 전 <b>샌드박스</b> 노드 배치 &amp; 파이프 연결</h4>
+            <ul class="checks">
+              <li><label><input type="checkbox"><span><b>① 샌드박스 노드 꺼내기:</b> AI Canvas 작업실에 <b>샌드박스</b> 노드를 새로 배치했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>② 단방향 파이프 연결:</b> <b>샌드박스</b>의 출력 포트를 1교시에 놓은 <b>일괄 예측</b>의 데이터셋 입력 포트에 연결했어요. (돌아오는 선은 연결하지 않아요!)</span></label></li>
+            </ul>
+          </div>
+
+          <!-- 2단계: 앱 개발 LLM에게 일괄 예측 명령어 요청하는 법 -->
+          <div class="section">2단계 · 핵심! 앱 개발 LLM에게 일괄 예측 명령어 요청하는 법 (15분)</div>
+          <div class="llm-guide-box">
+            <h4><span class="badge-imp">가장 중요 &amp; 핵심</span> 앱 개발 LLM에게 유튜브 일괄 예측(batchPrediction) 연결을 알려주는 법</h4>
+            <div class="llm-why">
+              <b>💡 왜 8개 한글 열 이름과 카테고리·요일 글자를 100% 맞춰야 할까요?</b><br>
+              <code>youtube_data_final.xlsx</code>는 열 이름에 밑줄(<code>영상길이_초</code>)과 띄어쓰기 없음(<code>구독자수</code>, <code>제목글자수</code>, <code>업로드시간</code>, <code>좋아요수</code>, <code>댓글수</code>)이 섞여 있고, 카테고리는 <code>"게임"|"공부"|"음악"|"일상"|"테크"</code>, 요일은 <code>"월요일"~"일요일"</code>로 보내야 해요. 아래 <b>명령어 4단계</b>와 <b>전용 요청 블록</b>을 그대로 알려주면 오류 없이 한 번에 연결돼요!
+            </div>
+
+            <div class="scroll" style="margin:10px 0;border-color:#ddd6fe">
+              <table class="cmd-tbl">
+                <thead>
+                  <tr>
+                    <th style="width:90px">순서</th>
+                    <th style="width:230px">샌드박스 명령어 (함수)</th>
+                    <th>유튜브 스튜디오 비유 &amp; LLM에게 시킬 일</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>1단계</b><br>데이터 전송</td>
+                    <td><code>sendDataToOutput([payload])</code></td>
+                    <td><b>📤 영상 기획안 업로드:</b> 8개 입력 열(<code>구독자수, 카테고리, 영상길이_초, 제목글자수, 요일, 업로드시간, 좋아요수, 댓글수</code>)을 묶어 <code>샌드박스</code> 출력 포트로 보내요. (안정적 저장을 위해 전송 후 <code>750ms</code> 대기)</td>
+                  </tr>
+                  <tr>
+                    <td><b>2단계</b><br>노드 찾기</td>
+                    <td><code>getNodeIds({ name: 'batchPrediction' })</code></td>
+                    <td><b>🔎 알고리즘 판독기 찾기:</b> 캔버스에 놓인 <code>일괄 예측(batchPrediction)</code> 노드의 고유 ID를 자동으로 찾아내요.</td>
+                  </tr>
+                  <tr>
+                    <td><b>3단계</b><br>단독 예측</td>
+                    <td><code>runNodeAndWait({ nodeId })</code><br><code>getNodeStatus({ nodeId })</code></td>
+                    <td><b>🔒 고정 부스팅 모델 단독 실행:</b> 상류 전처리·학습 노드는 건드리지 않고(1교시 그래디언트 부스팅 고정 유지), 오직 <code>일괄 예측</code> 노드만 단독 실행해 즉시 조회수를 계산해요.</td>
+                  </tr>
+                  <tr>
+                    <td><b>4단계</b><br>결과 읽기</td>
+                    <td><code>getNodeOutputDataset({ nodeId })</code></td>
+                    <td><b>📺 예상 조회수 확인:</b> 결과 마지막 행에서 <code>scored_조회수</code> 숫자 값을 읽어 예상 조회수(예: 117,282회 · 약 11.7만회)와 평균 대비 증감, 떡상 등급을 표시해요.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="safety-pills">
+              <div class="spill">
+                <b>🛡️ 안전장치 ① 새로고침 자동 이어받기</b>
+                <code>sendDataToOutput</code> 호출 직전 <code>sessionStorage</code>와 <code>window.name</code>에 진행 상태(<code>SENT_DATA</code>)를 저장해, 화면이 새로고침되어도 2단계부터 자동 이어받게 요청해요.
+              </div>
+              <div class="spill">
+                <b>🔒 안전장치 ② 그래디언트 부스팅 모델 고정 &amp; 일괄 예측 단독 실행</b>
+                평상시 예측엔 상류 노드를 절대 건드리지 않고 <b><code>batchPrediction</code>만 단독 실행</b>해 모델을 고정해요. 실패 시에만 <code>trainModel</code>을 확인해 이미 <code>complete</code>면 재학습을 막고, <code>not start</code>일 때만 딱 1회 부팅해요.
+              </div>
+            </div>
+
+            <div class="snippet-card">
+              <div class="snippet-head">
+                <b>📌 LLM에게 따로 알려줄 때 쓰는 [유튜브 일괄 예측 연동 전용 요청 블록]</b>
+                <button type="button" class="btn-copy-snip" id="l4_btnCopyLlmSnippet">📋 일괄 예측 명령어 요청만 따로 복사</button>
+              </div>
+              <pre class="snippet-pre" id="l4_llmSnippetText">[AI Canvas 유튜브 조회수 일괄 예측(batchPrediction) 고정 모델 단독 실행 규칙 - 반드시 아래 순서대로 구현해 줘]
+1. 상단 빠른 실험 프리셋 버튼을 누를 때는 바로 예측하지 말고 입력 칸 값만 채워 주고, 오직 '조회수 예측하기' 버튼을 눌렀을 때만 예측을 실행해 줘. (불필요한 동시 실행 충돌 방지!)
+2. 예측 버튼을 누르면 8개 입력값을 데이터셋 열 이름과 100% 똑같은 객체({"구독자수": Number, "카테고리": "게임"|"공부"|"음악"|"일상"|"테크", "영상길이_초": Number, "제목글자수": Number, "요일": "월요일"~"일요일", "업로드시간": Number(0~23), "좋아요수": Number, "댓글수": Number})로 묶어 sendDataToOutput([payload])로 전송하고 750ms 기다려 줘. (만약 캔버스가 유튜버ID 포함 9열로 학습돼 batchPrediction이 실패하면 상류 모델은 재학습하지 말고 카테고리에 맞는 실제 학습 ID 예: 게임=User_05, 공부=User_11, 음악=User_18, 일상=User_10, 테크=User_03을 자동 채워 1회 단독 재시도해 줘.)
+3. sendDataToOutput 호출 직전에 sessionStorage와 window.name에 진행 상태(SENT_DATA)를 저장해서, 전송 직후 샌드박스 화면이 새로고침되더라도 페이지 로드 시 자동으로 2단계부터 이어서 실행되게 해줘.
+4. [핵심 · 학습 모델 고정(Fast-Path)] 평상시 예측에서는 상류 전처리·그래디언트 부스팅 학습 노드를 매번 점검하거나 재실행하지 마! 오직 일괄 예측(batchPrediction) 노드 ID만 찾아(성공한 ID는 경로별 localStorage에 캐시) runNodeAndWait({ nodeId, timeoutMs: 60000 })로 단독 실행해 줘.
+5. [예외 분기] batchPrediction 단독 실행이 실패했을 때만 getNodeStatus로 trainModel 상태를 1회 확인해 줘. trainModel이 이미 'complete'라면 모델을 절대 재학습시키지 말고(모델 고정 유지) 연결선·열 이름 오류만 안내하며, trainModel이 'not start'(최초 미학습 부팅)일 때만 trainModel을 딱 1회 실행해 고정한 뒤 batchPrediction을 재실행해 줘.
+6. 완료되면 getNodeOutputDataset({ nodeId, page: 1, limit: 5 })으로 결과를 받아 마지막 행에서 'scored_조회수'(또는 predicted_조회수) 숫자 값을 읽어 예상 조회수(천 단위 쉼표 및 만회 환산), 전체 평균(67,201회) 대비 증감, 떡상 등급을 유튜브 스튜디오 결과 카드에 표시해 줘.
+7. 화면 하단에 '1️⃣ 📤 전송 데이터(샌드박스)', '2️⃣ 📥 예측 결과(일괄 예측)' JSON과 '실행 노드 추적 로그(batchPrediction 단독 실행 확인)' 및 '유튜버ID 포함(9열 학습 호환)' 전환 스위치가 있는 교실용 디버깅 패널을 넣어줘.</pre>
+            </div>
+          </div>
+
+          <!-- 3단계: 전체 웹 앱 제작 요청문 -->
+          <div class="section">3단계 · 한 번에 만드는 AI 유튜버 시뮬레이터 웹 앱 요청문 복사 &amp; 실행 (20분)</div>
+          <p class="muted" style="font-size:16px">유튜브 크리에이터 스튜디오 테마 UI, 8개 입력 항목, 그리고 위 <b>일괄 예측 명령어 규칙</b>이 모두 합쳐진 완성 요청문이에요.</p>
+
+          <form class="prompt-form" data-form="req">
+            <section class="prompt-group">
+              <h4>1. 역할 · 유튜브 스튜디오 배경 · 화면 구성</h4>
+              <div class="prompt-rows">
+                <label class="prompt-row"><span>1</span><input type="text" value="너는 초등학교 5~6학년을 위한 '내 영상은 떡상할까? AI 유튜버 조회수 시뮬레이터' 웹 앱을 만들고, AI Canvas의 sandbox 노드와 batchPrediction(일괄 예측) 노드를 직접 연결해 주는 개발 도우미야."></label>
+                <label class="prompt-row"><span>2</span><input type="text" value="유튜브 크리에이터 스튜디오 느낌의 다크 레드·크림슨 헤더와 깔끔한 흰색 입력 카드, 어두운 스튜디오 모니터 결과 카드로 화면을 구성해 줘."></label>
+                <label class="prompt-row"><span>3</span><input type="text" value="상단에 '🚀 떡상 예감 음악', '🎮 인기 게임 유튜버', '📚 공부 꿀팁 채널', '🌱 초보 첫 영상', '🎲 랜덤 조건' 빠른 실험 프리셋 버튼을 넣되, 프리셋을 누르면 바로 예측하지 말고 입력 조건만 바뀌고 '조회수 예측하기' 버튼을 누를 때만 예측되게 해줘."></label>
+                <label class="prompt-row"><span>4</span><input type="text" value="결과 화면에는 그래디언트 부스팅 모델이 예측한 예상 조회수(쉼표+만회 표시), 500편 평균(67,201회) 대비 증감, 떡상 등급 배지(새싹·인기급상승·실버떡상·메가히트), 조회수 게이지 바를 보여줘."></label>
+              </div>
+              <div class="line-actions">
+                <button type="button" class="btn add-line">＋ 문장 추가</button>
+                <button type="button" class="btn remove-line">－ 마지막 문장 지우기</button>
+              </div>
+            </section>
+
+            <section class="prompt-group">
+              <h4>2. 8개 영상 입력 항목 (youtube_data_final.xlsx 열 이름과 100% 일치!)</h4>
+              <div class="prompt-rows">
+                <label class="prompt-row"><span>1</span><input type="text" value="입력 항목 1 '구독자수'(숫자, 기본 1150000, 옆에 '약 OOO.O만 명' 자동 변환)와 항목 2 '영상길이_초'(숫자, 기본 1450, 옆에 'O분 O초' 자동 변환)를 만들어줘."></label>
+                <label class="prompt-row"><span>2</span><input type="text" value="입력 항목 3 '카테고리'는 버튼 5개('게임', '음악', '공부', '일상', '테크')로 만들고, 데이터셋 한글 글자와 100% 일치시켜 줘."></label>
+                <label class="prompt-row"><span>3</span><input type="text" value="입력 항목 4 '제목글자수'(1~60자, 기본 20)는 15~25자 사이면 '✨ 황금구간 적중!' 배지가 자동으로 켜지게 해줘."></label>
+                <label class="prompt-row"><span>4</span><input type="text" value="입력 항목 5 '요일'('월요일'~'일요일' 버튼 7개)과 항목 6 '업로드시간'(0~23시 숫자 입력, 옆에 오전/오후 표시)을 만들어줘."></label>
+                <label class="prompt-row"><span>5</span><input type="text" value="입력 항목 7 '좋아요수'(기본 4200)와 항목 8 '댓글수'(기본 450)를 숫자 입력으로 만들고, '구독자 맞춤 반응 자동 채우기' 보조 버튼도 넣어줘."></label>
+              </div>
+              <div class="line-actions">
+                <button type="button" class="btn add-line">＋ 문장 추가</button>
+                <button type="button" class="btn remove-line">－ 마지막 문장 지우기</button>
+              </div>
+            </section>
+
+            <section class="prompt-group">
+              <h4>3. 일괄 예측(batchPrediction) 노드 직접 연결 명령어 &amp; 결과 출력</h4>
+              <div class="prompt-rows">
+                <label class="prompt-row"><span>1</span><input type="text" value="예측 버튼을 누르면 8개 영상 조건을 sendDataToOutput([payload])로 전송하고 750ms 기다린 뒤, 상류 전처리·학습 노드는 건드리지 말고(그래디언트 부스팅 모델 고정) 오직 batchPrediction 노드만 단독으로 runNodeAndWait로 실행해 줘."></label>
+                <label class="prompt-row"><span>2</span><input type="text" value="batchPrediction이 실패했을 때만 getNodeStatus로 trainModel을 확인해서, 이미 complete면 절대 재학습시키지 말고 열·연결 오류만 안내하며, not start(최초 미학습)일 때만 딱 1회 학습시켜 고정한 뒤 batchPrediction을 재실행해 줘."></label>
+                <label class="prompt-row"><span>3</span><input type="text" value="sendDataToOutput 실행 중 샌드박스 화면이 새로고침되어도 중단되지 않게 sessionStorage와 window.name에 진행 상태를 저장해 자동으로 2단계부터 이어받게 해줘."></label>
+                <label class="prompt-row"><span>4</span><input type="text" value="완료되면 getNodeOutputDataset으로 결과를 읽어 마지막 행의 'scored_조회수' 숫자 값을 유튜브 스튜디오 결과 카드에 표시해 줘."></label>
+                <label class="prompt-row"><span>5</span><input type="text" value="화면 아래에 '1️⃣ 📤 전송 데이터(샌드박스)', '2️⃣ 📥 예측 결과(일괄 예측)' JSON과 'batchPrediction 단독 실행 로그'·'유튜버ID 포함(9열 호환)' 체크박스를 볼 수 있는 교실용 디버깅 패널을 넣어줘."></label>
+                <label class="prompt-row"><span>6</span><input type="text" value="빈칸이 있거나 업로드시간이 0~23시 범위를 벗어나면 실행하지 말고 한글로 안내해 주고, 학생의 실제 유튜브 계정·이름·전화번호 같은 개인정보는 절대 묻거나 저장하지 마."></label>
+              </div>
+              <div class="line-actions">
+                <button type="button" class="btn add-line">＋ 문장 추가</button>
+                <button type="button" class="btn remove-line">－ 마지막 문장 지우기</button>
+              </div>
+            </section>
+
+            <div class="actions">
+              <button type="button" class="btn copy-student">📋 4차시 2교시 AI 유튜버 웹 앱 제작 요청문 복사</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <details class="gd">
+            <summary>🗂 교사용 지도안 · 4차시 2교시: AI 유튜버 샌드박스 앱 제작 &amp; 일괄 예측 LLM 요청 (40분)</summary>
+            <p><b>학습 목표</b> <b>샌드박스</b> 노드를 <b>일괄 예측</b>과 연결하고, 앱 개발 LLM에게 8개 한글 열 이름(<code>구독자수~댓글수</code>)과 일괄 예측 명령어 4단계(<code>scored_조회수</code>)를 정확히 지시해 AI 유튜버 시뮬레이터 웹 앱을 제작한다.</p>
+            <div class="gdt">
+              <table>
+                <tr><th>단계</th><th>시간</th><th>교사 활동</th><th>학생 활동</th><th>자료·유의점</th></tr>
+                <tr><td>도입</td><td>6분</td><td>1교시에 학습한 모델 옆에 <b>샌드박스</b> 노드를 놓고 <code>샌드박스 → 일괄 예측</code> 단방향 선을 연결하게 합니다.</td><td><b>샌드박스</b> 노드를 배치하고 연결선을 잇습니다.</td><td>돌아오는 선 연결 금지</td></tr>
+                <tr><td>전개1</td><td>12분</td><td>8개 열 이름(특히 <code>영상길이_초</code> 밑줄, 띄어쓰기 없음)과 일괄 예측 명령어 4단계 및 결과 열(<code>scored_조회수</code>)을 설명합니다.</td><td>2단계 표와 전용 요청 블록에서 전송 JSON 규격과 안전장치 2가지를 확인합니다.</td><td><code>유튜버ID</code> 제외/포함 여부 점검</td></tr>
+                <tr><td>전개2</td><td>15분</td><td>전체 웹 앱 제작 요청문(또는 전용 요청 블록)을 복사해 샌드박스 AI에게 입력하게 합니다.</td><td>AI 유튜버 시뮬레이터 앱을 생성하고 8개 입력 항목과 프리셋 버튼이 잘 뜨는지 확인합니다.</td><td>실제 유튜브 계정명 등 개인정보 비입력</td></tr>
+                <tr><td>정리</td><td>7분</td><td>앱 초안 화면을 순회 점검하고, 3교시에 배포 노드 3개로 출시한 뒤 확인·수정·개선할 것을 예고합니다.</td><td>제작한 시뮬레이터 앱을 저장하고 3교시 배포를 준비합니다.</td><td>2교시 결과물 저장</td></tr>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <!-- ==================== 3교시 PANE: 배포 노드 3개 + 확인·수정·개선 & 떡상 데이터 탐구보고서 ==================== -->
+        <div class="pane" data-i="2">
+          <div class="pmt">
+            <b>🚀 3교시 · 앱 배포 후 확인, 오류 수정 &amp; 앱 개선, 그리고 유튜브 떡상 데이터 탐구보고서 (40분)</b>
+            <p>2교시에 만든 AI 유튜버 시뮬레이터를 배포 노드 3개(<b>1. 샌드박스(페이지 노드에 넣기), 2. 애플리케이션, 3. 배포</b>)로 발행해요! 배포 후에는 제목 길이·좋아요·카테고리를 하나씩 바꿔 실험하며 <b>동작 확인 → 오류 수정 → 앱 개선 → 데이터 비밀 토론</b>까지 완성해요.</p>
+          </div>
+
+          <div class="actions" style="margin:12px 0">
+            <a href="https://application.ai-canvas.io/application/NmIxOGQ0NjE0YTUyNmM0YzdmZTkwMmE5L25vZGUtcHVibGlzaC1kZGtxa2RlYWwxdnlpMDA4YWVkcHFp" target="_blank" rel="noopener" class="btn-live">📺 최종 배포 예시 앱과 비교하기 ↗</a>
+          </div>
+
+          <!-- 1단계: 배포 노드 3개 설명 & 연결 -->
+          <div class="section">1단계 · 배포 노드 설명 듣기 &amp; AI 유튜버 앱 배포하기 (10분)</div>
+          <p class="muted" style="font-size:16px">1~3차시와 마찬가지로 아래 <b>3개 배포 노드</b>를 순서대로 연결해 내 AI 유튜버 시뮬레이터 웹 앱을 발행해요.</p>
+
+          <div class="pipe-ascii">📱 1. 샌드박스 (페이지 노드에 넣기) ──→ 🧩 2. 애플리케이션 ──→ 🚀 3. 배포 (AI 유튜버 앱 발행!)</div>
+
+          <div class="node-cards">
+            <div class="ncard">
+              <div class="ntop"><span class="nico">📱</span><b>1. 샌드박스 (페이지 노드에 넣기)</b></div>
+              <span class="nrole">화면 담기 담당</span>
+              <p>2교시에 만든 AI 유튜버 스튜디오 화면을 실제 웹 페이지로 보여주기 위해 <b>페이지</b> 노드 안에 넣어요.</p>
+            </div>
+            <div class="ncard">
+              <div class="ntop"><span class="nico">🧩</span><b>2. 애플리케이션</b></div>
+              <span class="nrole">앱 조립 담당</span>
+              <p>페이지 노드에 담긴 스튜디오 화면과 <b>그래디언트 부스팅 회귀</b> 예측 기능을 하나의 완성된 앱으로 묶어요.</p>
+            </div>
+            <div class="ncard">
+              <div class="ntop"><span class="nico">🚀</span><b>3. 배포</b></div>
+              <span class="nrole">세상 공개 담당</span>
+              <p>조립된 애플리케이션을 실제 웹 주소(URL)로 발행해 친구들과 떡상 시뮬레이션 대결을 할 수 있게 출시해요.</p>
+            </div>
+          </div>
+
+          <!-- 2단계: 배포된 앱 동작 확인 -->
+          <div class="section">2단계 · 배포된 유튜버 앱 동작 확인하기 — 디버깅 패널 관찰 (10분)</div>
+          <div class="act-card">
+            <h4><span>확인</span> 배포 후 실제 조회수 예측 테스트 &amp; 디버깅 패널 점검표</h4>
+            <ul class="checks">
+              <li><label><input type="checkbox"><span><b>① 배포 노드 3개 연결 &amp; 실행:</b> <b>샌드박스(페이지 노드에 넣기) → 애플리케이션 → 배포</b>를 연결해 발행하고, 프리셋으로 조건을 채운 뒤 <b>[조회수 예측하기]</b> 버튼을 눌러 테스트했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>② 📤 전송 데이터 확인:</b> 예측 버튼을 누른 뒤 디버깅 패널에서 8개 한글 열(<code>구독자수, 카테고리, 영상길이_초, 제목글자수, 요일, 업로드시간, 좋아요수, 댓글수</code>)이 정확히 전송된 것을 확인했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>③ 📥 예측 결과 확인:</b> <code>scored_조회수</code> 숫자 값이 천 단위 쉼표와 떡상 등급 배지로 정상 표시되고, 초보 유튜버를 넣어도 <b>마이너스 조회수가 나오지 않는 것</b>을 확인했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>④ 고칠 점 메모:</b> 초(sec) 단위 입력이 헷갈리거나, 빈칸·시간 범위(0~23시) 경고, 최근 기록 비교 등 개선할 점을 찾았어요.</span></label></li>
+            </ul>
+          </div>
+
+          <!-- 3단계: 오류 수정 요청 -->
+          <div class="section">3단계 · 앱 확인 후 발견한 오류 수정하기 (8분)</div>
+          <div class="pmt">
+            <b>🪲 테스트 중 발견한 오류를 [기대와 실제 → 재현 → 수정 요청 → 확인] 양식으로 고쳐요</b>
+            <p>영상 길이가 초 단위로만 보여 감이 안 오거나, 업로드 시간에 25시를 넣어도 경고가 안 뜨거나, 모바일 화면에서 버튼이 깨지는 문제를 아래 요청문으로 고쳐요.</p>
+          </div>
+
+          <form class="prompt-form" data-form="debug">
+            <section class="prompt-group">
+              <h4>기대와 실제 &amp; 문제 재현</h4>
+              <div class="prompt-rows">
+                <label class="prompt-row"><span>1</span><input type="text" value="8가지 영상 조건을 입력하고 예측 버튼을 누르면 예상 조회수(만회 환산)와 떡상 등급 배지가 깔끔하게 나와야 해."></label>
+                <label class="prompt-row"><span>2</span><input type="text" value="그런데 영상길이_초에 1450을 넣어도 몇 분 몇 초인지 바로 안 보이고, 업로드시간에 25시를 넣거나 빈칸으로 눌러도 한글 경고가 뜨지 않아."></label>
+              </div>
+              <div class="line-actions">
+                <button type="button" class="btn add-line">＋ 문장 추가</button>
+                <button type="button" class="btn remove-line">－ 마지막 문장 지우기</button>
+              </div>
+            </section>
+
+            <section class="prompt-group">
+              <h4>수정 요청 &amp; 수정 확인</h4>
+              <div class="prompt-rows">
+                <label class="prompt-row"><span>1</span><input type="text" value="영상길이_초 아래에 'O분 O초' 변환을 실시간으로 표시하고, 구독자수 아래에 '약 O.O만 명', 업로드시간 아래에 '오전/오후 O시'를 자동 표시해 줘."></label>
+                <label class="prompt-row"><span>2</span><input type="text" value="숫자 칸이 비어 있거나 업로드시간이 0~23 범위를 벗어나면 예측을 멈추고 빨간 한글 경고 상자로 안내해 줘."></label>
+                <label class="prompt-row"><span>3</span><input type="text" value="기존 batchPrediction 연동 코드와 8개 한글 열 이름, 디버깅 패널은 절대 바꾸지 말고 그대로 유지해 줘."></label>
+              </div>
+              <div class="line-actions">
+                <button type="button" class="btn add-line">＋ 문장 추가</button>
+                <button type="button" class="btn remove-line">－ 마지막 문장 지우기</button>
+              </div>
+            </section>
+
+            <div class="actions">
+              <button type="button" class="btn copy-student">📋 4차시 오류 수정 요청문 복사</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <!-- 4단계: 앱 개선 요청 -->
+          <div class="section">4단계 · 유튜버 전략 실험이 재밌어지는 앱 개선하기 (7분)</div>
+          <div class="pmt">
+            <b>✨ 친구들과 떡상 조건 대결을 펼칠 수 있도록 크리에이터 기능을 업그레이드해요</b>
+            <p>제목 15~25자 황금구간 배지, 구독자 대비 도달률(%), 최근 5편 시뮬레이션 비교표, 로딩 애니메이션을 추가해 완성도를 높여 보세요.</p>
+          </div>
+
+          <form class="prompt-form" data-form="upgrade">
+            <section class="prompt-group">
+              <h4>추가할 개선 기능 &amp; 지켜야 할 점</h4>
+              <div class="prompt-rows">
+                <label class="prompt-row"><span>1</span><input type="text" value="결과 카드 안에 '구독자 대비 도달률(%)', '제목 15~25자 황금구간 적중 여부', '초기 반응 지수' 3개 핵심 지표를 한눈에 보여줘."></label>
+                <label class="prompt-row"><span>2</span><input type="text" value="방금 예측한 영상과 이전 영상들의 조건·예상 조회수를 비교하는 '최근 시뮬레이션 기록표(최대 5건)'를 결과 카드 아래에 추가해 줘."></label>
+                <label class="prompt-row"><span>3</span><input type="text" value="예측이 실행되는 동안 '그래디언트 부스팅 AI가 떡상 가능성을 계산 중이에요...' 로딩 스피너 애니메이션을 보여줘."></label>
+                <label class="prompt-row"><span>4</span><input type="text" value="기존 batchPrediction 연결 기능, 8개 한글 열 이름, 디버깅 패널은 절대 지우지 말고 그대로 유지해 줘."></label>
+              </div>
+              <div class="line-actions">
+                <button type="button" class="btn add-line">＋ 문장 추가</button>
+                <button type="button" class="btn remove-line">－ 마지막 문장 지우기</button>
+              </div>
+            </section>
+
+            <div class="actions">
+              <button type="button" class="btn copy-student">📋 4차시 앱 개선 요청문 복사</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <!-- 5단계: 핵심 관찰 토론 & 활동지(탐구보고서) -->
+          <div class="section">5단계 · 핵심 관찰 토론 &amp; 활동지 "조회수 예측의 함정과 AI 모델 선택" (5분)</div>
+          <div class="act-card">
+            <h4><span>토론</span> 좋아요·댓글은 '올리기 전'에 알 수 있을까? 그리고 떡상 영상은 이상치일까?</h4>
+            <p style="font-size:15.5px;margin:4px 0">• <b>관찰 질문 1 (황금구간 발견):</b> 다른 조건을 똑같이 두고 <b>제목글자수</b>만 <code>42자 ↔ 20자</code>로 바꿨을 때, <b>좋아요수</b>를 바꿨을 때 각각 예상 조회수가 얼마나 달라졌나요?</p>
+            <p style="font-size:15.5px;margin:4px 0">• <b>데이터 리터러시 질문 2 (미래 정보 주의!):</b> 이 모델에서 조회수를 가장 잘 맞히게 도운 열은 <code>좋아요수(상관계수 0.86)</code>예요. 그런데 영상을 <b>올리기 전</b>에는 좋아요 수를 미리 알 수 없어요! 만약 진짜 '업로드 전 기획 AI'를 만든다면 어떤 열을 빼고, 대신 어떤 새 정보(예: 썸네일 색감·주제 트렌드)를 모아야 할까요?</p>
+          </div>
+
+          <div class="cr-mount" data-cr-lesson="4"></div>
+
+          <div class="warn-box">
+            <b>⚠️ 교실 운영 주의사항 (교사용 체크)</b>
+            <ul>
+              <li><b>이상치 제거 지도 팁:</b> <code>youtube_data_final.xlsx</code>는 결측치가 0개이며, 전체 열에 이상치 제거를 적용하면 상위 떡상 영상 20편 포함 53편이 잘립니다. 학생이 "왜 30만 회가 안 나오죠?"라고 묻는다면 이상치 제거 노드 때문에 떡상 데이터가 빠졌는지 확인해 주세요.</li>
+              <li><b>동시 실행 충돌 &amp; 프리셋 설계:</b> 한 캔버스에서는 동시에 1개만 실행됩니다. 프리셋 버튼을 누를 때마다 자동 예측이 돌지 않고 <b>입력 조건만 채워진 뒤 [조회수 예측하기] 버튼을 누를 때만 실행</b>되도록 지도해 주세요.</li>
+              <li><b>8열 vs 9열(유튜버ID) 호환 체크:</b> 모델 학습 시 <code>유튜버ID</code>를 제외(8열)했는지 포함(9열)했는지에 따라 전송 열이 맞아야 합니다. 디버깅 패널에서 <code>batchPrediction</code> 1개만 단독 실행되는지 확인해 주세요.</li>
+              <li><b>개인정보 보호:</b> 실제 본인의 유튜브 채널명, 실명, 계정 주소는 입력하지 않고 가상의 채널 조건으로만 실험하도록 안내해 주세요.</li>
+            </ul>
+          </div>
+
+          <details class="gd">
+            <summary>🗂 교사용 지도안 · 4차시 3교시: 앱 배포 후 확인, 수정·개선 &amp; 떡상 데이터 리터러시 탐구 (40분)</summary>
+            <p><b>학습 목표</b> ① 배포 노드 3개로 AI 유튜버 시뮬레이터 웹 앱을 발행하고, ② 배포 앱에서 8개 열 전송과 <code>scored_조회수</code> 예측을 점검하며 오류 수정·개선을 수행하고, ③ 업로드 전/후 변수의 차이(미래 정보 주의)와 이상치 보존 판단을 데이터 근거로 설명할 수 있다.</p>
+            <div class="gdt">
+              <table>
+                <tr><th>단계</th><th>시간</th><th>교사 활동</th><th>학생 활동</th><th>자료·유의점</th></tr>
+                <tr><td>도입</td><td>10분</td><td><b>1. 샌드박스(페이지 노드에 넣기) → 2. 애플리케이션 → 3. 배포</b> 3개 노드를 연결해 앱을 발행하게 합니다.</td><td>배포 노드 3개를 연결해 AI 유튜버 웹 앱을 발행하고 프리셋으로 동작을 확인합니다.</td><td>버튼 연타(동시 실행) 주의</td></tr>
+                <tr><td>전개1</td><td>10분</td><td>디버깅 패널에서 8개 한글 열과 <code>scored_조회수</code>를 확인하게 하고, 오류 수정 요청문으로 분/초 변환·시간 범위 경고를 고치게 합니다.</td><td>전송·결과 JSON을 확인하고 변환 힌트·경고창 오류를 수정합니다.</td><td>기존 일괄 예측 연동 코드 유지</td></tr>
+                <tr><td>전개2</td><td>10분</td><td>황금구간 배지·최근 5건 비교표 등 앱 개선 요청문을 적용하고, 최종 배포 예시 앱과 비교하며 친구와 '떡상 영상 조건 찾기' 실험을 진행합니다.</td><td>개선된 앱에서 프리셋 조건을 불러와 제목글자수(15~25자)·카테고리·좋아요수를 수정한 뒤 예측 버튼을 눌러 비교 실험합니다.</td><td>최종 배포 예시 앱과 비교 · 테이블 ML 1~4차시 마무리</td></tr>
+                <tr><td>정리</td><td>10분</td><td>"좋아요 수는 업로드 전에 알 수 있을까?" 토론 후 크리에이터 탐구 스튜디오(3종 양식 중 택1)를 작성하게 합니다.</td><td>탐구보고서를 작성하고 완성 카드 미리보기·발표로 4차시를 마무리합니다.</td><td>과정 평가(배포·개선) · 결과 평가(탐구보고서)</td></tr>
+              </table>
+            </div>
+          </details>
+        </div>
       </div>
+
+      <!-- ==================== 5차시 PANEL ==================== -->
+      <div class="lesson-panel" id="lesson-panel-5" data-lesson="5">
+        <!-- Lesson Header -->
+        <div class="head">
+          <div>
+            <div class="tags">
+              <span class="tag">5차시</span>
+              <span class="tag mint">테이블 회귀(Regression) · 그래디언트 부스팅 회귀</span>
+              <span class="tag">스마트폰 중독 예측.xlsx (3,000명 · 25열)</span>
+            </div>
+            <h2>📱 AI 스마트폰 자가진단 &amp; 디지털 밸런스 시뮬레이터</h2>
+            <p class="intro">청소년 3,000명의 실제 스마트폰 사용 기록(<code>스마트폰 중독 예측.xlsx</code>)을 <b>그래디언트 부스팅 회귀(Gradient Boosting)</b> 모델로 학습시켜, 하루 총 사용 시간·수면 시간·SNS·게임·사용 앱 수·확인 횟수·취침 전 화면 시간·주된 사용 목적을 입력하면 <b>스마트폰 과의존 지수(<code>Addiction_Level</code>, 1.0~10.0점)</b>와 디지털 디톡스 코칭을 보여 주는 웹 앱을 만들어 배포해요.</p>
+          </div>
+          <span class="period-count">3교시 · 120분</span>
+        </div>
+
+        <!-- 학습 흐름 아키텍처 -->
+        <div class="arch-box">
+          <div class="arch-title">🔌 오늘 만들 AI 스마트폰 자가진단 웹 앱의 학습 흐름 (1교시 전처리·그래디언트 부스팅 학습 ➔ 2교시 샌드박스 앱 제작 ➔ 3교시 배포·수정·개선)</div>
+          <div class="arch-flow">
+            <div class="arch-node ml">
+              <b>① 노드 설명 &amp; 노드 놓기 (1교시)</b>
+              <small>데이터(3,000명) → 결측치 채우기 → 이상치 점검 → 데이터 분할<br>→ 그래디언트 부스팅 회귀 → 모델 학습 → 일괄 예측</small>
+            </div>
+            <div class="arch-arrow">➔</div>
+            <div class="arch-node">
+              <b>② 샌드박스 앱 제작 (2교시)</b>
+              <small>개인정보를 뺀 8개 스마트폰 습관 입력 앱 제작<br><code>샌드박스 → 일괄 예측</code> 단방향 연결</small>
+            </div>
+            <div class="arch-arrow">➔</div>
+            <div class="arch-node out">
+              <b>③ 배포 후 확인·수정·개선 (3교시)</b>
+              <small><code>scored_Addiction_Level</code> 예측 점수 확인 후<br>디지털 디톡스 실험·개선 &amp; 탐구보고서 완성</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- 핵심 질문 + 예시 앱 토글 -->
+        <div class="question-wrap">
+          <div class="question">
+            <small>💡 오늘의 탐구 질문</small>
+            <p>하루 사용 시간·SNS·게임·수면 시간 중 스마트폰 과의존 지수(1.0~10.0점)를 가장 크게 바꾸는 습관은 무엇일까? 나의 사용 습관을 조절해 건강한 디지털 밸런스 점수를 찾아보자!</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <a href="https://application.ai-canvas.io/application/NmIyMjQxNDkxMmE1Y2RiOTE4ZDI0MDE2L25vZGUtcHVibGlzaC0xYjhyMHBqemxjOXo1cWRyOW1tdDVn" target="_blank" rel="noopener" class="btn-live">🚀 최종 배포 예시 앱 열기 ↗</a>
+            <button type="button" class="btn-demo-toggle active" id="l5_demoToggleBtn" aria-expanded="true">
+              <span>📱</span><b>예시 앱 닫기</b><i class="demo-arrow">▼</i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 예시 앱 컨테이너 (실제 3,000명 스마트폰 중독 예측.xlsx로 학습된 60-Tree Gradient Boosting 내장!) -->
+        <div id="l5_demoAppBox" class="demo-app-container">
+          <div class="demo-app-header">
+            <b>📱 5차시 예시 앱 · AI 스마트폰 자가진단 &amp; 디지털 밸런스 시뮬레이터 (60-Tree 그래디언트 부스팅 내장 미리보기)</b>
+            <button type="button" class="demo-close-btn" id="l5_demoCloseBtn" aria-label="닫기">✕</button>
+          </div>
+          <div class="demo-phone-card">
+            <h3>📱 AI 스마트폰 자가진단 &amp; 디지털 밸런스 시뮬레이터</h3>
+            <p style="margin:0;font-size:14.5px;opacity:.93">아래 8가지 스마트폰 사용 습관을 입력하면, <b>실제 3,000명 데이터로 학습한 그래디언트 부스팅 회귀 모델(설명력 R² 84.2%)</b>이 과의존 지수(1.0~10.0점)와 디지털 디톡스 코칭을 계산해 줘요!</p>
+
+            <div class="demo-ph-grid">
+              <div class="demo-field">
+                <label>1. Daily_Usage_Hours</label>
+                <input type="number" id="l5_d_daily" min="0" max="15" step="0.1" value="3.5">
+                <small id="l5_h_daily">3시간 30분 (평균 5.0h)</small>
+              </div>
+              <div class="demo-field">
+                <label>2. Sleep_Hours (수면)</label>
+                <input type="number" id="l5_d_sleep" min="3" max="12" step="0.1" value="7.5">
+                <small id="l5_h_sleep" style="color:#0f766e;font-weight:800">7시간 30분 (양호)</small>
+              </div>
+              <div class="demo-field">
+                <label>3. Time_on_Social_Media</label>
+                <input type="number" id="l5_d_sns" min="0" max="8" step="0.1" value="0.8">
+                <small id="l5_h_sns">48분 (평균 2.5h)</small>
+              </div>
+              <div class="demo-field">
+                <label>4. Time_on_Gaming</label>
+                <input type="number" id="l5_d_game" min="0" max="8" step="0.1" value="0.5">
+                <small id="l5_h_game">30분 (평균 1.5h)</small>
+              </div>
+              <div class="demo-field">
+                <label>5. Apps_Used_Daily (개)</label>
+                <input type="number" id="l5_d_apps" min="1" max="30" step="1" value="9">
+                <small>하루 사용 앱 수 (평균 13개)</small>
+              </div>
+              <div class="demo-field">
+                <label>6. Phone_Checks_Per_Day</label>
+                <input type="number" id="l5_d_checks" min="1" max="200" step="1" value="42">
+                <small>화면 확인 횟수 (평균 83회)</small>
+              </div>
+              <div class="demo-field">
+                <label>7. Screen_Time_Before_Bed</label>
+                <input type="number" id="l5_d_bed" min="0" max="5" step="0.1" value="0.5">
+                <small id="l5_h_bed">취침 전 30분 (평균 1.0h)</small>
+              </div>
+              <div class="demo-field">
+                <label>8. Phone_Usage_Purpose</label>
+                <select id="l5_d_purpose">
+                  <option value="Education" selected>📚 Education (공부·학습)</option>
+                  <option value="Social Media">💬 Social Media (SNS)</option>
+                  <option value="Gaming">🎮 Gaming (게임)</option>
+                  <option value="Browsing">🌐 Browsing (영상·웹서핑)</option>
+                  <option value="Other">📱 Other (기타)</option>
+                </select>
+                <small>영문 값 그대로 전송</small>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;text-align:center;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+              <button type="button" class="btn copy-student" id="l5_demoRunBtn" style="background:#fde047;color:#0f172a;border-color:#fde047">🧠 그래디언트 부스팅 과의존 지수 예측</button>
+              <button type="button" class="btn" id="l5_demoPreHealthy" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)">🌿 건강한 디지털 균형</button>
+              <button type="button" class="btn" id="l5_demoPreStudy" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)">📚 인강·공부 활용형</button>
+              <button type="button" class="btn" id="l5_demoPreSns" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)">💬 SNS 소통러</button>
+              <button type="button" class="btn" id="l5_demoPreGamer" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)">🎮 주말 밤샘 게이머</button>
+              <button type="button" class="btn" id="l5_demoRandBtn" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)">🎲 랜덤 습관</button>
+            </div>
+            <p id="l5_demoPresetNote" style="margin:8px 0 0;text-align:center;font-size:13px;color:#fef08a;font-weight:700">💡 프리셋 버튼을 누르면 위 입력 조건만 바뀌어요. 조건을 확인·수정한 뒤 노란색 [과의존 지수 예측] 버튼을 눌러 실행해요!</p>
+
+            <div id="l5_demoMlPanel" class="demo-ml-panel">
+              <div class="demo-json">
+                <b>📤 웹 앱 → 그래디언트 부스팅 모델 전송 데이터 (JSON)</b>
+                <pre id="l5_d_json" style="margin:0;white-space:pre-wrap"></pre>
+              </div>
+              <div class="ph-studio-result">
+                <div class="ph-res-head">
+                  <span>📱 AI DIGITAL WELLNESS · GBM</span>
+                  <span id="l5_d_meta">📚 Education · 하루 3.5시간</span>
+                </div>
+                <div class="ph-res-badge" id="l5_d_badge">🌿 디지털 밸런스 우수 (1.0~5.4)</div>
+                <div class="ph-res-score" id="l5_d_score">5.34 / 10.0점</div>
+                <p id="l5_d_diff" style="margin:2px 0 0;font-size:14px;font-weight:900;color:#6ee7b7">전체 데이터 평균(8.88점)보다 3.54점 낮아 양호해요!</p>
+                <div class="ph-meter"><i id="l5_d_bar" style="width:48%"></i></div>
+                <div class="ph-scale"><span>1.0 안전</span><span>5.5 양호</span><span>7.5 주의</span><span>10.0 고위험</span></div>
+                <div class="ph-factor" id="l5_d_factor">💡 AI 코칭 포인트: 총 사용 시간(3.5시간)과 수면 시간(7.5시간)의 균형이 좋아 건강한 사용 패턴을 보이고 있어요!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3교시 탭 -->
+        <div class="tabs" id="l5_periodTabs">
+          <button type="button" class="tab on" data-i="0">1교시 · AI Canvas 노드 학습<br>(과의존 지수 회귀 &amp; 7노드 배치)</button>
+          <button type="button" class="tab" data-i="1">2교시 · 샌드박스 앱 제작<br>(스마트폰 자가진단 앱 &amp; 일괄 예측)</button>
+          <button type="button" class="tab" data-i="2">3교시 · 앱 배포 후 확인<br>수정·개선 &amp; 디지털 웰니스 탐구보고서</button>
+        </div>
+
+        <!-- ==================== 1교시 PANE: 그래디언트 부스팅 회귀 + 개인정보 열 제외 + 7노드 배치 ==================== -->
+        <div class="pane on" data-i="0">
+          <div class="pmt ml-box">
+            <b>🧠 1교시 · 스마트폰 과의존 지수(1.0~10.0) 예측과 그래디언트 부스팅 회귀 7노드 배치 (40분)</b>
+            <p>청소년 3,000명의 스마트폰 사용 데이터(<code>스마트폰 중독 예측.xlsx</code>)를 탐색해요! 타겟 열 <code>Addiction_Level</code>은 <b>1.0부터 10.0까지 소수점으로 이어지는 연속 숫자</b>이므로 <b>그래디언트 부스팅 회귀</b> 모델을 선택하고, 개인정보 식별 열(<code>ID, Name, Location</code>)을 제외해 7개 노드로 학습시켜요.</p>
+          </div>
+
+          <div class="actions" style="margin:12px 0">
+            <a href="https://application.ai-canvas.io/application/NmIyMjQxNDkxMmE1Y2RiOTE4ZDI0MDE2L25vZGUtcHVibGlzaC0xYjhyMHBqemxjOXo1cWRyOW1tdDVn" target="_blank" rel="noopener" class="btn-live">📱 최종 배포 예시 앱 보기 ↗</a>
+          </div>
+
+          <!-- 1단계: 1~5차시 ML 진화 & 스마트폰 데이터 핵심 통계 -->
+          <div class="section">1단계 · 머신러닝 3대 모델(회귀) &amp; 스마트폰 데이터 탐구 (10분)</div>
+                    <div class="ml3-wrap">
+            <div class="ml3-head">
+              <b>🧠 레드 단계 핵심 ML 모델 3가지 비교</b>
+              <span class="ml3-type reg">문제 유형: 회귀 (1.0~10.0 과의존 지수 예측)</span>
+            </div>
+            <div class="ml3-grid">
+            <div class="ml3-card">
+              <div class="ml3-top">
+                <span class="ml3-name">🌳 랜덤 포레스트</span>
+                
+              </div>
+              <span class="ml3-role">다중 분류 · 이진 분류 · 회귀</span>
+              <p class="ml3-desc">나무 여러 그루(심판단)가 각자 따로 판단한 뒤 <b>다수결 투표(분류)</b> 또는 <b>평균(회귀)</b>을 내는 '동시 투표 팀' 모델이에요.</p>
+              
+              <div class="ml3-lessons">사용 차시: 1·2·3차시</div>
+            </div>
+            <div class="ml3-card active">
+              <div class="ml3-top">
+                <span class="ml3-name">🔥 그래디언트 부스팅</span>
+                <span class="ml3-pick">⭐ 이번 차시 선택</span>
+              </div>
+              <span class="ml3-role">정밀 회귀</span>
+              <p class="ml3-desc">앞선 나무가 틀린 오차를 다음 나무가 <b>'오답 노트'처럼 이어달리기하며 보완</b>해 복잡한 숫자 패턴을 정밀하게 예측해요.</p>
+              <div class="ml3-why"><b>💡 이번 데이터에 적합한 이유:</b> 3,000명의 사용시간·SNS·게임·수면 복합 작용을 이어달리기 학습으로 보완해 1.0~10.0 소수점 지수를 정밀하게 예측해요.</div>
+              <div class="ml3-lessons">사용 차시: 4·5차시</div>
+            </div>
+            <div class="ml3-card">
+              <div class="ml3-top">
+                <span class="ml3-name">📈 로지스틱 회귀</span>
+                
+              </div>
+              <span class="ml3-role">확률 기반 이진 분류</span>
+              <p class="ml3-desc">각 특징에 <b>+/- 가중치 점수</b>를 곱해 더한 뒤 <b>S자 곡선(시그모이드)</b>으로 0~100% 확률을 구해 두 가지(0/1)로 나눠요.</p>
+              
+              <div class="ml3-lessons">사용 차시: 7차시</div>
+            </div>
+            </div>
+          </div>
+
+          <div class="stat-mini ph">
+            <div class="sbox"><b>3,000명</b><span>청소년 학습 데이터 수</span></div>
+            <div class="sbox"><b>8.88점</b><span>전체 평균 과의존 지수</span></div>
+            <div class="sbox"><b>1.0~10.0</b><span>타겟 Addiction_Level 범위</span></div>
+            <div class="sbox"><b>r = 0.60</b><span>최고 상관 변수: 하루 사용시간</span></div>
+          </div>
+
+          <div class="blue-callout">
+            <b>🔎 왜 '중독 예측'인데 분류가 아니라 '회귀(Regression)'일까요?</b><br>
+            • 데이터셋의 정답 열 <code>Addiction_Level</code>을 열어 보면 '중독/정상' 같은 글자가 아니라 <code>5.3</code>, <code>7.8</code>, <code>9.4</code>처럼 <b>1.0~10.0 사이의 소수점 숫자</b>로 기록되어 있어요!<br>
+            • 특히 <b>하루 총 사용 시간(<code>Daily_Usage_Hours</code>)</b>뿐 아니라 <b>SNS 시간, 게임 시간, 앱 개수, 확인 횟수, 수면 시간</b>이 서로 얽혀 점수를 만들기 때문에, 앞선 나무의 오차를 이어서 고치는 <b>그래디언트 부스팅 회귀</b>가 높은 설명력(R² 약 84~96%)으로 정확하게 예측해요.
+          </div>
+
+          <div class="ml-theory-grid">
+            <div class="tstep">
+              <div class="tnum"><i>1</i>데이터</div>
+              <span class="tsub">재료 모으기</span>
+              <p>3,000명의 스마트폰 사용 시간·SNS·게임·수면·앱 수·목적·과의존 지수를 불러와요.</p>
+              <div class="tmap">🔗 1. 데이터 업로드 (스마트폰 중독 예측)</div>
+            </div>
+            <div class="tstep">
+              <div class="tnum"><i>2</i>전처리</div>
+              <span class="tsub">빈칸·이상치 점검</span>
+              <p>결측치(0개)를 확인하고, 밤샘 사용 극단값까지 살려 전처리 기준을 점검해요.</p>
+              <div class="tmap">🔗 2. 결측치 채우기 · 3. 이상치 제거</div>
+            </div>
+            <div class="tstep">
+              <div class="tnum"><i>3</i>데이터 나누기</div>
+              <span class="tsub">공부용 vs 시험용</span>
+              <p>3,000명 기록을 공부용(훈련 80% · 2,400명)과 시험용(검증 20% · 600명)으로 나눠요.</p>
+              <div class="tmap">🔗 4. 데이터 분할 (splitData)</div>
+            </div>
+            <div class="tstep">
+              <div class="tnum"><i>4</i>모델</div>
+              <span class="tsub">오답 노트 회귀</span>
+              <p>사용 시간·SNS·게임·수면의 복합 관계를 정밀하게 계산하는 <b>그래디언트 부스팅 회귀</b>를 골라요.</p>
+              <div class="tmap">🔗 5. 그래디언트 부스팅 (회귀)</div>
+            </div>
+            <div class="tstep">
+              <div class="tnum"><i>5</i>학습</div>
+              <span class="tsub">개인정보 제외 학습</span>
+              <p><code>ID, Name, Location</code>을 제외한 습관 열로 <code>Addiction_Level</code>을 학습·고정해요.</p>
+              <div class="tmap">🔗 6. 모델 학습 (→ 7. 일괄 예측)</div>
+            </div>
+          </div>
+
+          <!-- 2단계: 개인정보 열 제외 & 전처리 판단 + 7노드 설명 -->
+          <div class="section">2단계 · 개인정보 열 제외 &amp; 7개 노드 역할 설명 (12분)</div>
+          <div class="prep-compare">
+            <div class="pcard">
+              <b>🛡️ 개인정보 식별 열(ID · Name · Location) 제외하기</b>
+              <p><code>스마트폰 중독 예측.xlsx</code>에는 25개 열이 있는데, 그중 <code>ID</code>(번호), <code>Name</code>(이름), <code>Location</code>(도시명)은 개인을 식별하는 단순 이름표예요.</p>
+              <div class="pex">💡 <b>교실 핵심 원칙:</b> 이름이나 사는 동네로 중독 여부를 판단하면 안 되므로, <b>모델 학습 입력 열에서 <code>ID, Name, Location</code>을 제외</b>하고 사용 습관 열만 학습시켜요!</div>
+            </div>
+            <div class="pcard">
+              <b>🩹 결측치(0개) &amp; 🧹 이상치 제거 점검</b>
+              <p>3,000행 전체에 빈칸(결측치)은 <b>0개</b>이고, 수치 열 대부분이 깔끔하게 정제되어 있어요(<code>Screen_Time_Before_Bed</code> 극단값 38명 정도만 존재).</p>
+              <div class="pex">💡 이상치 제거를 적용하지 않거나(3,000명 유지) 적용하더라도 2,962명 이상이 유지되어 고위험(9~10점) 패턴을 안정적으로 학습할 수 있어요!</div>
+            </div>
+          </div>
+
+          <div class="pipe-ascii">📄 1. 데이터 업로드 (스마트폰 중독 예측.xlsx · 3,000명 · 25열)
+        ↓
+🩹 2. 결측치 채우기 (impute)          ← [전처리 ①] 빈칸(0개) 여부 자동 점검·채우기
+        ↓
+🧹 3. 이상치 제거 (cutOutlier)        ← [전처리 ②] 극단 입력값 점검 (약 2,962~3,000명 유지)
+        ↓
+✂️ 4. 데이터 분할 (splitData)         ← 공부용(훈련 80%)과 시험용(검증 20%) 데이터 나누기
+        ↓
+🧠 5. 그래디언트 부스팅 회귀           ← "앞선 나무가 틀린 지수 오차를 다음 나무가 오답 노트처럼 보완!"
+        ↓
+📚 6. 모델 학습 (trainModel)          ← 타겟 열: Addiction_Level (ID·Name·Location 제외 습관 열 학습)
+        ↓
+🎯 7. 일괄 예측 (batchPrediction)     ← 2교시에 만들 스마트폰 자가진단 샌드박스 앱과 연결!</div>
+
+          <div class="node-cards">
+            <div class="ncard">
+              <div class="ntop"><span class="nico">📄</span><b>1. 데이터 업로드</b></div>
+              <span class="nrole">데이터 · 3,000명 기록</span>
+              <p><code>스마트폰 중독 예측.xlsx</code>(3,000명의 스마트폰 사용 습관 표)를 캔버스로 불러와요.</p>
+            </div>
+            <div class="ncard prep">
+              <div class="ntop"><span class="nico">🩹</span><b>2. 결측치 채우기</b></div>
+              <span class="nrole">전처리 ① · 빈칸 점검</span>
+              <p>3,000명의 숫자·문자 열에 비어 있는 칸이 없는지 점검하고 안전하게 채워 줘요.</p>
+            </div>
+            <div class="ncard prep">
+              <div class="ntop"><span class="nico">🧹</span><b>3. 이상치 제거</b></div>
+              <span class="nrole">전처리 ② · 튀는 값 정리</span>
+              <p>정상 범위를 벗어난 극단적 오류 기록을 정리하고 남은 행 수(명)를 확인해요.</p>
+            </div>
+            <div class="ncard split">
+              <div class="ntop"><span class="nico">✂️</span><b>4. 데이터 분할</b></div>
+              <span class="nrole">분할 · 공부용/시험용</span>
+              <p>전처리된 데이터를 공부용 <b>훈련(80%)</b>과 평가용 <b>검증(20%)</b>으로 나눠 줘요.</p>
+            </div>
+            <div class="ncard">
+              <div class="ntop"><span class="nico">🧠</span><b>5. 그래디언트 부스팅 회귀</b></div>
+              <span class="nrole">모델 · 오답 노트 이어달리기</span>
+              <p>사용 시간·SNS·게임·앱 개수·확인 횟수·수면 시간의 복합 작용으로 <code>1.0~10.0</code> 지수를 예측해요.</p>
+            </div>
+            <div class="ncard">
+              <div class="ntop"><span class="nico">📚</span><b>6. 모델 학습</b></div>
+              <span class="nrole">학습 · 타겟 Addiction_Level</span>
+              <p>개인정보 식별 열(<code>ID, Name, Location</code>)을 제외하고 타겟 열 <code>Addiction_Level</code>을 학습·고정해요.</p>
+            </div>
+            <div class="ncard">
+              <div class="ntop"><span class="nico">🎯</span><b>7. 일괄 예측</b></div>
+              <span class="nrole">예측 · 2교시 자가진단 계산</span>
+              <p>2교시 스마트폰 자가진단 앱의 입력을 받아 고정된 부스팅 모델로 <code>scored_Addiction_Level</code>을 돌려줘요.</p>
+            </div>
+          </div>
+
+          <!-- 3단계: 직접 노드 놓기 & 전처리·분할 기록 -->
+          <div class="section">3단계 · AI Canvas에 7개 노드 놓고 그래디언트 부스팅 모델 학습하기 (18분)</div>
+          <div class="act-card">
+            <h4><span>실습</span> 스마트폰 전처리·데이터 분할 포함 7개 노드 배치 및 그래디언트 부스팅 학습 체크리스트</h4>
+            <ul class="checks">
+              <li><label><input type="checkbox"><span><b>① 1. 데이터 업로드:</b> AI Canvas 작업실에 <code>스마트폰 중독 예측.xlsx</code>를 올리고 3,000명 표와 25개 영문 열 이름을 확인했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>② 2. 결측치 채우기 연결:</b> <b>결측치 채우기</b> 노드를 연결해 빈칸(0개)이 없는지 점검했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>③ 3. 이상치 제거 연결:</b> <b>이상치 제거</b> 노드를 연결해 전처리 후 남은 행 수(예: 2,962명 또는 3,000명)를 확인했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>④ 4. 데이터 분할 연결:</b> <b>데이터 분할</b>(<code>splitData</code>) 노드를 연결해 훈련(80%)과 검증(20%) 데이터로 나눴어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>⑤ 5. 그래디언트 부스팅 회귀 놓기:</b> 회귀 모델 목록에서 <b>그래디언트 부스팅(회귀)</b> 노드를 꺼냈어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>⑥ 6. 모델 학습 연결·실행:</b> <b>모델 학습</b> 노드에 훈련 데이터와 <b>그래디언트 부스팅 회귀</b>를 연결하고, 타겟 열은 <code>Addiction_Level</code>, 입력 열에서는 개인정보 식별 열(<code>ID, Name, Location</code>)을 제외하고 실행해 완료했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>⑦ 7. 일괄 예측 준비하기:</b> <b>일괄 예측</b> 노드를 꺼내 위쪽 입력 포트에 <b>모델 학습</b>의 학습된 모델을 연결해 두었어요.</span></label></li>
+            </ul>
+          </div>
+
+          <div class="act-card">
+            <h4><span>기록 1</span> 스마트폰 3,000명 전처리·데이터 분할 결과 기록하기</h4>
+            <p class="muted" style="font-size:15px;margin:2px 0 8px">원본 데이터(<b>3,000명</b>)에서 전처리를 마친 뒤 남은 학생 수를 적어 보세요! (이상치 제거 출력 행 수 예: <code>2962</code> 또는 <code>3000</code> 입력)</p>
+            <div class="pipe-rec-grid">
+              <div class="pipe-stat">
+                <small>📄 원본 스마트폰 데이터</small>
+                <b>3,000명</b>
+                <small>타겟 열: <code>Addiction_Level</code></small>
+              </div>
+              <div class="pipe-stat">
+                <label for="l5_prepRows">🧹 전처리 후 남은 데이터 수 (명)</label>
+                <input type="number" id="l5_prepRows" min="10" max="3000" step="1" placeholder="예: 2962 또는 3000">
+                <small>이상치 제거 노드 출력 행 수 확인</small>
+              </div>
+              <div class="pipe-stat">
+                <label for="l5_splitRatio">✂️ 데이터 분할 비율 (훈련:검증)</label>
+                <select id="l5_splitRatio">
+                  <option value="80" selected>80 : 20 (훈련 80% · 검증 20%)</option>
+                  <option value="70">70 : 30 (훈련 70% · 검증 30%)</option>
+                  <option value="75">75 : 25 (훈련 75% · 검증 25%)</option>
+                </select>
+              </div>
+            </div>
+            <div class="split-bar">
+              <div class="tr" id="l5_trBar" style="width:80%">훈련 80% (2,400명)</div>
+              <div class="va" id="l5_vaBar" style="width:20%">검증 20% (600명)</div>
+            </div>
+            <div style="margin-top:8px"><span class="acc-badge" id="l5_pipeBadge">전처리 후 남은 데이터 수를 입력하면 제거된 건수와 분할 건수가 계산돼요!</span></div>
+          </div>
+
+          <details class="gd">
+            <summary>🗂 교사용 지도안 · 5차시 1교시: 그래디언트 부스팅 회귀 &amp; 개인정보 열 제외·7노드 배치 (40분)</summary>
+            <p><b>학습 목표</b> ① <code>Addiction_Level</code>(1.0~10.0)이 연속 숫자이므로 <b>그래디언트 부스팅 회귀</b>를 선택하는 이유를 설명하고, ② <code>스마트폰 중독 예측.xlsx</code>(3,000명)에서 <b>개인정보 식별 열(<code>ID, Name, Location</code>)을 제외</b>한 채 7개 노드 파이프라인을 배치·학습시킬 수 있다.</p>
+            <div class="gdt">
+              <table>
+                <tr><th>단계</th><th>시간</th><th>교사 활동</th><th>학생 활동</th><th>자료·유의점</th></tr>
+                <tr><td>도입</td><td>8분</td><td>상단 '최종 배포 예시 앱'(또는 내장 미리보기)을 시연하고, 프리셋으로 습관을 채운 뒤 하루 사용 시간·수면 시간을 바꿀 때 지수가 변하는 모습을 보여줍니다.</td><td>예시 앱에서 프리셋 조건을 불러와 예측 버튼을 누르며 1.0~10.0점 변화를 관찰합니다.</td><td>낙인 표현 대신 '디지털 밸런스·과의존 지수' 사용</td></tr>
+                <tr><td>전개1</td><td>12분</td><td><code>Addiction_Level</code>이 소수점 숫자이므로 <b>회귀</b> 모델이 필요한 이유와, <code>ID·Name·Location</code>을 학습 입력에서 제외하는 데이터 윤리 원칙을 설명합니다.</td><td>전처리 비교 카드와 7개 노드 연결 구조를 보고 제외할 열 3개를 확인합니다.</td><td><code>ID, Name, Location</code> 제외 지도</td></tr>
+                <tr><td>전개2</td><td>15분</td><td>AI Canvas 작업실에 7개 노드를 배치하고 <b>그래디언트 부스팅 회귀</b> + 타겟 <code>Addiction_Level</code>로 모델을 학습하게 순회 지도합니다.</td><td>7개 노드를 연결·실행해 모델을 완료시키고 전처리 후 행 수와 분할 건수를 기록합니다.</td><td>회귀 모델 선택 여부 확인</td></tr>
+                <tr><td>정리</td><td>5분</td><td>모델 학습 완료(고정) 상태를 점검하고, 2교시에 개인정보를 묻지 않는 <b>샌드박스</b> 자가진단 앱 제작을 예고합니다.</td><td>완료된 7개 노드와 기록 1을 짝과 함께 점검합니다.</td><td>과정 평가(그래디언트 부스팅 학습 완료)</td></tr>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <!-- ==================== 2교시 PANE: 샌드박스 앱 제작 + 일괄 예측 명령어 가이드 ==================== -->
+        <div class="pane" data-i="1">
+          <div class="pmt">
+            <b>📱 2교시 · 샌드박스 앱 제작 — 개인정보 안심 스마트폰 자가진단 앱을 만들고 일괄 예측과 연결해요 (40분)</b>
+            <p>1교시에 학습시킨 그래디언트 부스팅 회귀 모델(<b>일괄 예측</b>) 옆에 <b>샌드박스</b> 노드를 놓고 연결선을 이어요. 그리고 <b>앱 개발 LLM에게 일괄 예측 명령어 4단계와 8개 영문 열 이름</b>을 정확히 알려줘 나만의 디지털 밸런스 시뮬레이터를 완성해요!</p>
+          </div>
+
+          <!-- 1단계: 샌드박스 노드 배치 & 파이프 연결 -->
+          <div class="section">1단계 · <b>샌드박스</b> 노드 배치 &amp; 단방향 파이프 연결 (5분)</div>
+          <div class="act-card">
+            <h4><span>연결</span> 2교시 시작 전 <b>샌드박스</b> 노드 배치 &amp; 파이프 연결</h4>
+            <ul class="checks">
+              <li><label><input type="checkbox"><span><b>① 샌드박스 노드 꺼내기:</b> AI Canvas 작업실에 <b>샌드박스</b> 노드를 새로 배치했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>② 단방향 파이프 연결:</b> <b>샌드박스</b>의 출력 포트를 1교시에 놓은 <b>일괄 예측</b>의 데이터셋 입력 포트에 연결했어요. (돌아오는 선은 연결하지 않아요!)</span></label></li>
+            </ul>
+          </div>
+
+          <!-- 2단계: 앱 개발 LLM에게 일괄 예측 명령어 요청하는 법 -->
+          <div class="section">2단계 · 핵심! 앱 개발 LLM에게 일괄 예측 명령어 요청하는 법 (15분)</div>
+          <div class="llm-guide-box">
+            <h4><span class="badge-imp">가장 중요 &amp; 핵심</span> 앱 개발 LLM에게 스마트폰 과의존 일괄 예측(batchPrediction) 연결을 알려주는 법</h4>
+            <div class="llm-why">
+              <b>💡 왜 8개 핵심 영문 열 이름과 학습 템플릿 호환 규칙을 알려줘야 할까요?</b><br>
+              <code>스마트폰 중독 예측.xlsx</code>는 열 이름이 영문 밑줄 표기(<code>Daily_Usage_Hours</code>, <code>Sleep_Hours</code>, <code>Time_on_Social_Media</code>, <code>Time_on_Gaming</code>, <code>Apps_Used_Daily</code>, <code>Phone_Checks_Per_Day</code>, <code>Screen_Time_Before_Bed</code>, <code>Phone_Usage_Purpose</code>)이고, 사용 목적은 <code>"Education"|"Social Media"|"Gaming"|"Browsing"|"Other"</code>여야 해요. 또한 학생이 21열(또는 24열)로 학습한 경우에도 오류 없이 작동하도록 나머지 열은 <b>실제 학습 행 기본 템플릿 값</b>으로 자동 채우게 요청해요!
+            </div>
+
+            <div class="scroll" style="margin:10px 0;border-color:#ddd6fe">
+              <table class="cmd-tbl">
+                <thead>
+                  <tr>
+                    <th style="width:90px">순서</th>
+                    <th style="width:230px">샌드박스 명령어 (함수)</th>
+                    <th>디지털 밸런스 진단 비유 &amp; LLM에게 시킬 일</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>1단계</b><br>데이터 전송</td>
+                    <td><code>sendDataToOutput([payload])</code></td>
+                    <td><b>📤 사용 습관 설문 제출:</b> 8개 핵심 습관 값(나머지 열은 학습 기본 템플릿 자동 보완)을 묶어 <code>샌드박스</code> 출력 포트로 보내요. (전송 후 <code>750ms</code> 대기)</td>
+                  </tr>
+                  <tr>
+                    <td><b>2단계</b><br>노드 찾기</td>
+                    <td><code>getNodeIds({ name: 'batchPrediction' })</code></td>
+                    <td><b>🔎 진단 판독기 찾기:</b> 캔버스에 놓인 <code>일괄 예측(batchPrediction)</code> 노드의 고유 ID를 자동으로 찾아내요.</td>
+                  </tr>
+                  <tr>
+                    <td><b>3단계</b><br>단독 예측</td>
+                    <td><code>runNodeAndWait({ nodeId })</code><br><code>getNodeStatus({ nodeId })</code></td>
+                    <td><b>🔒 고정 부스팅 모델 단독 실행:</b> 상류 전처리·학습 노드는 건드리지 않고(1교시 그래디언트 부스팅 고정 유지), 오직 <code>일괄 예측</code> 노드만 단독 실행해 과의존 지수를 계산해요.</td>
+                  </tr>
+                  <tr>
+                    <td><b>4단계</b><br>결과 읽기</td>
+                    <td><code>getNodeOutputDataset({ nodeId })</code></td>
+                    <td><b>📊 과의존 지수 확인:</b> 결과 마지막 행에서 <code>scored_Addiction_Level</code> 숫자 값(1.0~10.0)을 읽어 평균(8.88점) 대비 차이와 등급 배지, 디지털 디톡스 코칭을 표시해요.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="safety-pills">
+              <div class="spill">
+                <b>🛡️ 안전장치 ① 프리셋 분리 &amp; 새로고침 자동 이어받기</b>
+                프리셋 버튼을 누를 때는 입력 칸 값만 채우고, <b>예측 버튼을 누를 때만</b> 전송하며, <code>sendDataToOutput</code> 직전 <code>sessionStorage</code>와 <code>window.name</code>에 상태를 저장해 새로고침 시 자동 이어받아요.
+              </div>
+              <div class="spill">
+                <b>🔒 안전장치 ② 그래디언트 부스팅 고정 &amp; 24/21/8열 자동 호환</b>
+                평상시 예측엔 <b><code>batchPrediction</code>만 단독 실행</b>해요. 만약 열 개수가 달라 실패하면 상류 모델은 재학습하지 않고 <code>24열 ↔ 21열 ↔ 8열</code> 형식으로 자동 재시도해요.
+              </div>
+            </div>
+
+            <div class="snippet-card">
+              <div class="snippet-head">
+                <b>📌 LLM에게 따로 알려줄 때 쓰는 [스마트폰 중독 일괄 예측 연동 전용 요청 블록]</b>
+                <button type="button" class="btn-copy-snip" id="l5_btnCopyLlmSnippet">📋 일괄 예측 명령어 요청만 따로 복사</button>
+              </div>
+              <pre class="snippet-pre" id="l5_llmSnippetText">[AI Canvas 스마트폰 과의존 지수 일괄 예측(batchPrediction) 고정 모델 단독 실행 규칙 - 반드시 아래 순서대로 구현해 줘]
+1. 상단 빠른 실험 프리셋 버튼을 누를 때는 바로 예측하지 말고 입력 칸 값만 채워 주고, 오직 'AI 모델로 스마트폰 과의존 지수 예측하기' 버튼을 눌렀을 때만 예측을 실행해 줘.
+2. 화면에는 개인정보 보호를 위해 핵심 습관 8개({"Daily_Usage_Hours": Number, "Sleep_Hours": Number, "Time_on_Social_Media": Number, "Time_on_Gaming": Number, "Apps_Used_Daily": Number, "Phone_Checks_Per_Day": Number, "Screen_Time_Before_Bed": Number, "Phone_Usage_Purpose": "Education"|"Social Media"|"Gaming"|"Browsing"|"Other"})만 입력받고, 21열/24열로 학습된 캔버스와도 호환되도록 나머지 열은 실제 학습 행 기본 템플릿 값(Age: 13, Gender: "Female", School_Grade: "9th", Academic_Performance: 78, Social_Interactions: 5, Exercise_Hours: 1.0, Anxiety_Level: 5, Depression_Level: 5, Self_Esteem: 6, Parental_Control: 1, Time_on_Education: 1.0, Family_Communication: 6, Weekend_Usage_Hours: Daily_Usage_Hours*1.2, ID: 1, Name: "Shannon Francis", Location: "Hansonfort")으로 채워 sendDataToOutput([payload])로 전송하고 750ms 기다려 줘.
+3. sendDataToOutput 호출 직전에 sessionStorage와 window.name에 진행 상태(SENT_DATA)를 저장해서, 전송 직후 샌드박스 화면이 새로고침되더라도 페이지 로드 시 자동으로 2단계부터 이어서 실행되게 해줘.
+4. [핵심 · 학습 모델 고정(Fast-Path)] 평상시 예측에서는 상류 전처리·그래디언트 부스팅 학습 노드를 매번 점검하거나 재실행하지 마! 오직 일괄 예측(batchPrediction) 노드 ID만 찾아(성공한 ID는 경로별 localStorage에 캐시) runNodeAndWait({ nodeId, timeoutMs: 60000 })로 단독 실행해 줘.
+5. [예외 분기] batchPrediction 단독 실행이 실패하면 먼저 상류 노드는 건드리지 말고 열 구성(24열 ↔ 21열 ↔ 8열)을 바꿔 단독 재시도하고, 그래도 실패할 때만 getNodeStatus로 trainModel 상태를 1회 확인해 이미 'complete'면 절대 재학습시키지 말고 연결선 오류만 안내하며, 'not start'일 때만 딱 1회 학습시켜 고정해 줘.
+6. 완료되면 getNodeOutputDataset({ nodeId, page: 1, limit: 5 })으로 결과를 받아 마지막 행에서 'scored_Addiction_Level'(또는 predicted_Addiction_Level) 숫자 값을 읽어 10점 만점 점수와 전체 평균(8.88점) 대비 차이, 등급 배지, 디지털 디톡스 코칭을 표시해 줘.
+7. 화면 하단에 '1️⃣ 📤 전송 데이터(샌드박스)', '2️⃣ 📥 예측 결과(일괄 예측)' JSON과 'batchPrediction 단독 실행 로그'·'열 구성(24열/21열/8열) 선택기'가 있는 교실용 디버깅 패널을 넣어줘.</pre>
+            </div>
+          </div>
+
+          <!-- 3단계: 전체 웹 앱 제작 요청문 -->
+          <div class="section">3단계 · 한 번에 만드는 AI 스마트폰 자가진단 웹 앱 요청문 복사 &amp; 실행 (20분)</div>
+          <p class="muted" style="font-size:16px">디지털 웰니스 스튜디오 UI, 8개 핵심 습관 입력 항목, 그리고 위 <b>일괄 예측 명령어 규칙</b>이 모두 합쳐진 완성 요청문이에요.</p>
+
+          <form class="prompt-form" data-form="req">
+            <section class="prompt-group">
+              <h4>1. 역할 · 디지털 웰니스 화면 구성 · 개인정보 보호</h4>
+              <div class="prompt-rows">
+                <label class="prompt-row"><span>1</span><input type="text" value="너는 초등학교 5~6학년을 위한 'AI 스마트폰 자가진단 & 디지털 밸런스 시뮬레이터' 웹 앱을 만들고, AI Canvas의 sandbox 노드와 batchPrediction(일괄 예측) 노드를 직접 연결해 주는 개발 도우미야."></label>
+                <label class="prompt-row"><span>2</span><input type="text" value="신뢰감 있는 딥 블루·틸 그라데이션 헤더와 깔끔한 흰색 입력 카드, 다크 네이비 진단 모니터 결과 카드로 화면을 구성해 줘."></label>
+                <label class="prompt-row"><span>3</span><input type="text" value="상단에 '🌿 건강한 디지털 균형', '📚 인강·공부 활용형', '💬 SNS 소통러', '🎮 주말 밤샘 게이머', '🎲 랜덤 습관' 빠른 실험 프리셋 버튼을 넣되, 프리셋을 누르면 바로 예측하지 말고 입력 값만 바뀌고 예측 버튼을 누를 때만 실행되게 해줘."></label>
+                <label class="prompt-row"><span>4</span><input type="text" value="결과 화면에는 그래디언트 부스팅 모델이 예측한 과의존 지수(1.0~10.0점), 전체 평균(8.88점) 대비 차이, 4단계 등급 배지, 1.0~10.0 게이지 바, 그리고 'AI 디지털 디톡스 코칭' 카드를 보여줘."></label>
+                <label class="prompt-row"><span>5</span><input type="text" value="학생의 실제 이름(Name)이나 사는 곳(Location) 같은 개인정보는 절대 묻지 말고, 학습된 가상 기본 템플릿으로 안전하게 처리한다는 안내 배지를 넣어줘."></label>
+              </div>
+              <div class="line-actions">
+                <button type="button" class="btn add-line">＋ 문장 추가</button>
+                <button type="button" class="btn remove-line">－ 마지막 문장 지우기</button>
+              </div>
+            </section>
+
+            <section class="prompt-group">
+              <h4>2. 8개 스마트폰 습관 입력 항목 (스마트폰 중독 예측.xlsx 영문 열 이름과 100% 일치!)</h4>
+              <div class="prompt-rows">
+                <label class="prompt-row"><span>1</span><input type="text" value="입력 항목 1 'Daily_Usage_Hours'(하루 총 사용 시간, 0~15시간, 기본 3.5)와 항목 2 'Sleep_Hours'(하루 수면 시간, 3~12시간, 기본 7.5)를 숫자 입력으로 만들고 옆에 'O시간 O분' 자동 변환을 보여줘."></label>
+                <label class="prompt-row"><span>2</span><input type="text" value="입력 항목 3 'Time_on_Social_Media'(SNS 사용 시간, 기본 0.8)와 항목 4 'Time_on_Gaming'(게임 사용 시간, 기본 0.5)을 숫자 입력으로 만들어줘."></label>
+                <label class="prompt-row"><span>3</span><input type="text" value="입력 항목 5 'Apps_Used_Daily'(하루 사용 앱 개수, 1~30, 기본 9)와 항목 6 'Phone_Checks_Per_Day'(하루 화면 확인 횟수, 1~200, 기본 42)를 숫자 입력으로 만들어줘."></label>
+                <label class="prompt-row"><span>4</span><input type="text" value="입력 항목 7 'Screen_Time_Before_Bed'(잠들기 전 화면 시간, 0~5시간, 기본 0.5)와 항목 8 'Phone_Usage_Purpose'(드롭다운: 'Education', 'Social Media', 'Gaming', 'Browsing', 'Other')를 만들어줘."></label>
+              </div>
+              <div class="line-actions">
+                <button type="button" class="btn add-line">＋ 문장 추가</button>
+                <button type="button" class="btn remove-line">－ 마지막 문장 지우기</button>
+              </div>
+            </section>
+
+            <section class="prompt-group">
+              <h4>3. 일괄 예측(batchPrediction) 노드 직접 연결 명령어 &amp; 결과 출력</h4>
+              <div class="prompt-rows">
+                <label class="prompt-row"><span>1</span><input type="text" value="예측 버튼을 누르면 입력값을 sendDataToOutput([payload])로 전송하고 750ms 기다린 뒤, 상류 전처리·학습 노드는 건드리지 말고(그래디언트 부스팅 모델 고정) 오직 batchPrediction 노드만 단독으로 runNodeAndWait로 실행해 줘."></label>
+                <label class="prompt-row"><span>2</span><input type="text" value="21열/24열로 학습된 모델과 호환되도록 나머지 열은 실제 학습 행 템플릿 값(Age: 13, Gender: 'Female', School_Grade: '9th', ID: 1, Name: 'Shannon Francis', Location: 'Hansonfort' 등)으로 채우고, 실패 시 24열↔21열↔8열 순으로 단독 자동 재시도해 줘."></label>
+                <label class="prompt-row"><span>3</span><input type="text" value="sendDataToOutput 실행 중 샌드박스 화면이 새로고침되어도 중단되지 않게 sessionStorage와 window.name에 진행 상태를 저장해 자동으로 2단계부터 이어받게 해줘."></label>
+                <label class="prompt-row"><span>4</span><input type="text" value="완료되면 getNodeOutputDataset으로 결과를 읽어 마지막 행의 'scored_Addiction_Level' 숫자 값을 10점 만점 디지털 밸런스 진단 리포트에 표시해 줘."></label>
+                <label class="prompt-row"><span>5</span><input type="text" value="화면 아래에 '1️⃣ 📤 전송 데이터(샌드박스)', '2️⃣ 📥 예측 결과(일괄 예측)' JSON과 'batchPrediction 단독 실행 로그'·'24열/21열/8열 선택기'를 볼 수 있는 교실용 디버깅 패널을 넣어줘."></label>
+                <label class="prompt-row"><span>6</span><input type="text" value="빈칸이 있거나 시간 입력이 정상 범위를 벗어나면 실행하지 말고 빨간 한글 경고 상자로 안내해 줘."></label>
+              </div>
+              <div class="line-actions">
+                <button type="button" class="btn add-line">＋ 문장 추가</button>
+                <button type="button" class="btn remove-line">－ 마지막 문장 지우기</button>
+              </div>
+            </section>
+
+            <div class="actions">
+              <button type="button" class="btn copy-student">📋 5차시 2교시 스마트폰 자가진단 웹 앱 제작 요청문 복사</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <details class="gd">
+            <summary>🗂 교사용 지도안 · 5차시 2교시: 스마트폰 자가진단 샌드박스 앱 제작 &amp; 일괄 예측 LLM 요청 (40분)</summary>
+            <p><b>학습 목표</b> <b>샌드박스</b> 노드를 <b>일괄 예측</b>과 연결하고, 앱 개발 LLM에게 8개 핵심 영문 열 이름(<code>Daily_Usage_Hours~Phone_Usage_Purpose</code>)과 학습 템플릿 호환 규칙·일괄 예측 명령어 4단계(<code>scored_Addiction_Level</code>)를 지시해 웹 앱을 제작한다.</p>
+            <div class="gdt">
+              <table>
+                <tr><th>단계</th><th>시간</th><th>교사 활동</th><th>학생 활동</th><th>자료·유의점</th></tr>
+                <tr><td>도입</td><td>6분</td><td>1교시에 학습한 모델 옆에 <b>샌드박스</b> 노드를 놓고 <code>샌드박스 → 일괄 예측</code> 단방향 선을 연결하게 합니다.</td><td><b>샌드박스</b> 노드를 배치하고 연결선을 잇습니다.</td><td>돌아오는 선 연결 금지</td></tr>
+                <tr><td>전개1</td><td>12분</td><td>8개 핵심 습관 영문 열 이름과, 학생의 실제 이름·지역을 묻지 않고 가상 학습 템플릿으로 채워 보내는 개인정보 보호 설계를 설명합니다.</td><td>2단계 표와 전용 요청 블록에서 전송 JSON 규격과 24/21/8열 호환 구조를 확인합니다.</td><td>프리셋 분리 실행 원칙 안내</td></tr>
+                <tr><td>전개2</td><td>15분</td><td>전체 웹 앱 제작 요청문(또는 전용 요청 블록)을 복사해 샌드박스 AI에게 입력하게 합니다.</td><td>AI 스마트폰 자가진단 웹 앱을 생성하고 8개 입력 항목과 프리셋 버튼이 잘 뜨는지 확인합니다.</td><td>실명·거주지 비입력 확인</td></tr>
+                <tr><td>정리</td><td>7분</td><td>앱 초안 화면을 순회 점검하고, 3교시에 배포 노드 3개로 출시한 뒤 확인·수정·개선할 것을 예고합니다.</td><td>제작한 자가진단 앱을 저장하고 3교시 배포를 준비합니다.</td><td>2교시 결과물 저장</td></tr>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <!-- ==================== 3교시 PANE: 배포 노드 3개 + 확인·수정·개선 & 디지털 웰니스 탐구보고서 ==================== -->
+        <div class="pane" data-i="2">
+          <div class="pmt">
+            <b>🚀 3교시 · 앱 배포 후 확인, 오류 수정 &amp; 앱 개선, 그리고 디지털 웰니스·데이터 윤리 탐구보고서 (40분)</b>
+            <p>2교시에 만든 AI 스마트폰 자가진단 앱을 배포 노드 3개(<b>1. 샌드박스(페이지 노드에 넣기), 2. 애플리케이션, 3. 배포</b>)로 발행해요! 배포 후에는 총 사용 시간·SNS·게임·수면 시간을 하나씩 바꿔 실험하며 <b>동작 확인 → 오류 수정 → 앱 개선 → 데이터 윤리 토론</b>까지 완성해요.</p>
+          </div>
+
+          <div class="actions" style="margin:12px 0">
+            <a href="https://application.ai-canvas.io/application/NmIyMjQxNDkxMmE1Y2RiOTE4ZDI0MDE2L25vZGUtcHVibGlzaC0xYjhyMHBqemxjOXo1cWRyOW1tdDVn" target="_blank" rel="noopener" class="btn-live">📱 최종 배포 예시 앱과 비교하기 ↗</a>
+          </div>
+
+          <!-- 1단계: 배포 노드 3개 설명 & 연결 -->
+          <div class="section">1단계 · 배포 노드 설명 듣기 &amp; 스마트폰 자가진단 앱 배포하기 (10분)</div>
+          <p class="muted" style="font-size:16px">1~4차시와 마찬가지로 아래 <b>3개 배포 노드</b>를 순서대로 연결해 내 AI 스마트폰 자가진단 웹 앱을 발행해요.</p>
+
+          <div class="pipe-ascii">📱 1. 샌드박스 (페이지 노드에 넣기) ──→ 🧩 2. 애플리케이션 ──→ 🚀 3. 배포 (스마트폰 자가진단 앱 발행!)</div>
+
+          <div class="node-cards">
+            <div class="ncard">
+              <div class="ntop"><span class="nico">📱</span><b>1. 샌드박스 (페이지 노드에 넣기)</b></div>
+              <span class="nrole">화면 담기 담당</span>
+              <p>2교시에 만든 스마트폰 자가진단 화면을 실제 웹 페이지로 보여주기 위해 <b>페이지</b> 노드 안에 넣어요.</p>
+            </div>
+            <div class="ncard">
+              <div class="ntop"><span class="nico">🧩</span><b>2. 애플리케이션</b></div>
+              <span class="nrole">앱 조립 담당</span>
+              <p>페이지 노드에 담긴 자가진단 화면과 <b>그래디언트 부스팅 회귀</b> 예측 기능을 하나의 완성된 앱으로 묶어요.</p>
+            </div>
+            <div class="ncard">
+              <div class="ntop"><span class="nico">🚀</span><b>3. 배포</b></div>
+              <span class="nrole">세상 공개 담당</span>
+              <p>조립된 애플리케이션을 실제 웹 주소(URL)로 발행해 친구들과 건강한 스마트폰 습관 실험을 공유해요.</p>
+            </div>
+          </div>
+
+          <!-- 2단계: 배포된 앱 동작 확인 -->
+          <div class="section">2단계 · 배포된 자가진단 앱 동작 확인하기 — 디버깅 패널 관찰 (10분)</div>
+          <div class="act-card">
+            <h4><span>확인</span> 배포 후 실제 과의존 지수 예측 테스트 &amp; 디버깅 패널 점검표</h4>
+            <ul class="checks">
+              <li><label><input type="checkbox"><span><b>① 배포 노드 3개 연결 &amp; 실행:</b> <b>샌드박스(페이지 노드에 넣기) → 애플리케이션 → 배포</b>를 연결해 발행하고, 프리셋으로 조건을 채운 뒤 <b>[과의존 지수 예측하기]</b> 버튼을 눌러 테스트했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>② 📤 전송 데이터 확인:</b> 예측 버튼을 누른 뒤 디버깅 패널에서 8개 핵심 영문 열(<code>Daily_Usage_Hours~Phone_Usage_Purpose</code>)과 가상 기본 템플릿이 정확히 전송된 것을 확인했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>③ 📥 예측 결과 확인:</b> <code>scored_Addiction_Level</code> 숫자 값(1.0~10.0점)과 평균(8.88점) 대비 차이, 등급 배지가 정상 표시되는지 확인했어요.</span></label></li>
+              <li><label><input type="checkbox"><span><b>④ 고칠 점 메모:</b> 소수점 시간(예: <code>3.5시간</code>)이 몇 시간 몇 분인지 헷갈리거나, 24시간 초과 입력 경고, 디톡스 추천 기능 등 개선할 점을 찾았어요.</span></label></li>
+            </ul>
+          </div>
+
+          <!-- 3단계: 오류 수정 요청 -->
+          <div class="section">3단계 · 앱 확인 후 발견한 오류 수정하기 (8분)</div>
+          <div class="pmt">
+            <b>🪲 테스트 중 발견한 오류를 [기대와 실제 → 재현 → 수정 요청 → 확인] 양식으로 고쳐요</b>
+            <p>소수점 시간이 몇 시간 몇 분인지 바로 안 보이거나, 30시간 같은 비현실적인 숫자를 넣어도 경고가 안 뜨는 문제를 아래 요청문으로 고쳐요.</p>
+          </div>
+
+          <form class="prompt-form" data-form="debug">
+            <section class="prompt-group">
+              <h4>기대와 실제 &amp; 문제 재현</h4>
+              <div class="prompt-rows">
+                <label class="prompt-row"><span>1</span><input type="text" value="8가지 스마트폰 사용 습관을 입력하고 예측 버튼을 누르면 과의존 지수(1.0~10.0점)와 등급 배지가 깔끔하게 나와야 해."></label>
+                <label class="prompt-row"><span>2</span><input type="text" value="그런데 Daily_Usage_Hours에 3.5를 넣어도 몇 시간 몇 분인지 바로 안 보이고, 수면 시간에 5시간 미만을 넣었을 때 주의 힌트나 범위 초과 한글 경고가 뜨지 않아."></label>
+              </div>
+              <div class="line-actions">
+                <button type="button" class="btn add-line">＋ 문장 추가</button>
+                <button type="button" class="btn remove-line">－ 마지막 문장 지우기</button>
+              </div>
+            </section>
+
+            <section class="prompt-group">
+              <h4>수정 요청 &amp; 수정 확인</h4>
+              <div class="prompt-rows">
+                <label class="prompt-row"><span>1</span><input type="text" value="모든 시간 입력 칸(Daily_Usage_Hours, Sleep_Hours, Time_on_Social_Media, Time_on_Gaming, Screen_Time_Before_Bed) 아래에 'O시간 O분' 변환을 실시간으로 표시해 줘."></label>
+                <label class="prompt-row"><span>2</span><input type="text" value="빈칸이 있거나 하루 24시간을 넘는 비정상 숫자를 입력하면 예측을 멈추고 빨간 한글 경고 상자로 안내해 줘."></label>
+                <label class="prompt-row"><span>3</span><input type="text" value="기존 batchPrediction 연동 코드와 8개 영문 열 이름, 24/21/8열 호환 디버깅 패널은 절대 바꾸지 말고 그대로 유지해 줘."></label>
+              </div>
+              <div class="line-actions">
+                <button type="button" class="btn add-line">＋ 문장 추가</button>
+                <button type="button" class="btn remove-line">－ 마지막 문장 지우기</button>
+              </div>
+            </section>
+
+            <div class="actions">
+              <button type="button" class="btn copy-student">📋 5차시 오류 수정 요청문 복사</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <!-- 4단계: 앱 개선 요청 -->
+          <div class="section">4단계 · 건강한 습관 실험이 재밌어지는 앱 개선하기 (7분)</div>
+          <div class="pmt">
+            <b>✨ 친구들과 '디지털 디톡스 1시간 챌린지'를 실험할 수 있도록 코칭 기능을 업그레이드해요</b>
+            <p>SNS·게임 비중(%) 계산, 1시간 줄이고 수면 30분 늘렸을 때의 예상 점수 개선폭 안내, 최근 5건 진단 기록 비교표를 추가해 보세요.</p>
+          </div>
+
+          <form class="prompt-form" data-form="upgrade">
+            <section class="prompt-group">
+              <h4>추가할 개선 기능 &amp; 지켜야 할 점</h4>
+              <div class="prompt-rows">
+                <label class="prompt-row"><span>1</span><input type="text" value="결과 카드 안에 'SNS+게임 비중(%)', '수면 건강 상태', '습관 확인 빈도' 3개 핵심 지표를 한눈에 보여줘."></label>
+                <label class="prompt-row"><span>2</span><input type="text" value="AI 코칭 카드에 'SNS·게임과 총 사용 시간을 1시간 줄이고 수면을 30분 늘리면 지수가 몇 점으로 내려갈지' 맞춤 개선 가이드를 보여줘."></label>
+                <label class="prompt-row"><span>3</span><input type="text" value="이전 진단 결과와 방금 테스트한 점수를 비교하는 '최근 자가진단 시뮬레이션 기록표(최대 5건)'를 결과 카드 아래에 추가해 줘."></label>
+                <label class="prompt-row"><span>4</span><input type="text" value="기존 batchPrediction 연결 기능, 영문 열 이름, 디버깅 패널은 절대 지우지 말고 그대로 유지해 줘."></label>
+              </div>
+              <div class="line-actions">
+                <button type="button" class="btn add-line">＋ 문장 추가</button>
+                <button type="button" class="btn remove-line">－ 마지막 문장 지우기</button>
+              </div>
+            </section>
+
+            <div class="actions">
+              <button type="button" class="btn copy-student">📋 5차시 앱 개선 요청문 복사</button>
+              <span class="copy-msg" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <!-- 5단계: 핵심 관찰 토론 & 활동지(탐구보고서) -->
+          <div class="section">5단계 · 핵심 관찰 토론 &amp; 활동지 "스마트폰 데이터와 AI 개인정보·편향 윤리" (5분)</div>
+          <div class="act-card">
+            <h4><span>토론</span> 어떤 습관이 점수를 가장 크게 바꿀까? 그리고 이름·지역을 빼야 하는 이유는?</h4>
+            <p style="font-size:15.5px;margin:4px 0">• <b>관찰 질문 1 (통제 실험):</b> 다른 조건을 그대로 두고 <b>하루 총 사용 시간(<code>Daily_Usage_Hours</code>)</b>, <b>SNS·게임 시간</b>, <b>수면 시간(<code>Sleep_Hours</code>)</b> 중 하나씩만 바꿨을 때 <code>Addiction_Level</code> 점수가 얼마나 달라졌나요?</p>
+            <p style="font-size:15.5px;margin:4px 0">• <b>데이터 윤리 질문 2 (개인정보 &amp; 편향):</b> 원본 데이터에는 <code>Name</code>(이름)과 <code>Location</code>(사는 도시)이 들어 있었어요. 만약 학교나 회사가 이 열까지 넣어 'A동네에 사는 학생은 스마트폰 중독 위험이 높다'고 AI로 예측한다면 어떤 불공정함과 사생활 침해가 생길까요?</p>
+          </div>
+
+          <div class="cr-mount" data-cr-lesson="5"></div>
+
+          <div class="warn-box">
+            <b>⚠️ 교실 운영 주의사항 (교사용 체크)</b>
+            <ul>
+              <li><b>정서적 낙인 방지:</b> 학생 본인의 실제 사용 습관을 입력했을 때 높은 점수가 나와도 "너 중독이야"라고 놀리지 않도록, <b>"습관 1시간을 바꾸면 점수가 어떻게 내려가는지 실험하는 시뮬레이터"</b> 관점으로 지도해 주세요.</li>
+              <li><b>동시 실행 충돌 &amp; 프리셋 설계:</b> 프리셋 버튼을 누를 때는 입력 값만 바뀌고 <b>예측하기 버튼을 누를 때만 <code>batchPrediction</code> 1개가 단독 실행</b>되도록 안내해 주세요.</li>
+              <li><b>개인정보 보호:</b> 실제 이름·학교·사는 동네는 입력하지 않으며, 21열/24열 호환을 위해 앱 내부의 가상 기본 템플릿만 사용됨을 안내해 주세요.</li>
+            </ul>
+          </div>
+
+          <details class="gd">
+            <summary>🗂 교사용 지도안 · 5차시 3교시: 앱 배포 후 확인, 수정·개선 &amp; 디지털 웰니스·데이터 윤리 탐구 (40분)</summary>
+            <p><b>학습 목표</b> ① 배포 노드 3개로 AI 스마트폰 자가진단 웹 앱을 발행하고, ② 배포 앱에서 8개 영문 열 전송과 <code>scored_Addiction_Level</code> 예측을 점검하며 오류 수정·개선을 수행하고, ③ 개인정보 식별 열(<code>Name, Location</code>) 제외의 윤리적 이유와 건강한 디지털 습관 전략을 데이터 근거로 설명할 수 있다.</p>
+            <div class="gdt">
+              <table>
+                <tr><th>단계</th><th>시간</th><th>교사 활동</th><th>학생 활동</th><th>자료·유의점</th></tr>
+                <tr><td>도입</td><td>10분</td><td><b>1. 샌드박스(페이지 노드에 넣기) → 2. 애플리케이션 → 3. 배포</b> 3개 노드를 연결해 앱을 발행하게 합니다.</td><td>배포 노드 3개를 연결해 자가진단 앱을 발행하고 프리셋으로 동작을 확인합니다.</td><td>버튼 연타(동시 실행) 주의</td></tr>
+                <tr><td>전개1</td><td>10분</td><td>디버깅 패널에서 전송 JSON과 <code>scored_Addiction_Level</code>을 확인하게 하고, 오류 수정 요청문으로 'O시간 O분' 변환·범위 경고를 고치게 합니다.</td><td>전송·결과 JSON을 확인하고 시간 변환 힌트·경고창 오류를 수정합니다.</td><td>기존 일괄 예측 연동 코드 유지</td></tr>
+                <tr><td>전개2</td><td>10분</td><td>디지털 디톡스 코칭·최근 5건 기록표 등 앱 개선 요청문을 적용하고, 최종 배포 예시 앱과 비교하며 '점수를 2점 낮추는 습관 찾기' 실험을 진행합니다.</td><td>개선된 앱에서 사용 시간·SNS·게임·수면 시간을 바꿔가며 통제 실험을 합니다.</td><td>최종 배포 예시 앱과 비교 · 긍정적 코칭 분위기</td></tr>
+                <tr><td>정리</td><td>10분</td><td>"이름·사는 곳을 AI 학습에서 빼야 하는 이유" 토론 후 크리에이터 탐구 스튜디오(3종 양식 중 택1)를 작성하게 합니다.</td><td>탐구보고서를 작성하고 완성 카드 미리보기·발표로 5차시를 마무리합니다.</td><td>과정 평가(배포·개선) · 결과 평가(탐구보고서)</td></tr>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+
+          </div>
   </section>
   </div>
   <!-- 오른쪽 프레임 · 차시별 쉬운 용어 사전 -->
@@ -3166,7 +4686,7 @@ html,body{overflow-x:clip}
 <div class="gloss-backdrop" id="glossBackdrop"></div>
 <button type="button" class="gloss-fab" id="btnOpenGloss" aria-label="쉬운 용어 사전 열기">📖 용어 사전</button>
 
-<footer class="wrap foot">AI 디지털 리터러시 인쿼리 · 레드 단계 통합 교안 (1~3차시 ML 모델 연동·배포) · 2026</footer>
+<footer class="wrap foot">AI 디지털 리터러시 인쿼리 · 레드 단계 통합 교안 (1~5차시 ML 모델 연동·배포) · 2026</footer>
 <div id="toast" class="toast"></div>
 
 <script>
@@ -3733,7 +5253,452 @@ function initPipeRecord(cfg){
 
 
 /* =========================================================================
-   레드 단계 · 탈(脫)시험지 크리에이터 탐구 스튜디오 (1~8차시 통합)
+   4차시 전용 스크립트 (일괄 예측 블록 복사, 7노드 전처리·분할 기록, 60-Tree GBM 예시 앱)
+   ========================================================================= */
+(function initLesson4(){
+  const copyLlmBtn=$('l4_btnCopyLlmSnippet');
+  if(copyLlmBtn){
+    copyLlmBtn.onclick=()=>{
+      const txt=$('l4_llmSnippetText').textContent.trim();
+      copyTextSafe(txt).then(()=>toast('4차시 유튜브 일괄 예측 명령어 요청 블록을 복사했어요!'));
+    };
+  }
+
+  initPipeRecord({
+    lessonNo: 4, origRows: 500, unit: '편',
+    rowsId: 'l4_prepRows', ratioId: 'l4_splitRatio',
+    badgeId: 'l4_pipeBadge', trBarId: 'l4_trBar', vaBarId: 'l4_vaBar'
+  });
+
+  const YT_CAT_LIST = ['게임', '공부', '음악', '일상', '테크'];
+  const YT_DAY_LIST = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'];
+  const YT_AVG_VIEWS = 67201;
+  const YT_GBM_MODEL = {"init":67201.33,"lr":0.08,"trees":[[[4,3598.5,1,8],[4,1474.0,2,5],[4,776.0,3,4],[-1,-56429.44],[-1,-32565.47],[0,1207107.0,6,7],[-1,-6747.99],[-1,27912.64],[4,11579.5,9,12],[5,953.0,10,11],[-1,43247.56],[-1,102507.21],[4,17942.0,13,14],[-1,154230.67],[-1,232974.47]],[[4,3598.5,1,8],[4,1474.0,2,5],[4,315.0,3,4],[-1,-58534.74],[-1,-35916.94],[0,1207107.0,6,7],[-1,-6208.15],[-1,25679.63],[4,11466.0,9,12],[5,953.0,10,11],[-1,39056.28],[-1,94306.63],[4,17942.0,13,14],[-1,139667.12],[-1,214336.51]],[[4,3598.5,1,8],[4,1474.0,2,5],[4,592.5,3,4],[-1,-49759.15],[-1,-29631.62],[0,1207107.0,6,7],[-1,-5711.5],[-1,23625.26],[4,7556.0,9,12],[0,1006225.5,10,11],[-1,16757.94],[-1,50098.31],[4,17204.5,13,14],[-1,96723.62],[-1,185419.38]],[[4,3598.5,1,8],[4,1474.0,2,5],[4,315.0,3,4],[-1,-49871.23],[-1,-30213.0],[0,607841.0,6,7],[-1,-19505.42],[-1,7186.15],[4,11466.0,9,12],[4,6800.5,10,11],[-1,29372.3],[-1,71050.99],[4,17942.0,13,14],[-1,119742.19],[-1,182356.04]],[[4,3750.0,1,8],[4,1073.5,2,5],[0,151277.5,3,4],[-1,-46124.9],[-1,-33145.87],[0,1207107.0,6,7],[-1,-9522.69],[-1,19917.81],[4,11579.5,9,12],[0,1006225.5,10,11],[-1,14315.06],[-1,53568.52],[4,17942.0,13,14],[-1,112309.94],[-1,167767.56]],[[4,3750.0,1,8],[4,1474.0,2,5],[0,546311.0,3,4],[-1,-38100.52],[-1,-21511.72],[0,607841.0,6,7],[-1,-17183.17],[-1,6795.15],[4,7556.0,9,12],[0,1006225.5,10,11],[-1,11588.89],[-1,40018.4],[4,17204.5,13,14],[-1,76610.36],[-1,145274.72]],[[4,3522.5,1,8],[4,1073.5,2,5],[4,255.5,3,4],[-1,-39856.55],[-1,-28245.61],[4,1986.5,6,7],[-1,-14123.4],[-1,5484.3],[4,7556.0,9,12],[0,1006225.5,10,11],[-1,9344.67],[-1,36441.47],[4,11579.5,13,14],[-1,60661.5],[-1,109232.59]],[[4,4903.5,1,8],[4,1986.5,2,5],[4,938.0,3,4],[-1,-31467.8],[-1,-13710.68],[0,786843.0,6,7],[-1,-4636.92],[-1,15200.14],[4,11579.5,9,12],[5,1094.5,10,11],[-1,29010.93],[-1,77990.57],[4,17942.0,13,14],[-1,87612.61],[-1,133985.57]],[[0,1078866.5,1,8],[4,1781.5,2,5],[0,179163.5,3,4],[-1,-33008.51],[-1,-19303.17],[6,0.5,6,7],[-1,-5484.9],[-1,22783.93],[4,6730.0,9,12],[3,21.5,10,11],[-1,15370.76],[-1,55357.88],[4,17204.5,13,14],[-1,61738.11],[-1,115255.24]],[[4,3522.5,1,8],[4,1073.5,2,5],[0,109038.0,3,4],[-1,-32435.18],[-1,-22424.63],[0,605158.0,6,7],[-1,-17233.83],[-1,1682.15],[4,6800.5,9,12],[0,1006225.5,10,11],[-1,5535.41],[-1,26201.79],[4,11579.5,13,14],[-1,45457.06],[-1,85850.44]],[[4,2813.5,1,8],[4,949.5,2,5],[4,248.0,3,4],[-1,-29259.99],[-1,-20799.06],[0,1216411.5,6,7],[-1,-9359.29],[-1,14772.46],[4,6800.5,9,12],[8,0.5,10,11],[-1,23365.76],[-1,1709.02],[4,11579.5,13,14],[-1,41820.5],[-1,78982.41]],[[4,4903.5,1,8],[4,1986.5,2,5],[4,768.5,3,4],[-1,-23490.25],[-1,-11157.6],[6,0.5,6,7],[-1,629.26],[-1,16930.94],[5,953.0,9,12],[1,2292.0,10,11],[-1,18382.82],[-1,66609.9],[0,1210513.0,13,14],[-1,19137.74],[-1,69731.42]],[[0,1078866.5,1,8],[4,1781.5,2,5],[0,586641.0,3,4],[-1,-21780.12],[-1,-11529.89],[6,0.5,6,7],[-1,-5550.84],[-1,18718.06],[5,953.0,9,12],[1,2276.0,10,11],[-1,14359.82],[-1,63248.94],[2,27.5,13,14],[-1,73769.62],[-1,36128.78]],[[4,5794.5,1,8],[4,1986.5,2,5],[0,586641.0,3,4],[-1,-19600.76],[-1,-8711.57],[8,0.5,6,7],[-1,11053.32],[-1,-3555.14],[4,11466.0,9,12],[8,0.5,10,11],[-1,48149.56],[-1,16469.08],[2,22.5,13,14],[-1,75983.85],[-1,41999.41]],[[0,1078866.5,1,8],[4,1371.0,2,5],[0,109038.0,3,4],[-1,-22366.28],[-1,-13539.43],[6,0.5,6,7],[-1,-6728.32],[-1,16251.64],[4,5108.0,9,12],[3,21.5,10,11],[-1,5538.21],[-1,54093.54],[4,17204.5,13,14],[-1,34583.61],[-1,78639.6]],[[4,2813.5,1,8],[4,1073.5,2,5],[0,109038.0,3,4],[-1,-20576.98],[-1,-13765.37],[0,1216411.5,6,7],[-1,-6527.46],[-1,10899.73],[4,9276.5,9,12],[5,1265.0,10,11],[-1,9494.37],[-1,60276.33],[0,1252367.0,13,14],[-1,13851.49],[-1,55147.59]],[[0,1078866.5,1,8],[0,609392.0,2,5],[4,363.0,3,4],[-1,-18299.52],[-1,-11647.69],[6,0.5,6,7],[-1,-6092.59],[-1,7836.87],[5,965.0,9,12],[2,32.5,10,11],[-1,23342.65],[-1,1784.07],[2,26.5,13,14],[-1,57344.87],[-1,29985.56]],[[4,5794.5,1,8],[4,1986.5,2,5],[4,792.0,3,4],[-1,-14803.55],[-1,-6912.16],[3,21.5,6,7],[-1,2465.37],[-1,28123.03],[2,40.5,9,12],[4,17204.5,10,11],[-1,27925.78],[-1,64438.9],[1,1480.5,13,14],[-1,7362.02],[-1,-14922.91]],[[4,3522.5,1,8],[0,605158.0,2,5],[4,363.0,3,4],[-1,-15651.27],[-1,-10202.54],[8,0.5,6,7],[-1,2647.04],[-1,-10403.14],[4,11466.0,9,12],[7,0.5,10,11],[-1,8600.71],[-1,34867.33],[5,1890.5,13,14],[-1,35287.58],[-1,67517.21]],[[0,1078866.5,1,8],[0,605158.0,2,5],[0,70952.0,3,4],[-1,-15072.92],[-1,-10109.48],[2,24.5,6,7],[-1,5340.5],[-1,-6188.72],[2,32.5,9,12],[2,14.5,10,11],[-1,5709.28],[-1,33232.54],[1,2091.0,13,14],[-1,7037.61],[-1,-30739.76]],[[4,5673.0,1,8],[0,794522.0,2,5],[4,1474.0,3,4],[-1,-10737.01],[-1,-3499.82],[8,0.5,6,7],[-1,10373.43],[-1,-4525.33],[4,17204.5,9,12],[1,1848.5,10,11],[-1,12291.28],[-1,37463.12],[-1,53748.39]],[[4,2813.5,1,8],[5,398.0,2,5],[4,792.0,3,4],[-1,-11038.25],[-1,-4441.96],[1,839.0,6,7],[-1,-5757.34],[-1,37167.14],[2,26.5,9,12],[2,20.5,10,11],[-1,12707.39],[-1,39145.38],[7,0.5,13,14],[-1,-1752.73],[-1,22144.45]],[[4,5794.5,1,8],[0,792162.5,2,5],[0,605158.0,3,4],[-1,-9512.5],[-1,-3324.92],[8,0.5,6,7],[-1,9293.87],[-1,-4267.86],[5,1779.0,9,12],[1,1848.5,10,11],[-1,9223.34],[-1,33933.05],[3,7.0,13,14],[-1,37190.54],[-1,50692.86]],[[4,4239.0,1,6],[0,1496129.0,2,5],[4,2013.5,3,4],[-1,-7227.61],[-1,3516.57],[-1,-40608.77],[2,26.5,7,10],[4,17204.5,8,9],[-1,19413.67],[-1,55911.94],[12,0.5,11,12],[-1,7066.6],[-1,-23943.76]],[[0,1078866.5,1,8],[0,605158.0,2,5],[2,28.5,3,4],[-1,-6375.34],[-1,-10462.98],[6,0.5,6,7],[-1,-4971.78],[-1,6417.71],[5,987.5,9,12],[1,2276.0,10,11],[-1,4880.03],[-1,42328.0],[3,17.5,13,14],[-1,33967.43],[-1,6400.55]],[[4,6260.0,1,8],[4,1781.5,2,5],[4,592.5,3,4],[-1,-8829.27],[-1,-4664.45],[2,28.5,6,7],[-1,8490.43],[-1,-4000.55],[0,1473197.5,9,12],[0,997220.5,10,11],[-1,-1772.18],[-1,27978.04],[2,21.5,13,14],[-1,-2620.09],[-1,-17781.11]],[[0,794522.0,1,8],[0,605158.0,2,5],[2,28.5,3,4],[-1,-5563.13],[-1,-9064.92],[0,747826.0,6,7],[-1,1203.3],[-1,-8719.43],[5,1017.5,9,12],[1,2267.5,10,11],[-1,2809.76],[-1,28053.88],[1,1329.0,13,14],[-1,32994.6],[-1,13016.66]],[[4,3522.5,1,8],[5,368.5,2,5],[5,231.5,3,4],[-1,-3495.02],[-1,-10659.66],[0,735790.0,6,7],[-1,-3800.52],[-1,16009.01],[2,26.5,9,12],[2,23.5,10,11],[-1,12598.03],[-1,60733.08],[12,0.5,13,14],[-1,5735.76],[-1,-21947.53]],[[0,1078866.5,1,8],[0,609392.0,2,5],[4,3019.0,3,4],[-1,-5891.12],[-1,-14632.16],[6,0.5,6,7],[-1,-4545.73],[-1,6577.44],[2,32.5,9,12],[2,20.5,10,11],[-1,6525.7],[-1,26166.53],[1,2091.0,13,14],[-1,3746.59],[-1,-29551.22]],[[4,2277.5,1,8],[6,0.5,2,5],[2,8.5,3,4],[-1,5107.35],[-1,-7395.37],[4,1290.0,6,7],[-1,-6043.31],[-1,8004.78],[2,27.5,9,12],[4,17204.5,10,11],[-1,9264.99],[-1,45117.38],[7,0.5,13,14],[-1,-3240.05],[-1,15601.9]],[[4,5794.5,1,8],[0,792162.5,2,5],[0,70952.0,3,4],[-1,-7548.11],[-1,-3396.17],[0,1496129.0,6,7],[-1,3577.19],[-1,-20471.7],[1,259.5,9,10],[-1,37744.15],[1,874.5,11,12],[-1,-6745.8],[-1,14377.56]],[[4,5794.5,1,8],[4,2277.5,2,5],[2,37.5,3,4],[-1,-2776.63],[-1,-6832.9],[5,183.0,6,7],[-1,14442.87],[-1,-1197.56],[1,259.5,9,10],[-1,34724.62],[1,874.5,11,12],[-1,-6206.13],[-1,13227.35]],[[4,9276.5,1,6],[5,1265.0,2,5],[4,1781.5,3,4],[-1,-4179.16],[-1,1178.62],[-1,27564.98],[3,17.5,7,10],[0,1245680.0,8,9],[-1,-2766.21],[-1,28220.44],[-1,-9528.16]],[[0,1078866.5,1,8],[6,0.5,2,5],[2,28.5,3,4],[-1,-1919.3],[-1,-6432.06],[4,1458.5,6,7],[-1,-4020.2],[-1,11661.6],[0,1473197.5,9,12],[4,6257.0,10,11],[-1,3709.44],[-1,18179.18],[1,706.0,13,14],[-1,15666.36],[-1,-19215.68]],[[0,792162.5,1,8],[0,768303.0,2,5],[0,605158.0,3,4],[-1,-4286.59],[-1,720.68],[5,76.5,6,7],[-1,-565.18],[-1,-12001.65],[4,17204.5,9,12],[7,0.5,10,11],[-1,1393.51],[-1,14560.12],[-1,29142.37]],[[4,3522.5,1,8],[5,368.5,2,5],[5,231.5,3,4],[-1,-1670.0],[-1,-9388.91],[2,22.5,6,7],[-1,-4563.53],[-1,14138.71],[5,183.5,9,10],[-1,38699.43],[1,192.0,11,12],[-1,31194.67],[-1,2636.94]],[[5,1779.0,1,8],[4,2277.5,2,5],[11,0.5,3,4],[-1,-2105.37],[-1,-7146.97],[2,27.5,6,7],[-1,6763.58],[-1,-1504.69],[3,7.0,9,10],[-1,15622.5],[-1,30688.15]],[[4,11001.0,1,8],[5,1094.5,2,5],[6,0.5,3,4],[-1,-2669.22],[-1,2049.46],[1,1881.5,6,7],[-1,5734.19],[-1,27218.96],[5,1890.5,9,12],[5,1113.5,10,11],[-1,20850.31],[-1,-7125.73],[-1,32403.73]],[[4,17204.5,1,8],[0,792162.5,2,5],[2,24.5,3,4],[-1,-680.79],[-1,-3857.85],[8,0.5,6,7],[-1,6904.44],[-1,-1934.91],[-1,24351.48]],[[4,11001.0,1,8],[7,0.5,2,5],[6,0.5,3,4],[-1,-3768.71],[-1,1792.24],[0,1318566.5,6,7],[-1,2363.92],[-1,32935.95],[5,1890.5,9,12],[5,1113.5,10,11],[-1,18245.31],[-1,-7219.71],[-1,29404.21]],[[4,2277.5,1,8],[0,995951.5,2,5],[4,617.0,3,4],[-1,-3817.86],[-1,-95.42],[0,1195183.0,6,7],[-1,-21984.68],[-1,1060.25],[2,27.5,9,12],[2,20.5,10,11],[-1,2304.22],[-1,17801.46],[7,0.5,13,14],[-1,-3795.46],[-1,10365.17]],[[4,17942.0,1,8],[0,792162.5,2,5],[0,775194.5,3,4],[-1,-1833.65],[-1,-8225.81],[1,2267.5,6,7],[-1,1197.02],[-1,17469.24],[-1,25209.1]],[[5,1779.0,1,8],[0,605158.0,2,5],[4,3019.0,3,4],[-1,-2390.37],[-1,-13475.35],[8,0.5,6,7],[-1,3595.0],[-1,-2183.5],[3,7.0,9,10],[-1,9876.5],[-1,23439.42]],[[4,5794.5,1,6],[0,1496129.0,2,5],[0,1402690.0,3,4],[-1,-925.96],[-1,18283.59],[-1,-18854.03],[1,259.5,7,8],[-1,27068.56],[1,874.5,9,10],[-1,-8847.81],[-1,7797.52]],[[4,17204.5,1,8],[0,1484818.5,2,5],[4,2306.5,3,4],[-1,-1927.3],[-1,3120.1],[1,706.0,6,7],[-1,18834.1],[-1,-22296.13],[-1,18794.09]],[[2,27.5,1,8],[2,20.5,2,5],[12,0.5,3,4],[-1,-2624.76],[-1,8831.13],[4,1747.0,6,7],[-1,-2087.67],[-1,18760.38],[1,1964.5,9,12],[1,1919.5,10,11],[-1,-1345.73],[-1,18865.05],[0,977010.0,13,14],[-1,-1994.77],[-1,-22416.92]],[[4,17942.0,1,8],[2,14.5,2,5],[1,428.0,3,4],[-1,6117.14],[-1,-5886.63],[2,24.5,6,7],[-1,6344.86],[-1,-1675.95],[-1,20870.61]],[[5,1832.5,1,8],[0,792162.5,2,5],[1,886.0,3,4],[-1,344.89],[-1,-2611.66],[1,2267.5,6,7],[-1,611.43],[-1,16024.69],[-1,15831.02]],[[0,1473197.5,1,8],[4,6260.0,2,5],[4,5916.5,3,4],[-1,-303.25],[-1,-18722.02],[1,874.5,6,7],[-1,-3682.72],[-1,13975.13],[1,706.0,9,10],[-1,11803.63],[4,4556.5,11,12],[-1,-34985.1],[-1,-8480.95]],[[4,17942.0,1,8],[7,0.5,2,5],[6,0.5,3,4],[-1,-2661.37],[-1,1765.03],[0,1318566.5,6,7],[-1,2022.92],[-1,27507.46],[-1,18432.35]],[[2,27.5,1,8],[2,20.5,2,5],[12,0.5,3,4],[-1,-2513.15],[-1,8196.4],[1,2272.5,6,7],[-1,6434.15],[-1,39190.46],[1,1964.5,9,12],[1,1919.5,10,11],[-1,-1048.89],[-1,17317.02],[0,977010.0,13,14],[-1,-1530.91],[-1,-20846.05]],[[0,792162.5,1,8],[1,886.0,2,5],[3,14.5,3,4],[-1,-3032.44],[-1,4941.9],[3,11.5,6,7],[-1,-56.65],[-1,-4824.96],[0,1473197.5,9,12],[1,2261.0,10,11],[-1,2125.36],[-1,18588.23],[1,471.5,13,14],[-1,18131.65],[-1,-13875.77]],[[4,17204.5,1,8],[2,14.5,2,5],[1,428.0,3,4],[-1,5373.44],[-1,-5171.76],[2,24.5,6,7],[-1,5431.9],[-1,-1414.72],[-1,14777.19]],[[5,1832.5,1,8],[7,0.5,2,5],[5,226.0,3,4],[-1,817.04],[-1,-3721.15],[0,735617.0,6,7],[-1,-2546.29],[-1,9096.81],[-1,13370.82]],[[4,3522.5,1,8],[0,1363316.0,2,5],[0,1207107.0,3,4],[-1,-1228.01],[-1,6942.72],[5,243.0,6,7],[-1,7370.48],[-1,-31503.83],[5,183.5,9,10],[-1,35441.62],[1,192.0,11,12],[-1,23722.67],[-1,246.6]],[[4,17942.0,1,8],[2,14.5,2,5],[1,428.0,3,4],[-1,4708.72],[-1,-4730.01],[2,24.5,6,7],[-1,4975.73],[-1,-1271.56],[-1,16217.29]],[[0,1473197.5,1,8],[0,1369801.5,2,5],[0,1363316.0,3,4],[-1,99.29],[-1,-24295.11],[4,4525.5,6,7],[-1,917.57],[-1,27268.34],[1,706.0,9,10],[-1,10226.47],[4,4556.5,11,12],[-1,-30208.12],[-1,-7132.54]],[[4,2246.5,1,8],[0,997057.5,2,5],[4,2114.5,3,4],[-1,-405.34],[-1,-12132.87],[3,15.5,6,7],[-1,-1564.84],[-1,-22119.64],[5,183.0,9,12],[1,1004.0,10,11],[-1,-823.6],[-1,23266.4],[7,0.5,13,14],[-1,-1962.64],[-1,7354.83]],[[0,1473197.5,1,8],[0,1369801.5,2,5],[0,1363316.0,3,4],[-1,92.87],[-1,-22200.85],[3,7.0,6,7],[-1,30679.19],[-1,3764.63],[1,471.5,9,10],[-1,15834.21],[2,22.5,11,12],[-1,-19991.12],[-1,-2574.03]],[[4,3522.5,1,8],[11,0.5,2,5],[5,368.5,3,4],[-1,-684.36],[-1,6308.27],[5,277.0,6,7],[-1,-2381.53],[-1,-15162.71],[5,183.5,9,10],[-1,30429.12],[4,3763.5,11,12],[-1,16735.38],[-1,-79.21]]]};
+
+  function predictYoutubeGBM(p) {
+    const vec = [
+      p['구독자수'], p['영상길이_초'], p['제목글자수'], p['업로드시간'], p['좋아요수'], p['댓글수']
+    ];
+    for (const c of YT_CAT_LIST) vec.push(p['카테고리'] === c ? 1 : 0);
+    for (const d of YT_DAY_LIST) vec.push(p['요일'] === d ? 1 : 0);
+
+    let val = YT_GBM_MODEL.init;
+    const lr = YT_GBM_MODEL.lr;
+    for (const nodes of YT_GBM_MODEL.trees) {
+      let idx = 0;
+      while (nodes[idx][0] !== -1) {
+        const n = nodes[idx];
+        idx = vec[n[0]] <= n[1] ? n[2] : n[3];
+      }
+      val += lr * nodes[idx][1];
+    }
+    return Math.max(100, Math.round(val));
+  }
+
+  function syncL4Hints() {
+    if (!$('l4_d_sub')) return;
+    const sub = Number($('l4_d_sub').value) || 0;
+    $('l4_h_sub').textContent = `약 ${(sub / 10000).toFixed(1)}만 명`;
+
+    const sec = Number($('l4_d_len').value) || 0;
+    $('l4_h_len').textContent = `${Math.floor(sec / 60)}분 ${Math.floor(sec % 60)}초`;
+
+    const tl = Number($('l4_d_title').value) || 0;
+    if (tl >= 15 && tl <= 25) {
+      $('l4_h_title').style.color = '#b45309';
+      $('l4_h_title').style.fontWeight = '800';
+      $('l4_h_title').textContent = '✨ 15~25자 황금구간 적중! (1.56배)';
+    } else {
+      $('l4_h_title').style.color = '#6e5e60';
+      $('l4_h_title').style.fontWeight = '600';
+      $('l4_h_title').textContent = '황금구간(15~25자)과 비교해 보세요';
+    }
+
+    const hr = Math.max(0, Math.min(23, Number($('l4_d_hour').value) || 0));
+    $('l4_h_hour').textContent = hr < 12 ? `오전 ${hr === 0 ? 12 : hr}시` : `오후 ${hr === 12 ? 12 : hr - 12}시`;
+  }
+
+  ['l4_d_sub', 'l4_d_len', 'l4_d_title', 'l4_d_hour'].forEach(id => {
+    if ($(id)) $(id).addEventListener('input', syncL4Hints);
+  });
+
+  const demoBtn=$('l4_demoToggleBtn'), demoBox=$('l4_demoAppBox'), demoClose=$('l4_demoCloseBtn');
+  if(demoBtn && demoBox){
+    const toggleDemo=()=>{
+      const open=demoBox.hidden;
+      demoBox.hidden=!open;
+      demoBtn.classList.toggle('active',open);
+      demoBtn.setAttribute('aria-expanded',open?'true':'false');
+      demoBtn.querySelector('b').textContent=open?'예시 앱 닫기':'예시 앱 보기 (유튜버 미리보기)';
+    };
+    demoBtn.onclick=toggleDemo;
+    if(demoClose) demoClose.onclick=toggleDemo;
+  }
+
+  function runYoutubeDemo() {
+    if (!$('l4_d_sub')) return;
+    syncL4Hints();
+    const payload = {
+      '구독자수': Math.max(0, Math.round(Number($('l4_d_sub').value) || 0)),
+      '카테고리': $('l4_d_cat').value || '게임',
+      '영상길이_초': Math.max(1, Math.round(Number($('l4_d_len').value) || 600)),
+      '제목글자수': Math.max(1, Math.round(Number($('l4_d_title').value) || 20)),
+      '요일': $('l4_d_day').value || '수요일',
+      '업로드시간': Math.max(0, Math.min(23, Math.round(Number($('l4_d_hour').value) || 0))),
+      '좋아요수': Math.max(0, Math.round(Number($('l4_d_like').value) || 0)),
+      '댓글수': Math.max(0, Math.round(Number($('l4_d_comm').value) || 0))
+    };
+    $('l4_d_json').textContent = JSON.stringify(payload, null, 2);
+
+    const views = predictYoutubeGBM(payload);
+    const diff = views - YT_AVG_VIEWS;
+    const diffPct = ((diff / YT_AVG_VIEWS) * 100).toFixed(1);
+    const man = (views / 10000).toFixed(1);
+
+    $('l4_d_meta').textContent = `${payload['카테고리']} · ${payload['요일']} ${payload['업로드시간']}시`;
+    $('l4_d_views').textContent = `${views.toLocaleString()}회 (약 ${man}만회)`;
+
+    const diffEl = $('l4_d_diff');
+    if (diff >= 0) {
+      diffEl.style.color = '#6ee7b7';
+      diffEl.textContent = `전체 평균(67,201회)보다 +${diff.toLocaleString()}회 (+${diffPct}%)`;
+    } else {
+      diffEl.style.color = '#fda4af';
+      diffEl.textContent = `전체 평균(67,201회)보다 ${diff.toLocaleString()}회 (${diffPct}%)`;
+    }
+
+    const YT_MAX_METER = 300000;
+    let grade = '🌱 새싹 성장 영상';
+    let shortTier = '새싹';
+    let tierBg = '#4ade80', tierInk = '#052e16', pinBorder = '#22c55e';
+    if (views >= 200000) {
+      grade = '👑 메가 히트 떡상!';
+      shortTier = '메가 히트 떡상';
+      tierBg = '#a855f7'; tierInk = '#ffffff'; pinBorder = '#a855f7';
+    } else if (views >= 120000) {
+      grade = '🏆 실버 떡상 예감!';
+      shortTier = '실버 떡상';
+      tierBg = '#e11d48'; tierInk = '#ffffff'; pinBorder = '#e11d48';
+    } else if (views >= YT_AVG_VIEWS) {
+      grade = '🔥 인기 급상승 영상';
+      shortTier = '인기 급상승';
+      tierBg = '#fde047'; tierInk = '#18181b'; pinBorder = '#f59e0b';
+    }
+    const gEl = $('l4_d_grade');
+    gEl.textContent = grade;
+    gEl.style.background = tierBg;
+    gEl.style.color = tierInk;
+
+    const rawPct = views <= 0 ? 0 : (views / YT_MAX_METER) * 100;
+    const pct = Math.max(0, Math.min(100, rawPct));
+    $('l4_d_barMask').style.width = (100 - pct).toFixed(2) + '%';
+    $('l4_d_barPin').style.left = pct.toFixed(2) + '%';
+    $('l4_d_barPin').style.borderColor = pinBorder;
+    $('l4_d_track').setAttribute('aria-valuenow', String(Math.min(views, YT_MAX_METER)));
+    $('l4_d_barMeta').textContent = views > YT_MAX_METER
+      ? `100% (30만+ 최대 초과) · ${shortTier}`
+      : `${pct.toFixed(1)}% · ${shortTier}`;
+
+    const notes = [];
+    if (payload['제목글자수'] >= 15 && payload['제목글자수'] <= 25) notes.push('✨ 제목 15~25자 황금구간 적중');
+    else notes.push(`📝 제목 ${payload['제목글자수']}자 (15~25자로 바꾸면 상승 가능)`);
+    if (payload['좋아요수'] >= 4000) notes.push('❤️ 초기 좋아요 반응 강세');
+    else if (payload['좋아요수'] < 500) notes.push('❤️ 초기 좋아요 반응 약함');
+    if (payload['구독자수'] >= 1000000) notes.push('👑 100만 대형 채널 버프');
+    if (payload['카테고리'] === '음악' || payload['카테고리'] === '공부') notes.push(`🎯 인기 카테고리(${payload['카테고리']})`);
+    $('l4_d_factor').textContent = '🔎 AI 분석 포인트 — ' + notes.join(' · ');
+    $('l4_demoMlPanel').hidden = false;
+  }
+
+  function applyL4PresetOnly(p, label) {
+    $('l4_d_sub').value = p.sub;
+    $('l4_d_cat').value = p.cat;
+    $('l4_d_len').value = p.len;
+    $('l4_d_title').value = p.title;
+    $('l4_d_day').value = p.day;
+    $('l4_d_hour').value = p.hour;
+    $('l4_d_like').value = p.like;
+    $('l4_d_comm').value = p.comm;
+    syncL4Hints();
+    if ($('l4_demoPresetNote')) {
+      $('l4_demoPresetNote').textContent = `✅ [${label}] 조건을 채웠어요! 노란색 [🚀 그래디언트 부스팅 조회수 예측] 버튼을 눌러 결과를 확인하세요.`;
+    }
+    toast(`[${label}] 조건을 채웠어요! 조회수 예측 버튼을 눌러 실행해 보세요.`);
+  }
+
+  if ($('l4_demoRunBtn')) $('l4_demoRunBtn').onclick = () => {
+    runYoutubeDemo();
+    if ($('l4_demoPresetNote')) {
+      $('l4_demoPresetNote').textContent = '📊 60-Tree 그래디언트 부스팅 회귀 예측 완료! 조건을 바꾼 뒤 다시 예측 버튼을 눌러 비교해 보세요.';
+    }
+  };
+  if ($('l4_demoPreViral')) $('l4_demoPreViral').onclick = () => applyL4PresetOnly(
+    { sub: 1400000, cat: '음악', len: 1320, title: 21, day: '토요일', hour: 20, like: 7500, comm: 820 },
+    '🚀 떡상 예감 음악'
+  );
+  if ($('l4_demoPreGame')) $('l4_demoPreGame').onclick = () => applyL4PresetOnly(
+    { sub: 1150000, cat: '게임', len: 1450, title: 20, day: '수요일', hour: 19, like: 4200, comm: 450 },
+    '🎮 인기 게임 유튜버'
+  );
+  if ($('l4_demoPreStudy')) $('l4_demoPreStudy').onclick = () => applyL4PresetOnly(
+    { sub: 550000, cat: '공부', len: 1100, title: 22, day: '목요일', hour: 21, like: 2300, comm: 290 },
+    '📚 공부 꿀팁 채널'
+  );
+  if ($('l4_demoPreNewbie')) $('l4_demoPreNewbie').onclick = () => applyL4PresetOnly(
+    { sub: 50000, cat: '일상', len: 600, title: 18, day: '금요일', hour: 18, like: 180, comm: 22 },
+    '🌱 초보 첫 영상'
+  );
+  if ($('l4_demoRandBtn')) $('l4_demoRandBtn').onclick = () => {
+    const sub = Math.round((20000 + Math.random() * 1480000) / 1000) * 1000;
+    const tl = Math.floor(8 + Math.random() * 38);
+    const est = sub * (0.04 + Math.random() * 0.09) * (tl >= 15 && tl <= 25 ? 1.35 : 0.95);
+    applyL4PresetOnly({
+      sub,
+      cat: YT_CAT_LIST[Math.floor(Math.random() * YT_CAT_LIST.length)],
+      len: Math.round((120 + Math.random() * 2100) / 10) * 10,
+      title: tl,
+      day: YT_DAY_LIST[Math.floor(Math.random() * YT_DAY_LIST.length)],
+      hour: Math.floor(Math.random() * 24),
+      like: Math.max(15, Math.round((est * (0.025 + Math.random() * 0.035)) / 10) * 10),
+      comm: Math.max(1, Math.round((est * (0.002 + Math.random() * 0.005)) / 5) * 5)
+    }, '🎲 랜덤 조건');
+  };
+
+  runYoutubeDemo();
+})();
+
+
+/* =========================================================================
+   5차시 전용 스크립트 (일괄 예측 블록 복사, 7노드 전처리·분할 기록, 60-Tree GBM 예시 앱)
+   ========================================================================= */
+(function initLesson5(){
+  const copyLlmBtn=$('l5_btnCopyLlmSnippet');
+  if(copyLlmBtn){
+    copyLlmBtn.onclick=()=>{
+      const txt=$('l5_llmSnippetText').textContent.trim();
+      copyTextSafe(txt).then(()=>toast('5차시 스마트폰 자가진단 일괄 예측 명령어 요청 블록을 복사했어요!'));
+    };
+  }
+
+  initPipeRecord({
+    lessonNo: 5, origRows: 3000, unit: '명',
+    rowsId: 'l5_prepRows', ratioId: 'l5_splitRatio',
+    badgeId: 'l5_pipeBadge', trBarId: 'l5_trBar', vaBarId: 'l5_vaBar'
+  });
+
+  const PH_PURPOSES = ['Education', 'Social Media', 'Gaming', 'Browsing', 'Other'];
+  const PH_PURPOSE_KO = {
+    'Education': '📚 Education',
+    'Social Media': '💬 Social Media',
+    'Gaming': '🎮 Gaming',
+    'Browsing': '🌐 Browsing',
+    'Other': '📱 Other'
+  };
+  const PH_AVG_SCORE = 8.88;
+  const PH_GBM_MODEL = {"init":8.8819,"lr":0.08,"trees":[[[0,3.95,1,8],[3,12.5,2,5],[1,3.35,3,4],[-1,-2.4407],[-1,-0.3594],[0,2.45,6,7],[-1,-1.6319],[-1,-0.1073],[0,5.35,9,12],[3,10.5,10,11],[-1,-0.6301],[-1,0.4662],[1,0.85,13,14],[-1,-0.2708],[-1,0.9281]],[[0,3.65,1,8],[2,0.85,2,5],[3,8.5,3,4],[-1,-3.8608],[-1,-2.2799],[0,0.85,6,7],[-1,-3.3468],[-1,-0.8484],[0,5.35,9,12],[3,10.5,10,11],[-1,-0.7148],[-1,0.3978],[1,1.25,13,14],[-1,0.0868],[-1,0.8797]],[[0,3.95,1,8],[2,0.85,2,5],[0,2.55,3,4],[-1,-3.3644],[-1,-1.828],[3,11.5,6,7],[-1,-1.5102],[-1,-0.2176],[1,1.35,9,12],[0,5.85,10,11],[-1,-1.0231],[-1,0.4086],[0,5.25,13,14],[-1,0.2507],[-1,0.8043]],[[0,3.65,1,8],[1,2.75,2,5],[3,12.5,3,4],[-1,-2.3796],[-1,-1.0237],[0,1.75,6,7],[-1,-1.8062],[-1,-0.0784],[0,5.65,9,12],[3,10.5,10,11],[-1,-0.6045],[-1,0.4076],[1,1.25,13,14],[-1,0.183],[-1,0.7851]],[[0,3.65,1,8],[2,0.85,2,5],[4,73.5,3,4],[-1,-2.9293],[-1,-1.5986],[0,0.85,6,7],[-1,-2.8591],[-1,-0.6261],[1,1.85,9,12],[0,5.75,10,11],[-1,-0.743],[-1,0.4702],[2,1.25,13,14],[-1,0.2357],[-1,0.7462]],[[0,4.25,1,8],[3,12.5,2,5],[1,3.35,3,4],[-1,-1.696],[-1,0.0283],[0,2.45,6,7],[-1,-1.1227],[-1,0.1098],[1,1.05,9,12],[0,5.75,10,11],[-1,-1.2993],[-1,0.1603],[3,7.5,13,14],[-1,0.0395],[-1,0.6074]],[[0,2.95,1,8],[2,2.15,2,5],[4,77.5,3,4],[-1,-2.5958],[-1,-1.1095],[1,1.55,6,7],[-1,-1.9426],[-1,0.0278],[0,4.65,9,12],[2,1.15,10,11],[-1,-0.8875],[-1,0.1315],[1,0.85,13,14],[-1,-0.5931],[-1,0.5179]],[[0,4.15,1,8],[4,106.5,2,5],[3,12.5,3,4],[-1,-1.7054],[-1,-0.4896],[1,2.05,6,7],[-1,-0.5868],[-1,0.3954],[1,1.85,9,12],[0,5.75,10,11],[-1,-0.6082],[-1,0.3737],[2,1.25,13,14],[-1,0.2846],[-1,0.6522]],[[0,2.95,1,8],[2,2.55,2,5],[4,106.5,3,4],[-1,-1.8912],[-1,-0.5183],[1,2.45,6,7],[-1,-0.314],[-1,0.6953],[2,1.35,9,12],[0,5.35,10,11],[-1,-0.5607],[-1,0.3434],[4,75.5,13,14],[-1,0.2138],[-1,0.6335]],[[0,2.65,1,8],[2,2.05,2,5],[4,77.5,3,4],[-1,-2.4042],[-1,-1.1404],[1,1.85,6,7],[-1,-1.3954],[-1,0.0514],[3,9.5,9,12],[0,5.85,10,11],[-1,-0.6741],[-1,0.3175],[1,1.15,13,14],[-1,-0.3908],[-1,0.4296]],[[0,4.25,1,8],[1,2.65,2,5],[5,7.05,3,4],[-1,-0.6052],[-1,-1.8413],[0,1.75,6,7],[-1,-1.1905],[-1,0.2084],[1,1.85,9,12],[4,66.5,10,11],[-1,-0.6351],[-1,0.2723],[5,8.35,13,14],[-1,0.4898],[-1,-0.0215]],[[0,2.55,1,8],[2,2.55,2,5],[1,1.95,3,4],[-1,-2.3449],[-1,-1.0489],[3,11.5,6,7],[-1,-0.4717],[-1,0.5257],[3,9.5,9,12],[2,1.25,10,11],[-1,-0.8261],[-1,0.082],[2,0.35,13,14],[-1,-0.279],[-1,0.3971]],[[0,4.35,1,8],[2,0.85,2,5],[4,99.0,3,4],[-1,-1.6885],[-1,-0.5718],[4,77.5,6,7],[-1,-0.7007],[-1,0.197],[1,0.85,9,12],[4,58.5,10,11],[-1,-1.589],[-1,-0.0857],[5,7.75,13,14],[-1,0.4216],[-1,-0.0524]],[[0,2.25,1,8],[3,12.5,2,5],[4,103.5,3,4],[-1,-2.4048],[-1,-0.8988],[2,1.85,6,7],[-1,-1.136],[-1,0.0629],[1,1.85,9,12],[0,5.75,10,11],[-1,-0.7608],[-1,0.2726],[4,75.5,13,14],[-1,0.009],[-1,0.466]],[[0,3.65,1,8],[5,7.05,2,5],[1,2.25,3,4],[-1,-0.7826],[-1,0.2329],[1,2.65,6,7],[-1,-1.8007],[-1,-0.6006],[3,7.5,9,12],[5,8.65,10,11],[-1,-0.1564],[-1,-1.7951],[4,78.5,13,14],[-1,0.0782],[-1,0.4608]],[[0,4.65,1,8],[3,11.5,2,5],[5,5.85,3,4],[-1,-0.148],[-1,-1.2172],[5,7.05,6,7],[-1,0.2801],[-1,-0.4551],[1,0.85,9,12],[4,67.5,10,11],[-1,-1.2597],[-1,0.0877],[5,6.85,13,14],[-1,0.4361],[-1,0.1256]],[[0,2.25,1,8],[2,2.55,2,5],[4,40.5,3,4],[-1,-2.404],[-1,-1.0165],[3,17.5,6,7],[-1,-0.0967],[-1,0.8739],[2,1.65,9,12],[1,2.15,10,11],[-1,-0.5985],[-1,0.1302],[3,6.5,13,14],[-1,-0.0632],[-1,0.4382]],[[0,2.95,1,8],[3,9.5,2,5],[4,105.5,3,4],[-1,-1.8965],[-1,-0.3803],[1,2.45,6,7],[-1,-0.8336],[-1,0.1193],[5,7.75,9,12],[1,2.65,10,11],[-1,0.0554],[-1,0.445],[0,5.65,13,14],[-1,-0.7284],[-1,0.1827]],[[0,4.65,1,8],[4,77.5,2,5],[3,15.5,3,4],[-1,-1.0719],[-1,0.0132],[1,2.35,6,7],[-1,-0.3578],[-1,0.4198],[4,59.5,9,12],[0,6.05,10,11],[-1,-0.3704],[-1,0.2796],[5,7.45,13,14],[-1,0.3944],[-1,0.1633]],[[0,2.25,1,8],[2,2.05,2,5],[3,7.5,3,4],[-1,-2.1912],[-1,-0.9596],[1,1.85,6,7],[-1,-1.1642],[-1,0.1922],[2,0.25,9,12],[0,5.45,10,11],[-1,-1.15],[-1,0.1064],[5,8.25,13,14],[-1,0.2316],[-1,-0.386]],[[3,8.5,1,8],[2,1.45,2,5],[0,5.85,3,4],[-1,-1.2795],[-1,-0.0807],[5,8.45,6,7],[-1,0.0734],[-1,-1.0726],[0,1.75,9,12],[2,2.55,10,11],[-1,-0.9999],[-1,0.2565],[4,76.5,13,14],[-1,-0.0283],[-1,0.3584]],[[3,15.5,1,8],[1,2.65,2,5],[0,5.15,3,4],[-1,-0.7875],[-1,-0.0026],[0,1.65,6,7],[-1,-0.9323],[-1,0.2285],[0,0.85,9,12],[1,2.45,10,11],[-1,-1.9921],[-1,-0.2471],[4,25.5,13,14],[-1,-0.213],[-1,0.3893]],[[2,0.65,1,8],[0,5.35,2,5],[3,15.5,3,4],[-1,-1.145],[-1,-0.0981],[1,1.25,6,7],[-1,-1.0031],[-1,0.1567],[0,0.85,9,12],[1,3.05,10,11],[-1,-1.9876],[-1,-0.4571],[4,59.5,13,14],[-1,-0.1357],[-1,0.2709]],[[5,6.65,1,8],[0,1.15,2,5],[3,6.5,3,4],[-1,-2.571],[-1,-0.723],[1,2.45,6,7],[-1,0.0529],[-1,0.398],[0,5.85,9,12],[1,2.85,10,11],[-1,-0.7789],[-1,0.0502],[3,8.5,13,14],[-1,-0.0409],[-1,0.3115]],[[2,1.65,1,8],[3,9.5,2,5],[1,3.35,3,4],[-1,-0.8542],[-1,0.2583],[0,5.05,6,7],[-1,-0.2347],[-1,0.2501],[0,0.95,9,12],[4,41.5,10,11],[-1,-1.8918],[-1,-0.4907],[5,6.85,13,14],[-1,0.3987],[-1,0.1038]],[[1,1.85,1,8],[0,4.75,2,5],[2,1.65,3,4],[-1,-1.2901],[-1,-0.283],[3,15.5,6,7],[-1,-0.211],[-1,0.4803],[5,7.25,9,12],[2,0.65,10,11],[-1,-0.0338],[-1,0.3135],[0,4.15,13,14],[-1,-0.6518],[-1,0.0961]],[[4,65.5,1,8],[0,5.35,2,5],[1,2.75,3,4],[-1,-0.8881],[-1,-0.0653],[1,0.75,6,7],[-1,-0.9605],[-1,0.17],[5,6.05,9,12],[0,0.75,10,11],[-1,-0.7888],[-1,0.3782],[3,7.5,13,14],[-1,-0.4669],[-1,0.1342]],[[3,14.5,1,8],[4,95.5,2,5],[0,5.85,3,4],[-1,-0.6234],[-1,0.1196],[0,1.65,6,7],[-1,-0.7951],[-1,0.2082],[0,1.05,9,12],[5,6.1,10,11],[-1,0.1234],[-1,-1.3214],[4,34.5,13,14],[-1,-0.0536],[-1,0.3155]],[[2,1.45,1,8],[3,8.5,2,5],[0,6.65,3,4],[-1,-0.9303],[-1,0.1366],[1,2.15,6,7],[-1,-0.3804],[-1,0.128],[0,0.95,9,12],[1,1.45,10,11],[-1,-2.3238],[-1,-0.5552],[2,2.45,13,14],[-1,0.1151],[-1,0.3994]],[[5,6.05,1,8],[0,0.75,2,5],[1,3.05,3,4],[-1,-1.4172],[-1,0.2091],[1,0.95,6,7],[-1,-0.282],[-1,0.2842],[3,13.5,9,12],[0,6.05,10,11],[-1,-0.5827],[-1,0.1353],[0,1.05,13,14],[-1,-1.0981],[-1,0.1384]],[[2,0.65,1,8],[0,5.35,2,5],[4,99.0,3,4],[-1,-0.9521],[-1,-0.09],[1,1.25,6,7],[-1,-0.88],[-1,0.1004],[4,46.5,9,12],[3,9.5,10,11],[-1,-0.6934],[-1,0.0265],[1,3.05,13,14],[-1,0.0994],[-1,0.3748]],[[5,7.55,1,8],[0,1.75,2,5],[1,2.35,3,4],[-1,-1.1161],[-1,-0.2244],[1,1.45,6,7],[-1,-0.206],[-1,0.1952],[0,4.15,9,12],[1,3.65,10,11],[-1,-0.9801],[-1,0.3645],[4,27.5,13,14],[-1,-1.13],[-1,-0.0217]],[[2,1.95,1,8],[1,2.15,2,5],[0,5.75,3,4],[-1,-0.7074],[-1,0.0987],[4,46.5,6,7],[-1,-0.2869],[-1,0.1392],[0,0.7,9,12],[1,2.4,10,11],[-1,-1.3644],[-1,-0.3573],[1,0.95,13,14],[-1,-0.2211],[-1,0.2986]],[[4,107.5,1,8],[5,6.95,2,5],[1,2.45,3,4],[-1,-0.1279],[-1,0.2203],[0,5.85,6,7],[-1,-0.5972],[-1,0.0838],[0,0.45,9,12],[5,6.25,10,11],[-1,-0.1269],[-1,-1.1534],[3,5.5,13,14],[-1,-0.1011],[-1,0.2812]],[[2,0.65,1,8],[5,6.45,2,5],[0,3.15,3,4],[-1,-0.7151],[-1,0.1082],[1,2.85,6,7],[-1,-0.9373],[-1,-0.1099],[5,8.75,9,12],[3,7.5,10,11],[-1,-0.1398],[-1,0.1771],[0,4.65,13,14],[-1,-0.9809],[-1,-0.0218]],[[1,3.25,1,8],[4,67.5,2,5],[0,6.05,3,4],[-1,-0.5241],[-1,0.1233],[2,0.05,6,7],[-1,-0.4896],[-1,0.1076],[0,0.25,9,10],[-1,-0.6002],[0,5.35,11,12],[-1,0.3988],[-1,0.1864]],[[3,15.5,1,8],[5,5.75,2,5],[0,0.55,3,4],[-1,-1.2046],[-1,0.2099],[4,99.5,6,7],[-1,-0.4358],[-1,0.0854],[4,25.5,9,12],[5,7.3,10,11],[-1,0.2426],[-1,-0.8663],[2,3.25,13,14],[-1,0.2303],[-1,0.6372]],[[2,1.95,1,8],[3,8.5,2,5],[0,3.05,3,4],[-1,-1.1707],[-1,-0.3059],[1,1.15,6,7],[-1,-0.4848],[-1,0.0556],[2,3.25,9,12],[0,1.15,10,11],[-1,-0.5071],[-1,0.2019],[0,5.35,13,14],[-1,0.7525],[-1,0.2089]],[[5,7.55,1,8],[0,1.75,2,5],[2,1.85,3,4],[-1,-0.7883],[-1,0.0223],[2,0.15,6,7],[-1,-0.2769],[-1,0.143],[0,4.15,9,12],[1,1.65,10,11],[-1,-1.5631],[-1,-0.4797],[2,1.35,13,14],[-1,-0.3522],[-1,0.1232]],[[1,3.25,1,8],[3,11.5,2,5],[4,46.5,3,4],[-1,-0.7917],[-1,-0.1335],[3,16.5,6,7],[-1,-0.0431],[-1,0.2171],[0,5.35,9,12],[1,3.85,10,11],[-1,0.2411],[-1,0.5182],[4,53.5,13,14],[-1,0.3205],[-1,0.1004]],[[1,1.25,1,8],[0,6.55,2,5],[4,90.5,3,4],[-1,-0.9061],[-1,-0.1358],[3,10.5,6,7],[-1,-0.1798],[-1,0.5646],[2,1.05,9,12],[0,4.15,10,11],[-1,-0.4565],[-1,0.0307],[0,1.75,13,14],[-1,-0.2742],[-1,0.1537]],[[5,5.75,1,8],[0,0.75,2,5],[1,2.15,3,4],[-1,-1.2843],[-1,-0.0292],[5,4.75,6,7],[-1,0.3374],[-1,0.1385],[3,13.5,9,12],[2,2.35,10,11],[-1,-0.3768],[-1,0.2243],[0,0.5,13,14],[-1,-1.0327],[-1,0.1059]],[[4,112.5,1,8],[1,1.85,2,5],[0,4.75,3,4],[-1,-0.7672],[-1,-0.0579],[2,0.45,6,7],[-1,-0.3301],[-1,0.0788],[1,0.35,9,12],[4,133.0,10,11],[-1,-1.3867],[-1,0.0781],[4,139.5,13,14],[-1,0.1766],[-1,0.3528]],[[5,7.75,1,8],[0,1.45,2,5],[1,3.05,3,4],[-1,-0.801],[-1,0.2166],[1,0.95,6,7],[-1,-0.3318],[-1,0.1099],[2,1.65,9,12],[3,11.5,10,11],[-1,-0.8882],[-1,-0.2262],[0,3.65,13,14],[-1,-0.4004],[-1,0.1661]],[[4,46.5,1,8],[3,9.5,2,5],[0,6.75,3,4],[-1,-0.7828],[-1,0.191],[2,0.15,6,7],[-1,-0.8532],[-1,0.0126],[5,5.35,9,12],[0,5.55,10,11],[-1,0.3793],[-1,0.0866],[1,2.75,13,14],[-1,-0.0919],[-1,0.1709]],[[2,1.95,1,8],[0,3.45,2,5],[1,1.85,3,4],[-1,-0.9739],[-1,-0.2439],[5,7.85,6,7],[-1,0.0653],[-1,-0.3074],[2,2.85,9,12],[5,8.75,10,11],[-1,0.1397],[-1,-0.3545],[0,5.35,13,14],[-1,0.5288],[-1,0.1252]],[[3,7.5,1,8],[1,1.55,2,5],[0,7.3,3,4],[-1,-1.0219],[-1,0.2956],[0,5.05,6,7],[-1,-0.3538],[-1,0.1205],[4,37.5,9,12],[2,0.15,10,11],[-1,-0.9261],[-1,-0.1025],[3,16.5,13,14],[-1,0.0439],[-1,0.2152]],[[4,116.5,1,8],[1,2.85,2,5],[0,4.65,3,4],[-1,-0.3939],[-1,-0.0028],[0,1.05,6,7],[-1,-0.5526],[-1,0.1441],[1,0.35,9,12],[4,133.0,10,11],[-1,-1.2145],[-1,0.1036],[0,5.35,13,14],[-1,0.2885],[-1,0.1138]],[[5,6.05,1,8],[5,4.75,2,5],[0,5.55,3,4],[-1,0.4017],[-1,0.0809],[0,0.55,6,7],[-1,-0.7612],[-1,0.0924],[2,1.35,9,12],[0,6.05,10,11],[-1,-0.4308],[-1,0.1538],[2,2.85,13,14],[-1,-0.0107],[-1,0.332]],[[3,7.5,1,8],[1,1.75,2,5],[5,6.55,3,4],[-1,-0.2933],[-1,-1.0871],[0,2.95,6,7],[-1,-0.5926],[-1,0.0104],[2,0.15,9,12],[1,1.65,10,11],[-1,-0.9234],[-1,-0.1024],[5,8.55,13,14],[-1,0.1075],[-1,-0.2091]],[[4,51.5,1,8],[1,1.45,2,5],[3,11.5,3,4],[-1,-1.1342],[-1,-0.2941],[0,4.45,6,7],[-1,-0.3297],[-1,0.087],[4,116.5,9,12],[5,5.35,10,11],[-1,0.2116],[-1,-0.0577],[1,0.35,13,14],[-1,-0.4573],[-1,0.1975]],[[1,3.25,1,8],[2,1.65,2,5],[0,5.45,3,4],[-1,-0.3403],[-1,0.0711],[2,2.85,6,7],[-1,0.0409],[-1,0.3039],[0,5.35,9,12],[1,3.85,10,11],[-1,0.1873],[-1,0.436],[3,11.5,13,14],[-1,0.2075],[-1,-0.005]],[[3,16.5,1,8],[5,7.55,2,5],[2,1.95,3,4],[-1,-0.0587],[-1,0.1863],[4,99.5,6,7],[-1,-0.5069],[-1,0.0284],[0,5.65,9,12],[5,9.65,10,11],[-1,0.2614],[-1,-0.6633],[1,1.45,13,14],[-1,0.3888],[-1,0.0129]],[[4,46.5,1,8],[5,6.95,2,5],[3,15.5,3,4],[-1,-0.141],[-1,0.2179],[1,2.85,6,7],[-1,-0.69],[-1,-0.0674],[2,0.35,9,12],[1,2.25,10,11],[-1,-0.4495],[-1,0.0425],[4,116.5,13,14],[-1,0.0374],[-1,0.178]],[[0,2.65,1,8],[1,3.65,2,5],[2,1.85,3,4],[-1,-0.5801],[-1,-0.0329],[1,4.15,6,7],[-1,0.2693],[-1,0.7414],[1,1.05,9,12],[0,5.45,10,11],[-1,-0.5763],[-1,0.0642],[5,8.85,13,14],[-1,0.0805],[-1,-0.2371]],[[3,7.5,1,8],[0,6.95,2,5],[1,2.15,3,4],[-1,-0.6105],[-1,-0.1108],[0,7.65,6,7],[-1,0.0908],[-1,0.4575],[3,17.5,9,12],[4,76.5,10,11],[-1,-0.1121],[-1,0.0937],[0,5.55,13,14],[-1,0.2701],[-1,0.0564]],[[5,5.75,1,8],[5,4.55,2,5],[0,4.95,3,4],[-1,0.4077],[-1,0.1055],[0,1.75,6,7],[-1,-0.3285],[-1,0.0994],[0,3.15,9,12],[1,3.25,10,11],[-1,-0.4946],[-1,0.1505],[2,0.85,13,14],[-1,-0.1979],[-1,0.0627]],[[4,36.5,1,8],[1,1.35,2,5],[2,1.35,3,4],[-1,-1.3802],[-1,-0.3792],[0,5.05,6,7],[-1,-0.3313],[-1,0.1267],[3,14.5,9,12],[0,3.05,10,11],[-1,-0.3082],[-1,0.0334],[0,5.65,13,14],[-1,0.1978],[-1,0.0268]],[[5,8.65,1,8],[2,0.15,2,5],[0,5.95,3,4],[-1,-0.4632],[-1,0.1853],[0,0.55,6,7],[-1,-0.574],[-1,0.0609],[4,100.5,9,12],[1,2.85,10,11],[-1,-0.777],[-1,-0.0498],[0,4.15,13,14],[-1,-0.3854],[-1,0.2302]],[[2,2.25,1,8],[3,8.5,2,5],[0,6.85,3,4],[-1,-0.3589],[-1,0.2233],[1,0.95,6,7],[-1,-0.3263],[-1,0.0368],[0,5.65,9,12],[2,3.65,10,11],[-1,0.2253],[-1,0.6983],[1,1.35,13,14],[-1,0.3501],[-1,-0.0395]]]};
+
+  function predictPhoneGBM(p) {
+    const vec = [
+      p['Daily_Usage_Hours'], p['Time_on_Social_Media'], p['Time_on_Gaming'],
+      p['Apps_Used_Daily'], p['Phone_Checks_Per_Day'], p['Sleep_Hours'], p['Screen_Time_Before_Bed']
+    ];
+    for (const pur of PH_PURPOSES) vec.push(p['Phone_Usage_Purpose'] === pur ? 1 : 0);
+
+    let val = PH_GBM_MODEL.init;
+    const lr = PH_GBM_MODEL.lr;
+    for (const nodes of PH_GBM_MODEL.trees) {
+      let idx = 0;
+      while (nodes[idx][0] !== -1) {
+        const n = nodes[idx];
+        idx = vec[n[0]] <= n[1] ? n[2] : n[3];
+      }
+      val += lr * nodes[idx][1];
+    }
+    return Math.max(1.0, Math.min(10.0, Math.round(val * 100) / 100));
+  }
+
+  function fmtPhHours(h) {
+    const hr = Math.floor(h);
+    const mn = Math.round((h - hr) * 60);
+    if (hr === 0) return `${mn}분`;
+    if (mn === 0) return `${hr}시간`;
+    return `${hr}시간 ${mn}분`;
+  }
+
+  function syncL5Hints() {
+    if (!$('l5_d_daily')) return;
+    const d = Number($('l5_d_daily').value) || 0;
+    $('l5_h_daily').textContent = `${fmtPhHours(d)} (평균 5.0h)`;
+
+    const sl = Number($('l5_d_sleep').value) || 0;
+    if (sl >= 7.5) {
+      $('l5_h_sleep').style.color = '#0f766e';
+      $('l5_h_sleep').style.fontWeight = '800';
+      $('l5_h_sleep').textContent = `${fmtPhHours(sl)} (충분한 수면)`;
+    } else if (sl < 6.0) {
+      $('l5_h_sleep').style.color = '#be123c';
+      $('l5_h_sleep').style.fontWeight = '800';
+      $('l5_h_sleep').textContent = `${fmtPhHours(sl)} (수면 부족 주의)`;
+    } else {
+      $('l5_h_sleep').style.color = '#6e5e60';
+      $('l5_h_sleep').style.fontWeight = '600';
+      $('l5_h_sleep').textContent = `${fmtPhHours(sl)} (평균 6.5h)`;
+    }
+
+    const sns = Number($('l5_d_sns').value) || 0;
+    $('l5_h_sns').textContent = `${fmtPhHours(sns)} (평균 2.5h)`;
+
+    const gm = Number($('l5_d_game').value) || 0;
+    $('l5_h_game').textContent = `${fmtPhHours(gm)} (평균 1.5h)`;
+
+    const bd = Number($('l5_d_bed').value) || 0;
+    $('l5_h_bed').textContent = `취침 전 ${fmtPhHours(bd)} (평균 1.0h)`;
+  }
+
+  ['l5_d_daily', 'l5_d_sleep', 'l5_d_sns', 'l5_d_game', 'l5_d_bed'].forEach(id => {
+    if ($(id)) $(id).addEventListener('input', syncL5Hints);
+  });
+
+  const demoBtn=$('l5_demoToggleBtn'), demoBox=$('l5_demoAppBox'), demoClose=$('l5_demoCloseBtn');
+  if(demoBtn && demoBox){
+    const toggleDemo=()=>{
+      const open=demoBox.hidden;
+      demoBox.hidden=!open;
+      demoBtn.classList.toggle('active',open);
+      demoBtn.setAttribute('aria-expanded',open?'true':'false');
+      demoBtn.querySelector('b').textContent=open?'예시 앱 닫기':'예시 앱 보기 (스마트폰 미리보기)';
+    };
+    demoBtn.onclick=toggleDemo;
+    if(demoClose) demoClose.onclick=toggleDemo;
+  }
+
+  function runPhoneDemo() {
+    if (!$('l5_d_daily')) return;
+    syncL5Hints();
+    const payload = {
+      'Daily_Usage_Hours': Math.round((Number($('l5_d_daily').value) || 0) * 10) / 10,
+      'Sleep_Hours': Math.round((Number($('l5_d_sleep').value) || 6.5) * 10) / 10,
+      'Time_on_Social_Media': Math.round((Number($('l5_d_sns').value) || 0) * 10) / 10,
+      'Time_on_Gaming': Math.round((Number($('l5_d_game').value) || 0) * 10) / 10,
+      'Apps_Used_Daily': Math.max(1, Math.round(Number($('l5_d_apps').value) || 9)),
+      'Phone_Checks_Per_Day': Math.max(0, Math.round(Number($('l5_d_checks').value) || 42)),
+      'Screen_Time_Before_Bed': Math.round((Number($('l5_d_bed').value) || 0) * 10) / 10,
+      'Phone_Usage_Purpose': $('l5_d_purpose').value || 'Education'
+    };
+    $('l5_d_json').textContent = JSON.stringify(payload, null, 2);
+
+    const score = predictPhoneGBM(payload);
+    const diff = Math.round((score - PH_AVG_SCORE) * 100) / 100;
+
+    $('l5_d_meta').textContent = `${PH_PURPOSE_KO[payload['Phone_Usage_Purpose']] || payload['Phone_Usage_Purpose']} · 하루 ${payload['Daily_Usage_Hours']}시간`;
+    $('l5_d_score').textContent = `${score.toFixed(2)} / 10.0점`;
+
+    const diffEl = $('l5_d_diff');
+    if (diff <= 0) {
+      diffEl.style.color = '#6ee7b7';
+      diffEl.textContent = `전체 데이터 평균(${PH_AVG_SCORE}점)보다 ${Math.abs(diff).toFixed(2)}점 낮아 양호해요!`;
+    } else {
+      diffEl.style.color = '#fda4af';
+      diffEl.textContent = `전체 데이터 평균(${PH_AVG_SCORE}점)보다 +${diff.toFixed(2)}점 높아요!`;
+    }
+
+    const badgeEl = $('l5_d_badge');
+    if (score >= 9.0) {
+      badgeEl.style.background = '#fb7185';
+      badgeEl.style.color = '#fff';
+      badgeEl.textContent = '🚨 고위험 과의존 주의 (9.0~10.0)';
+    } else if (score >= 7.5) {
+      badgeEl.style.background = '#fde047';
+      badgeEl.style.color = '#1e293b';
+      badgeEl.textContent = '⚠️ 사용 습관 점검 필요 (7.5~8.9)';
+    } else if (score >= 5.5) {
+      badgeEl.style.background = '#fde047';
+      badgeEl.style.color = '#1e293b';
+      badgeEl.textContent = '🙂 양호한 조절 상태 (5.5~7.4)';
+    } else {
+      badgeEl.style.background = '#6ee7b7';
+      badgeEl.style.color = '#064e3b';
+      badgeEl.textContent = '🌿 디지털 밸런스 우수 (1.0~5.4)';
+    }
+
+    const pct = Math.max(5, Math.min(100, ((score - 1.0) / 9.0) * 100));
+    $('l5_d_bar').style.width = pct.toFixed(1) + '%';
+
+    const playSum = payload['Time_on_Social_Media'] + payload['Time_on_Gaming'];
+    const improved = Object.assign({}, payload, {
+      'Daily_Usage_Hours': Math.max(0.5, Math.round((payload['Daily_Usage_Hours'] - 1.0) * 10) / 10),
+      'Time_on_Social_Media': Math.max(0, Math.round((payload['Time_on_Social_Media'] - 0.5) * 10) / 10),
+      'Time_on_Gaming': Math.max(0, Math.round((payload['Time_on_Gaming'] - 0.5) * 10) / 10),
+      'Sleep_Hours': Math.min(10.0, Math.round((payload['Sleep_Hours'] + 0.5) * 10) / 10)
+    });
+    const impScore = predictPhoneGBM(improved);
+    const drop = Math.max(0, Math.round((score - impScore) * 100) / 100);
+
+    $('l5_d_factor').textContent = score >= 7.5
+      ? `💡 AI 코칭 포인트 — SNS·게임(${playSum.toFixed(1)}h)과 총 사용 시간을 1시간만 줄이고 수면을 30분 늘리면 약 ${impScore.toFixed(2)}점(-${drop.toFixed(2)}점)까지 내려갈 수 있어요!`
+      : `💡 AI 코칭 포인트 — 총 사용 시간(${payload['Daily_Usage_Hours']}h)과 수면(${payload['Sleep_Hours']}h)의 균형이 좋아 건강한 사용 패턴을 보이고 있어요!`;
+    $('l5_demoMlPanel').hidden = false;
+  }
+
+  function applyL5PresetOnly(p, label) {
+    $('l5_d_daily').value = p.daily;
+    $('l5_d_sleep').value = p.sleep;
+    $('l5_d_sns').value = p.sns;
+    $('l5_d_game').value = p.game;
+    $('l5_d_apps').value = p.apps;
+    $('l5_d_checks').value = p.checks;
+    $('l5_d_bed').value = p.bed;
+    $('l5_d_purpose').value = p.purpose;
+    syncL5Hints();
+    if ($('l5_demoPresetNote')) {
+      $('l5_demoPresetNote').textContent = `✅ [${label}] 조건을 채웠어요! 노란색 [🧠 그래디언트 부스팅 과의존 지수 예측] 버튼을 눌러 결과를 확인하세요.`;
+    }
+    toast(`[${label}] 조건을 채웠어요! 과의존 지수 예측 버튼을 눌러 실행해 보세요.`);
+  }
+
+  if ($('l5_demoRunBtn')) $('l5_demoRunBtn').onclick = () => {
+    runPhoneDemo();
+    if ($('l5_demoPresetNote')) {
+      $('l5_demoPresetNote').textContent = '📊 60-Tree 그래디언트 부스팅 회귀 예측 완료! 습관 값을 바꾼 뒤 다시 예측 버튼을 눌러 비교해 보세요.';
+    }
+  };
+  if ($('l5_demoPreHealthy')) $('l5_demoPreHealthy').onclick = () => applyL5PresetOnly(
+    { daily: 2.0, sleep: 8.5, sns: 0.6, game: 0.3, apps: 7, checks: 28, bed: 0.3, purpose: 'Education' },
+    '🌿 건강한 디지털 균형'
+  );
+  if ($('l5_demoPreStudy')) $('l5_demoPreStudy').onclick = () => applyL5PresetOnly(
+    { daily: 3.5, sleep: 7.5, sns: 0.8, game: 0.2, apps: 9, checks: 42, bed: 0.5, purpose: 'Education' },
+    '📚 인강·공부 활용형'
+  );
+  if ($('l5_demoPreSns')) $('l5_demoPreSns').onclick = () => applyL5PresetOnly(
+    { daily: 4.8, sleep: 6.5, sns: 2.8, game: 0.4, apps: 13, checks: 85, bed: 1.2, purpose: 'Social Media' },
+    '💬 SNS 소통러'
+  );
+  if ($('l5_demoPreGamer')) $('l5_demoPreGamer').onclick = () => applyL5PresetOnly(
+    { daily: 7.5, sleep: 5.0, sns: 1.8, game: 3.4, apps: 16, checks: 120, bed: 2.0, purpose: 'Gaming' },
+    '🎮 주말 밤샘 게이머'
+  );
+  if ($('l5_demoRandBtn')) $('l5_demoRandBtn').onclick = () => {
+    const daily = Math.round((1.5 + Math.random() * 7.5) * 10) / 10;
+    const sns = Math.round(Math.min(daily * 0.6, Math.random() * 3.8) * 10) / 10;
+    const game = Math.round(Math.min(Math.max(0, daily - sns), Math.random() * 3.2) * 10) / 10;
+    applyL5PresetOnly({
+      daily,
+      sleep: Math.round((4.5 + Math.random() * 5.0) * 10) / 10,
+      sns,
+      game,
+      apps: Math.floor(5 + Math.random() * 15),
+      checks: Math.floor(20 + Math.random() * 125),
+      bed: Math.round((0.1 + Math.random() * 2.2) * 10) / 10,
+      purpose: PH_PURPOSES[Math.floor(Math.random() * PH_PURPOSES.length)]
+    }, '🎲 랜덤 습관');
+  };
+
+  runPhoneDemo();
+})();
+
+/* =========================================================================
+   레드 단계 · 탈(脫)시험지 크리에이터 탐구 스튜디오 (1~5차시 통합)
    ========================================================================= */
 (function initRedCreatorReports(){
   const crEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4056,6 +6021,204 @@ function initPipeRecord(cfg){
           }
         ]
       }
+    },
+    4: {
+      title: '내 영상은 떡상할까? AI 유튜버 조회수 시뮬레이터',
+      modelLabel: '회귀 · 그래디언트 부스팅',
+      lessonNo: 4,
+      defaultMode: 'shorts',
+      badges: ['📺 떡상 PD', '🧠 부스팅 마스터', '✨ 황금구간 탐정', '🚀 앱 배포 완료', '🔍 데이터 팩트체커'],
+      modes: {
+        patch: [
+          {
+            tag: '⚙️ v1.0 부스팅 파이프라인',
+            title: '2차시 랜덤 포레스트와 다른 그래디언트 부스팅 학습 원리 & 7노드',
+            sub: '오답 노트 이어달리기 모델과 떡상 영상 이상치 판단을 정리해 봐요.',
+            ph: '예: 유튜브 500편 데이터를 결측치 확인 후 떡상 영상을 살린 채 데이터 분할하고, 앞선 나무의 오차를 다음 나무가 고치는 그래디언트 부스팅 회귀로 조회수를 학습시켰어요.',
+            chips: ['🧠 앞선 나무가 틀린 오차를 다음 나무가 고치는 그래디언트 부스팅을 썼어요.', '🧹 떡상 영상(최고 39.5만회)이 사라지지 않게 이상치 제거를 신중히 확인했어요.', '🎯 유튜버ID를 뺀 8개 조건을 일괄 예측으로 보내 scored_조회수를 받았어요.']
+          },
+          {
+            tag: '📈 v1.1 황금구간 & 변수 실험',
+            title: '내 앱에서 조회수를 가장 크게 바꾼 조건과 제목 15~25자 실험 결과',
+            sub: '좋아요수·구독자수·제목글자수(42자↔20자)를 바꿨을 때 조회수가 어떻게 변했나요?',
+            ph: '예: 좋아요수를 늘릴 때 조회수가 가장 크게 올랐고, 다른 조건을 고정하고 제목글자수만 42자에서 20자로 바꿨더니 예상 조회수가 올라갔어요!',
+            chips: ['❤️ 좋아요수와 구독자수를 바꿀 때 예상 조회수가 가장 크게 변했어요.', '✨ 제목글자수를 15~25자 황금구간으로 맞추니 조회수가 더 높아졌어요.', '🌱 초보 유튜버 조건을 넣어도 마이너스 조회수가 나오지 않았어요.']
+          },
+          {
+            tag: '✨ v2.0 배포 후 업그레이드',
+            title: '배포 앱 확인 뒤 직접 수정·개선한 유튜버 스튜디오 기능',
+            sub: '테스트에서 찾은 오류나 추가한 크리에이터 기능을 적어 보세요.',
+            ph: '예: 영상길이_초를 분·초로 자동 표시하고, 업로드시간 0~23시 경고창과 최근 5편 시뮬레이션 비교표를 추가해 개선했어요.',
+            chips: ['⏱️ 영상길이_초 아래에 O분 O초 변환과 오전/오후 시간을 자동 표시했어요.', '⚠️ 빈칸이나 0~23시 범위를 벗어난 입력을 막는 한글 경고를 넣었어요.', '🕒 최근 5편 시뮬레이션 비교표와 떡상 등급 배지를 추가했어요.']
+          },
+          {
+            tag: '🔍 v3.0 데이터 리터러시',
+            title: '(토론) 업로드 전에 알 수 없는 좋아요·댓글, 진짜 기획 AI라면?',
+            sub: '영상을 올리기 전에는 좋아요·댓글을 미리 알 수 없어요. 어떤 새 데이터가 필요할까요?',
+            ph: '예: 올리기 전에는 좋아요·댓글을 모르니 빼고 학습시켜야 해요. 대신 썸네일 밝기, 요즘 인기 주제, 태그 개수 같은 업로드 전 정보를 모으면 진짜 기획 AI가 될 거예요.',
+            chips: ['🤔 좋아요·댓글은 업로드 뒤 결과라서 올리기 전엔 알 수 없어요.', '🖼️ 대신 썸네일 특징·인기 키워드·해시태그 수 데이터를 모으고 싶어요.', '📊 떡상 영상도 소중한 데이터라 무조건 지우면 안 된다는 걸 배웠어요.']
+          }
+        ],
+        shorts: [
+          {
+            tag: '⏱️ 00:00~00:15 떡상 엔진 공개',
+            title: '"랜덤 포레스트 말고 오답 노트 AI! 그래디언트 부스팅 소개"',
+            sub: '500편 유튜브 데이터와 그래디언트 부스팅의 비밀을 숏츠 첫 대사로 써 봐요.',
+            ph: '예: "내 유튜브 영상 몇 회 나올까? 500편 기록을 오답 노트처럼 이어서 복습하는 그래디언트 부스팅 AI로 예측하는 앱을 직접 배포했어요!"',
+            chips: ['"앞선 나무가 틀린 조회수 오차를 다음 나무가 고치는 그래디언트 부스팅이에요!"', '"500편 속 39만회 떡상 영상까지 지켜서 학습한 진짜 회귀 AI예요!"']
+          },
+          {
+            tag: '⏱️ 00:15~00:35 황금구간 실험',
+            title: '"제목 글자 수 20자 마법?! 내 앱 시연 장면"',
+            sub: '앱에서 조건을 바꿨을 때 조회수가 뛰는 인상적인 실험 장면을 써 봐요.',
+            ph: '예: "구독자 115만 게임 채널에 제목만 15~25자 황금구간으로 맞추고 버튼을 누르니 무려 11만 7천 회! 인기 급상승 배지가 떴어요!"',
+            chips: ['"제목글자수 15~25자 황금구간 배지가 켜지면 구독자 대비 조회수가 1.56배예요!"', '"좋아요수·구독자수·카테고리를 바꾸자마자 일괄 예측으로 조회수가 바로 나와요!"']
+          },
+          {
+            tag: '⏱️ 00:35~00:50 v2.0 업그레이드',
+            title: '"배포하고 바로 고친 크리에이터 편의 기능!"',
+            sub: '내가 추가한 분·초 변환, 경고창, 최근 5편 비교표를 자랑해 봐요.',
+            ph: '예: "초 단위가 헷갈려서 O분 O초 자동 변환을 붙이고, 최근 5편 비교표로 친구와 떡상 대결까지 할 수 있게 업그레이드했어요!"',
+            chips: ['"영상길이_초를 자동으로 분·초로 바꿔줘서 훨씬 편해졌어요!"', '"최근 5편 비교표와 떡상 등급 배지로 친구와 조회수 대결이 가능해요!"']
+          },
+          {
+            tag: '⏱️ 00:50~01:00 마무리 질문',
+            title: '"조회수 예측 AI의 한계 & 구독·좋아요 클로징"',
+            sub: '좋아요·댓글은 올리기 전에 모른다는 반전 포인트로 마무리해 봐요.',
+            ph: '예: "사실 좋아요는 올리기 전에 모르니까 썸네일 AI까지 합치면 완벽하겠죠? 여러분의 떡상 조건을 댓글로 알려주세요!"',
+            chips: ['"좋아요는 올린 뒤 숫자! 다음엔 썸네일까지 보는 기획 AI에 도전할게요!"', '"URL로 들어와서 여러분만의 떡상 영상 조건을 실험해 보세요!"']
+          }
+        ],
+        factcheck: [
+          {
+            tag: '📰 1면 팩트체크 ①',
+            title: '검증 대상: "유튜브 떡상 영상은 이상치니까 무조건 지워야 한다?"',
+            sub: '이상치 제거를 기계적으로 걸었을 때 생기는 문제와 내 판단을 써 봐요.',
+            ph: '예: [거짓!] 500편 중 21만~39.5만회 떡상 영상 20편을 이상치로 지워버리면 AI가 떡상 패턴을 못 배워 최고 예측치가 뚝 떨어졌어요.',
+            chips: ['❌ 떡상 영상은 입력 실수가 아니라 실제 대박 기록이라 살려야 해요.', '📊 이상치를 무조건 지우면 오히려 모델 설명력(R²)이 내려갈 수 있어요.']
+          },
+          {
+            tag: '📰 2면 팩트체크 ②',
+            title: '검증 대상: "제목이 길수록 조회수가 낮다 vs 15~25자 황금구간이 있다?"',
+            sub: '직선(선형 회귀)은 못 찾고 그래디언트 부스팅이 찾아낸 패턴을 정리해 봐요.',
+            ph: '예: [황금구간 사실!] 단순 직선으로는 티가 안 나지만 15~25자 구간이 다른 길이보다 구독자 대비 조회수가 1.56배 높았고, 부스팅 모델이 이를 잘 잡았어요.',
+            chips: ['✨ 15~25자 제목은 다른 길이보다 구독자 대비 조회수가 1.56배 높았어요.', '🧠 그래디언트 부스팅은 이런 꺾인 곡선(비선형) 패턴을 잘 찾아내요.']
+          },
+          {
+            tag: '📰 3면 팩트체크 ③',
+            title: '검증 대상: "이 AI는 영상 올리기 전에 80% 정확도로 조회수를 예언한다?"',
+            sub: '좋아요수·댓글수가 포함된 이유(미래 정보 주의)를 팩트체크해 봐요.',
+            ph: '예: [주의 필요!] 좋아요·댓글은 영상을 올린 뒤 생기는 반응이에요. 올리기 전 6개 조건만 쓰면 예측력이 낮아지므로, 이 앱은 "초기 반응 기반 예측기"로 이해해야 정확해요.',
+            chips: ['⚠️ 좋아요·댓글은 업로드 후 생기는 값이라 올리기 전엔 알 수 없어요.', '✅ "업로드 직후 초기 반응으로 최종 조회수 예측"이라고 정확히 설명해야 해요.']
+          },
+          {
+            tag: '📰 4면 기자의 제안',
+            title: '앱 배포 개선점 & 진짜 크리에이터를 위한 다음 AI 아이디어',
+            sub: '이번 앱에서 개선한 기능과 앞으로 추가하고 싶은 데이터를 제안해요.',
+            ph: '예: 분·초 변환과 최근 5편 비교표를 추가해 쓰기 쉽게 고쳤고, 다음엔 5차시 이미지 AI처럼 썸네일 이미지까지 함께 분석하는 모델을 만들어 보고 싶어요.',
+            chips: ['✨ 디버깅 패널과 최근 5편 비교표로 AI 예측 근거를 투명하게 보여줬어요.', '🖼️ 다음에는 썸네일 이미지와 제목 단어까지 함께 학습하는 AI를 만들고 싶어요.']
+          }
+        ]
+      }
+    },
+    5: {
+      title: 'AI 스마트폰 자가진단 & 디지털 밸런스 시뮬레이터',
+      modelLabel: '회귀 · 그래디언트 부스팅',
+      lessonNo: 5,
+      defaultMode: 'patch',
+      badges: ['📱 디지털 밸런스', '🧠 부스팅 분석가', '🛡️ 개인정보 지킴이', '🚀 앱 배포 완료', '💡 습관 코치'],
+      modes: {
+        patch: [
+          {
+            tag: '⚙️ v1.0 부스팅 회귀 파이프라인',
+            title: '스마트폰 과의존 지수(1.0~10.0)가 회귀인 이유 & 7노드 구성',
+            sub: '타겟 열 Addiction_Level의 특징과 개인정보 열(ID·Name·Location) 제외 이유를 정리해요.',
+            ph: '예: Addiction_Level은 1.0~10.0 사이의 소수점 연속 숫자라서 그래디언트 부스팅 회귀로 학습했고, ID·Name·Location 같은 개인정보 식별 열은 입력에서 제외했어요.',
+            chips: ['📈 Addiction_Level(1.0~10.0)은 연속 숫자라서 그래디언트 부스팅 회귀를 썼어요.', '🛡️ 이름(Name)·지역(Location)·ID 열은 개인정보라 학습 입력에서 제외했어요.', '🎯 8개 핵심 습관을 일괄 예측으로 보내 scored_Addiction_Level을 받았어요.']
+          },
+          {
+            tag: '🔬 v1.1 핵심 습관 통제 실험',
+            title: '내 앱 실험 결과, 과의존 지수를 가장 크게 바꾼 습관 2가지',
+            sub: '하루 총 사용 시간·SNS·게임·수면 시간을 바꿨을 때 점수가 어떻게 변했나요?',
+            ph: '예: 하루 총 사용 시간(Daily_Usage_Hours)과 SNS·게임 시간을 1시간 줄이고 수면 시간을 늘렸더니 과의존 지수가 크게 내려갔어요!',
+            chips: ['📱 하루 총 사용 시간(Daily_Usage_Hours)을 줄일 때 지수가 가장 크게 내려갔어요.', '🎮 SNS·게임 사용 시간과 수면 시간(Sleep_Hours)이 점수에 큰 영향을 줬어요.', '🌿 7.5시간 이상 충분한 수면을 유지하니 지수가 안정적으로 낮아졌어요.']
+          },
+          {
+            tag: '✨ v2.0 배포 후 업그레이드',
+            title: '배포 앱 확인 뒤 직접 수정·개선한 자가진단 편의 기능',
+            sub: '테스트에서 찾은 오류나 추가한 디지털 디톡스 기능을 적어 보세요.',
+            ph: '예: 소수점 시간을 O시간 O분으로 자동 표시하게 고치고, 24시간 초과 경고창과 1시간 디지털 디톡스 코칭 카드·최근 5건 비교표를 추가해 개선했어요.',
+            chips: ['⏱️ 모든 시간 입력 칸 아래에 O시간 O분 변환을 실시간으로 표시했어요.', '⚠️ 빈칸이나 24시간을 넘는 비정상 숫자를 막는 한글 경고를 넣었어요.', '💡 1시간 줄였을 때 예상 점수 하락폭 코칭과 최근 5건 기록표를 추가했어요.']
+          },
+          {
+            tag: '⚖️ v3.0 데이터 윤리 제언',
+            title: '(토론) 이름·사는 동네를 AI 학습에서 빼야 하는 이유와 건강한 활용법',
+            sub: '실제 학교·가정에서 이런 AI 자가진단 앱을 쓸 때 지켜야 할 약속은 무엇일까요?',
+            ph: '예: 이름이나 동네로 사람을 판단하면 차별과 사생활 침해가 생겨요. AI 점수는 남을 평가하는 도구가 아니라 내 습관을 스스로 돌아보는 거울로 써야 해요.',
+            chips: ['🛡️ 이름·거주지 같은 개인정보를 넣으면 지역 차별이나 편향이 생길 수 있어요.', '🤝 높은 점수가 나와도 놀리거나 낙인찍지 않고 습관 개선 힌트로만 써야 해요.', '📊 실제 사용 기록 데이터와 결합하면 더 정확한 나만의 코치가 될 거예요.']
+          }
+        ],
+        shorts: [
+          {
+            tag: '⏱️ 00:00~00:15 자가진단 AI 공개',
+            title: '"내 스마트폰 과의존 지수는 몇 점? 3,000명 데이터 부스팅 AI!"',
+            sub: '1.0~10.0점 회귀 모델과 개인정보 안심 설계를 숏츠 첫 대사로 써 봐요.',
+            ph: '예: "내 스마트폰 습관, AI로 진단해 봤어요! 3,000명 데이터를 그래디언트 부스팅 회귀로 학습해 10점 만점 과의존 지수를 예측하는 앱을 직접 배포했어요!"',
+            chips: ['"이름·사는 곳은 절대 묻지 않는 개인정보 안심 스마트폰 자가진단 앱이에요!"', '"3,000명 기록을 그래디언트 부스팅 회귀로 학습해 1.0~10.0점을 계산해요!"']
+          },
+          {
+            tag: '⏱️ 00:15~00:35 디톡스 통제 실험',
+            title: '"총 사용 시간 1시간 줄이고 수면 늘렸더니 점수가 뚝?!"',
+            sub: '앱에서 습관 조건을 바꿨을 때 점수가 달라지는 시연 장면을 써 봐요.',
+            ph: '예: "주말 밤샘 게이머 조건에서 총 사용 시간과 게임을 1시간만 줄이고 수면을 늘렸더니 과의존 지수가 확 내려갔어요!"',
+            chips: ['"하루 총 사용 시간과 SNS·게임 시간이 점수에 가장 큰 영향을 줬어요!"', '"프리셋으로 조건을 채우고 예측하기 버튼을 누르면 일괄 예측이 바로 작동해요!"']
+          },
+          {
+            tag: '⏱️ 00:35~00:50 v2.0 업그레이드',
+            title: '"배포하고 바로 고친 디지털 디톡스 코칭 기능!"',
+            sub: '내가 추가한 시간 변환, 경고창, 최근 5건 비교표를 자랑해 봐요.',
+            ph: '예: "3.5시간이 헷갈려서 O시간 O분 자동 변환을 붙이고, 최근 5건 비교표와 맞춤 코칭까지 넣어 업그레이드했어요!"',
+            chips: ['"소수점 시간을 자동으로 O시간 O분으로 바꿔줘서 훨씬 보기 편해요!"', '"최근 5건 진단 기록표로 어제와 오늘의 디지털 밸런스를 비교할 수 있어요!"']
+          },
+          {
+            tag: '⏱️ 00:50~01:00 마무리 약속',
+            title: '"점수는 낙인이 아니라 나침반! 배포 URL 체험 초대"',
+            sub: 'AI 점수의 올바른 활용법으로 마무리해 봐요.',
+            ph: '예: "AI 점수는 친구를 놀리는 숫자가 아니라 내 수면과 시간을 지키는 나침반! 링크로 들어와서 여러분의 디지털 밸런스도 실험해 보세요!"',
+            chips: ['"AI 점수는 평가가 아니라 건강한 습관을 찾는 시뮬레이터로 활용해요!"', '"배포 링크에서 여러분만의 디지털 디톡스 목표를 실험해 보세요!"']
+          }
+        ],
+        factcheck: [
+          {
+            tag: '📰 1면 팩트체크 ①',
+            title: '검증 대상: "스마트폰 중독 예측은 무조건 O/X 분류 모델로 만든다?"',
+            sub: '정답 열 Addiction_Level의 실제 데이터 형태를 근거로 설명해요.',
+            ph: '예: [데이터 확인!] 스마트폰 중독 예측.xlsx의 Addiction_Level은 1.0~10.0 사이의 소수점 연속 숫자이므로, 분류가 아닌 그래디언트 부스팅 회귀 모델로 점수를 예측한다.',
+            chips: ['📊 Addiction_Level(1.0~10.0)은 소수점 연속 숫자이므로 회귀 문제예요.', '🧠 그래디언트 부스팅 회귀로 여러 습관의 복합 영향을 정밀하게 계산했어요.']
+          },
+          {
+            tag: '📰 2면 팩트체크 ②',
+            title: '검증 대상: "스마트폰 과의존 지수를 가장 크게 좌우한 습관은?"',
+            sub: '배포 앱 통제 실험에서 확인한 핵심 변수 2가지를 정리해요.',
+            ph: '예: [실험 결과!] 하루 총 사용 시간(Daily_Usage_Hours)이 가장 큰 영향을 주었고, SNS·게임 시간과 수면 시간(Sleep_Hours) 조절에 따라 지수가 크게 달라졌다.',
+            chips: ['📱 하루 총 사용 시간(상관계수 0.60)과 SNS·게임 시간이 핵심 변수였어요.', '😴 수면 시간이 부족할수록 지수가 오르고, 충분할수록 지수가 낮아졌어요.']
+          },
+          {
+            tag: '📰 3면 팩트체크 ③',
+            title: '검증 대상: "이름(Name)·지역(Location)까지 학습시키면 더 좋은 AI다?"',
+            sub: '개인정보 식별 열을 제외해야 하는 데이터 윤리 이유를 써 봐요.',
+            ph: '예: [위험!] 이름이나 사는 도시는 사용 습관과 무관한 개인정보로, 학습에 넣으면 특정 지역 편향이나 사생활 침해가 발생하므로 반드시 제외해야 한다.',
+            chips: ['🛡️ ID·Name·Location은 개인 식별 열이므로 학습 입력에서 제외했어요.', '⚖️ 개인정보 대신 오직 사용 습관 8개 지표만으로 공정하게 예측했어요.']
+          },
+          {
+            tag: '📰 4면 기자의 제안',
+            title: '앱 배포 개선점 & 건강한 디지털 생활을 위한 데이터 활용 제안',
+            sub: '이번 앱에서 개선한 기능과 올바른 AI 활용 다짐을 적어요.',
+            ph: '예: O시간 O분 자동 변환과 디지털 디톡스 코칭 카드를 추가해 실질적인 습관 개선을 도왔으며, 앞으로도 사람을 평가하지 않고 돕는 AI 앱을 만들 것이다.',
+            chips: ['✨ 시간 자동 변환과 1시간 디톡스 시뮬레이션 코칭으로 실용성을 높였어요.', '🌱 AI 예측 결과를 스스로 습관을 점검하는 긍정적 도구로 활용해야 해요.']
+          }
+        ]
+      }
     }
   };
 
@@ -4371,7 +6534,7 @@ function initPipeRecord(cfg){
 /* =========================================================================
    오른쪽 프레임 · 차시별 쉬운 용어 사전 (초등 5~6학년 눈높이 자동 연동)
    ========================================================================= */
-const RED_GLOSSARY = {"common": {"label": "📌 공통 필수 용어", "items": [{"term": "머신러닝 (ML)", "en": "Machine Learning", "def": "사람이 규칙을 하나하나 적어 주지 않아도, AI가 많은 데이터를 보고 스스로 패턴을 배우는 기술이에요.", "ex": "1,000명의 성향 표를 보고 포지션 규칙을 스스로 찾아요."}, {"term": "데이터셋", "en": "Dataset", "def": "AI가 공부할 수 있게 표(엑셀) 모양으로 차곡차곡 정리해 놓은 자료 모음이에요.", "ex": "가로 한 줄은 사람·날짜 1건, 세로 한 칸(열)은 특징 1개예요."}, {"term": "전처리", "en": "Preprocessing", "def": "AI가 공부하기 전에 빈칸을 채우고 엉뚱한 값을 정리해 데이터를 깨끗하게 손질하는 과정이에요.", "ex": "요리하기 전에 상한 채소를 골라내고 씻는 것과 같아요."}, {"term": "결측치", "en": "Missing Value", "def": "데이터 표에서 실수로 답이 빠지거나 비어 있는 '빈칸'을 말해요.", "ex": "설문지에서 나이 칸을 안 적고 비워 둔 경우예요."}, {"term": "이상치", "en": "Outlier", "def": "다른 값들과 비교해 지나치게 크거나 작아서 전체 흐름을 망치는 '엉뚱한 값'이에요.", "ex": "기온 500°C, 하루 연습시간 999시간 같은 오류 기록이에요."}, {"term": "데이터 분할", "en": "Data Split", "def": "AI가 답을 통째로 외우지 않았는지 확인하려고 공부용(훈련)과 시험용(검증)으로 나누는 거예요.", "ex": "보통 80%는 공부용, 20%는 모의고사 시험용으로 나눠요."}, {"term": "타겟 열", "en": "Target", "def": "AI가 최종적으로 맞혀야 하는 '정답'이 적혀 있는 열이에요.", "ex": "1차시는 '포지션', 2차시는 '아이스크림 매출(천$)', 3차시는 'Survived'가 타겟 열이에요."}, {"term": "샌드박스", "en": "Sandbox", "def": "AI Canvas 안에서 내가 만든 HTML 웹 앱 화면을 직접 실행하고 테스트하는 공간이에요.", "ex": "버튼을 누르면 일괄 예측 노드로 데이터를 보내요."}, {"term": "일괄 예측", "en": "batchPrediction", "def": "학습이 끝난 AI 모델에 새 입력 데이터를 넣어 예측 결과를 계산해 주는 노드예요.", "ex": "웹 앱의 입력값을 받아 정답을 채점해 돌려주는 채점관이에요."}]}, "1": {"label": "🎤 1차시 핵심 용어", "items": [{"term": "다중 분류", "en": "Multi-class", "def": "3가지 이상의 정해진 이름표(종류) 중에서 가장 어울리는 1개를 고르는 문제예요.", "ex": "리더·메인댄서·메인보컬·비주얼·작곡러 5개 중 1개를 골라요."}, {"term": "랜덤 포레스트", "en": "Random Forest", "def": "여러 그루의 결정나무(심판단)가 각자 판단한 뒤 다수결 투표로 결론을 내는 모델이에요.", "ex": "심판 5명이 각자 점수를 매기고 가장 많은 표를 받은 포지션을 뽑아요."}, {"term": "확률 (%)", "en": "Probability", "def": "AI가 정답을 100% 확신하는 대신, 각 선택지가 맞을 가능성을 0~100% 숫자로 알려주는 거예요.", "ex": "메인보컬 62%, 리더 21%처럼 가장 그럴듯한 후보를 보여줘요."}, {"term": "결측치 채우기", "en": "Impute", "def": "표에서 비어 있는 칸을 평균값이나 가장 많이 나온 값(최빈값)으로 채워 넣는 전처리예요.", "ex": "빈칸이 남아 있으면 AI가 계산하다 멈출 수 있어요."}, {"term": "이상치 제거", "en": "Cut Outlier", "def": "정상 범위를 크게 벗어난 엉뚱한 오류 기록을 걸러내 AI가 잘못 배우지 않게 막아요.", "ex": "하루 연습시간 999시간 같은 기록을 정리해요."}, {"term": "JSON", "en": "데이터 형식", "def": "웹 앱과 AI 모델이 데이터를 주고받을 때 쓰는 '이름: 값' 모양의 약속된 글자 형식이에요.", "ex": "{\"성격_외향\": \"외향\", \"야망\": \"높음\"}"}]}, "2": {"label": "🍦 2차시 핵심 용어", "items": [{"term": "회귀", "en": "Regression", "def": "이름표가 아니라 매출액·온도·점수처럼 이어지는 '연속된 숫자'를 예측하는 문제예요.", "ex": "오늘 예상 매출 89.85 천$처럼 정확한 숫자를 계산해요."}, {"term": "랜덤 포레스트 회귀", "en": "RF Regressor", "def": "여러 그루의 나무가 각자 예상 숫자를 계산한 뒤 '평균'을 내어 예측하는 회귀 모델이에요.", "ex": "심판 5명이 예상한 매출의 평균을 내면 오차가 줄어들어요."}, {"term": "화씨 (°F) / 섭씨 (°C)", "en": "온도 단위", "def": "미국 데이터는 화씨(°F)를 쓰는데, 80.6°F는 우리가 쓰는 섭씨로 약 27°C(더운 여름)예요.", "ex": "섭씨 = (화씨 - 32) × 5 ÷ 9 공식으로 바꿀 수 있어요."}, {"term": "강우 여부 (0 / 1)", "en": "이진 숫자", "def": "컴퓨터가 계산하기 쉽게 '맑음'은 0, '비 옴'은 1처럼 숫자로 바꿔 저장한 값이에요.", "ex": "비 오는 날(1)로 바꾸면 예상 매출이 얼마나 줄어드는지 실험해요."}, {"term": "scored_ 열", "en": "예측 출력 열", "def": "AI Canvas 일괄 예측 노드가 계산해 돌려주는 예상 숫자 결과의 열 이름이에요.", "ex": "scored_아이스크림 매출(천$) 칸에서 오늘 예상 매출을 읽어요."}, {"term": "R² (결정계수)", "en": "설명력 점수", "def": "회귀 모델이 실제 숫자를 얼마나 잘 맞히는지 0~1(0~100%)로 나타낸 점수예요. 1에 가까울수록 정확해요.", "ex": "R² = 0.99는 매출 변화의 99%를 설명한다는 뜻이에요."}]}, "3": {"label": "🚢 3차시 핵심 용어", "items": [{"term": "이진 분류", "en": "Binary Class.", "def": "예/아니오, 생존(1)/위험(0)처럼 딱 2가지 결과 중 하나를 고르는 분류 문제예요.", "ex": "구명보트에 탈 수 있을지(1) 위험할지(0)와 확률(%)을 예측해요."}, {"term": "중앙값", "en": "Median", "def": "숫자를 작은 것부터 큰 것까지 줄 세웠을 때 딱 한가운데에 있는 값이에요.", "ex": "타이타닉 승객 나이(Age) 빈칸 177개를 중앙값 28세로 채워요."}, {"term": "최빈값", "en": "Mode", "def": "데이터 표에서 가장 자주 등장한 값이에요. 글자 데이터의 빈칸을 채울 때 많이 써요.", "ex": "승선 항구(Embarked) 빈칸 2개를 가장 많은 'S'로 채워요."}, {"term": "식별자 열", "en": "Identifier", "def": "사람을 구분하기 위한 번호·이름·표 번호처럼 패턴 학습에 도움이 안 되는 열이에요.", "ex": "PassengerId, Name, Ticket은 빼고 학습해야 AI가 헷갈리지 않아요."}, {"term": "통제 실험", "en": "변인 통제", "def": "다른 조건은 모두 똑같이 두고 딱 1가지 조건만 바꿔 결과가 얼마나 변하는지 확인하는 실험이에요.", "ex": "나이·요금은 그대로 두고 1등석 ↔ 3등석만 바꿔 생존 확률을 비교해요."}, {"term": "AI 편향 (공정성)", "en": "AI Bias", "def": "과거 데이터에 치우친 차별이 들어 있으면, AI도 그 불공정한 규칙을 그대로 따라 배우는 현상이에요.", "ex": "1912년 1등석 우선 구조 데이터를 오늘날 구조 AI에 그대로 쓰면 안 돼요."}]}};
+const RED_GLOSSARY = {"common": {"label": "📌 공통 필수 용어", "items": [{"term": "머신러닝 (ML)", "en": "Machine Learning", "def": "사람이 규칙을 하나하나 적어 주지 않아도, AI가 많은 데이터를 보고 스스로 패턴을 배우는 기술이에요.", "ex": "1,000명의 성향 표를 보고 포지션 규칙을 스스로 찾아요."}, {"term": "데이터셋", "en": "Dataset", "def": "AI가 공부할 수 있게 표(엑셀) 모양으로 차곡차곡 정리해 놓은 자료 모음이에요.", "ex": "가로 한 줄은 사람·날짜 1건, 세로 한 칸(열)은 특징 1개예요."}, {"term": "전처리", "en": "Preprocessing", "def": "AI가 공부하기 전에 빈칸을 채우고 엉뚱한 값을 정리해 데이터를 깨끗하게 손질하는 과정이에요.", "ex": "요리하기 전에 상한 채소를 골라내고 씻는 것과 같아요."}, {"term": "결측치", "en": "Missing Value", "def": "데이터 표에서 실수로 답이 빠지거나 비어 있는 '빈칸'을 말해요.", "ex": "설문지에서 나이 칸을 안 적고 비워 둔 경우예요."}, {"term": "이상치", "en": "Outlier", "def": "다른 값들과 비교해 지나치게 크거나 작아서 전체 흐름을 망치는 '엉뚱한 값'이에요.", "ex": "기온 500°C, 하루 연습시간 999시간 같은 오류 기록이에요."}, {"term": "데이터 분할", "en": "Data Split", "def": "AI가 답을 통째로 외우지 않았는지 확인하려고 공부용(훈련)과 시험용(검증)으로 나누는 거예요.", "ex": "보통 80%는 공부용, 20%는 모의고사 시험용으로 나눠요."}, {"term": "타겟 열", "en": "Target", "def": "AI가 최종적으로 맞혀야 하는 '정답'이 적혀 있는 열이에요.", "ex": "1차시는 '포지션', 8차시는 '평균 모기지수'가 타겟 열이에요."}, {"term": "샌드박스", "en": "Sandbox", "def": "AI Canvas 안에서 내가 만든 HTML 웹 앱 화면을 직접 실행하고 테스트하는 공간이에요.", "ex": "버튼을 누르면 일괄 예측 노드로 데이터를 보내요."}, {"term": "일괄 예측", "en": "batchPrediction", "def": "학습이 끝난 AI 모델에 새 입력 데이터를 넣어 예측 결과를 계산해 주는 노드예요.", "ex": "웹 앱의 입력값을 받아 정답을 채점해 돌려주는 채점관이에요."}]}, "1": {"label": "🎤 1차시 핵심 용어", "items": [{"term": "다중 분류", "en": "Multi-class", "def": "3가지 이상의 정해진 이름표(종류) 중에서 가장 어울리는 1개를 고르는 문제예요.", "ex": "리더·메인댄서·메인보컬·비주얼·작곡러 5개 중 1개를 골라요."}, {"term": "랜덤 포레스트", "en": "Random Forest", "def": "여러 그루의 결정나무(심판단)가 각자 판단한 뒤 다수결 투표로 결론을 내는 모델이에요.", "ex": "심판 5명이 각자 점수를 매기고 가장 많은 표를 받은 포지션을 뽑아요."}, {"term": "확률 (%)", "en": "Probability", "def": "AI가 정답을 100% 확신하는 대신, 각 선택지가 맞을 가능성을 0~100% 숫자로 알려주는 거예요.", "ex": "메인보컬 62%, 리더 21%처럼 가장 그럴듯한 후보를 보여줘요."}, {"term": "결측치 채우기", "en": "Impute", "def": "표에서 비어 있는 칸을 평균값이나 가장 많이 나온 값(최빈값)으로 채워 넣는 전처리예요.", "ex": "빈칸이 남아 있으면 AI가 계산하다 멈출 수 있어요."}, {"term": "이상치 제거", "en": "Cut Outlier", "def": "정상 범위를 크게 벗어난 엉뚱한 오류 기록을 걸러내 AI가 잘못 배우지 않게 막아요.", "ex": "하루 연습시간 999시간 같은 기록을 정리해요."}, {"term": "JSON", "en": "데이터 형식", "def": "웹 앱과 AI 모델이 데이터를 주고받을 때 쓰는 '이름: 값' 모양의 약속된 글자 형식이에요.", "ex": "{\"성격_외향\": \"외향\", \"야망\": \"높음\"}"}]}, "2": {"label": "🍦 2차시 핵심 용어", "items": [{"term": "회귀", "en": "Regression", "def": "이름표가 아니라 매출액·온도·점수처럼 이어지는 '연속된 숫자'를 예측하는 문제예요.", "ex": "오늘 예상 매출 89.85 천$처럼 정확한 숫자를 계산해요."}, {"term": "랜덤 포레스트 회귀", "en": "RF Regressor", "def": "여러 그루의 나무가 각자 예상 숫자를 계산한 뒤 '평균'을 내어 예측하는 회귀 모델이에요.", "ex": "심판 5명이 예상한 매출의 평균을 내면 오차가 줄어들어요."}, {"term": "화씨 (°F) / 섭씨 (°C)", "en": "온도 단위", "def": "미국 데이터는 화씨(°F)를 쓰는데, 80.6°F는 우리가 쓰는 섭씨로 약 27°C(더운 여름)예요.", "ex": "섭씨 = (화씨 - 32) × 5 ÷ 9 공식으로 바꿀 수 있어요."}, {"term": "강우 여부 (0 / 1)", "en": "이진 숫자", "def": "컴퓨터가 계산하기 쉽게 '맑음'은 0, '비 옴'은 1처럼 숫자로 바꿔 저장한 값이에요.", "ex": "비 오는 날(1)로 바꾸면 예상 매출이 얼마나 줄어드는지 실험해요."}, {"term": "scored_ 열", "en": "예측 출력 열", "def": "AI Canvas 일괄 예측 노드가 계산해 돌려주는 예상 숫자 결과의 열 이름이에요.", "ex": "scored_아이스크림 매출(천$) 칸에서 오늘 예상 매출을 읽어요."}, {"term": "R² (결정계수)", "en": "설명력 점수", "def": "회귀 모델이 실제 숫자를 얼마나 잘 맞히는지 0~1(0~100%)로 나타낸 점수예요. 1에 가까울수록 정확해요.", "ex": "R² = 0.99는 매출 변화의 99%를 설명한다는 뜻이에요."}]}, "3": {"label": "🚢 3차시 핵심 용어", "items": [{"term": "이진 분류", "en": "Binary Class.", "def": "예/아니오, 생존(1)/위험(0)처럼 딱 2가지 결과 중 하나를 고르는 분류 문제예요.", "ex": "구명보트에 탈 수 있을지(1) 위험할지(0)와 확률(%)을 예측해요."}, {"term": "중앙값", "en": "Median", "def": "숫자를 작은 것부터 큰 것까지 줄 세웠을 때 딱 한가운데에 있는 값이에요.", "ex": "타이타닉 승객 나이(Age) 빈칸 177개를 중앙값 28세로 채워요."}, {"term": "최빈값", "en": "Mode", "def": "데이터 표에서 가장 자주 등장한 값이에요. 글자 데이터의 빈칸을 채울 때 많이 써요.", "ex": "승선 항구(Embarked) 빈칸 2개를 가장 많은 'S'로 채워요."}, {"term": "식별자 열", "en": "Identifier", "def": "사람을 구분하기 위한 번호·이름·표 번호처럼 패턴 학습에 도움이 안 되는 열이에요.", "ex": "PassengerId, Name, Ticket은 빼고 학습해야 AI가 헷갈리지 않아요."}, {"term": "통제 실험", "en": "변인 통제", "def": "다른 조건은 모두 똑같이 두고 딱 1가지 조건만 바꿔 결과가 얼마나 변하는지 확인하는 실험이에요.", "ex": "나이·요금은 그대로 두고 1등석 ↔ 3등석만 바꿔 생존 확률을 비교해요."}, {"term": "AI 편향 (공정성)", "en": "AI Bias", "def": "과거 데이터에 치우친 차별이 들어 있으면, AI도 그 불공정한 규칙을 그대로 따라 배우는 현상이에요.", "ex": "1912년 1등석 우선 구조 데이터를 오늘날 구조 AI에 그대로 쓰면 안 돼요."}]}, "4": {"label": "📺 4차시 핵심 용어", "items": [{"term": "그래디언트 부스팅", "en": "Gradient Boosting", "def": "1번 나무가 틀린 오차를 2번 나무가 '오답 노트'처럼 이어서 고치며 점점 똑똑해지는 모델이에요.", "ex": "이어달리기처럼 앞 나무의 실수를 다음 나무가 계속 보완해요."}, {"term": "비선형 패턴", "en": "Non-linear", "def": "값이 커질수록 무조건 올라가는 직선이 아니라, 특정 구간에서만 높게 솟는 곡선 모양 규칙이에요.", "ex": "제목이 너무 짧아도 길어도 안 되고 15~25자 황금구간에서 조회수가 높아요."}, {"term": "상관계수 (r)", "en": "Correlation", "def": "두 숫자가 얼마나 함께 변하는지 -1 ~ +1로 나타낸 값이에요. +1에 가까울수록 같이 올라가요.", "ex": "좋아요수와 조회수의 상관계수가 0.86이면 매우 강하게 같이 오른다는 뜻이에요."}, {"term": "이상치 보존 판단", "en": "떡상 데이터", "def": "기계적으로 이상치를 지우면 진짜 소중한 '떡상 영상'까지 사라질 수 있어 사람이 직접 판단해야 해요.", "ex": "39만 회 떡상 영상을 지우면 AI가 20만 회 이상을 예측 못 하게 돼요."}, {"term": "미래 정보 (데이터 누수)", "en": "Data Leakage", "def": "예측하는 시점에는 아직 알 수 없는 미래의 결과가 입력 데이터에 섞여 있는 함정이에요.", "ex": "영상을 올리기 전에는 '좋아요수'를 미리 알 수 없어요!"}, {"term": "Fast-Path 단독 실행", "en": "모델 고정", "def": "매번 AI를 다시 공부시키지 않고, 이미 학습된 모델을 고정한 채 일괄 예측 노드만 빠르게 실행하는 방식이에요.", "ex": "시험 볼 때마다 교과서를 처음부터 다시 외우지 않는 것과 같아요."}]}, "5": {"label": "📱 5차시 핵심 용어", "items": [{"term": "과의존 지수", "en": "Addiction_Level", "def": "스마트폰 사용 습관을 1.0점(안전)부터 10.0점(주의)까지 연속 소수점 숫자로 나타낸 점수예요.", "ex": "글자가 아닌 소수점 숫자라서 '회귀' 모델로 예측해요."}, {"term": "개인정보 식별 열", "en": "PII", "def": "특정 학생이 누구인지 알아낼 수 있는 이름(Name)·사는 도시(Location)·번호(ID) 같은 정보예요.", "ex": "사생활 보호와 공정성을 위해 학습 입력 열에서 꼭 제외해요."}, {"term": "그래디언트 부스팅", "en": "Gradient Boosting", "def": "앞선 나무가 틀린 점수 오차를 다음 나무가 오답 노트처럼 집중 보완하는 정밀 회귀 모델이에요.", "ex": "사용시간·SNS·게임·수면의 복합 작용을 정밀하게 계산해요."}, {"term": "디지털 밸런스", "en": "Digital Balance", "def": "스마트폰 사용 시간과 수면·공부·휴식 시간이 건강하게 균형을 이루는 상태를 말해요.", "ex": "사용 시간을 1시간 줄이고 수면을 늘리면 지수가 어떻게 바뀌는지 실험해요."}, {"term": "기본 템플릿 보완", "en": "Template", "def": "학생에게 개인정보를 묻지 않으면서도 24열 모델이 오류 없이 작동하도록 가상의 기본값을 채워 보내는 기법이에요.", "ex": "실제 내 이름 대신 데이터셋의 가상 연습용 값으로 안전하게 채워요."}, {"term": "세션 저장소", "en": "sessionStorage", "def": "웹 앱이 잠깐 새로고침되어도 방금 보낸 입력값과 진행 단계를 기억해 두는 브라우저 임시 메모장이에요.", "ex": "전송 직후 화면이 깜빡여도 2단계부터 자동으로 이어서 실행해요."}]}};
 let curGlossKey = 'common';
 let curGlossScope = 'cur';
 
@@ -4489,8 +6652,8 @@ function setGlossaryContext(key){
 })();
 
 
-/* URL 해시(#s1, #s2, #s3, #lesson-1~3)로 열렸을 때 자동 이동 */
-const hashMatch = location.hash.match(/^#lesson-([1-3])$/);
+/* URL 해시(#s1, #s2, #s3, #lesson-1~5)로 열렸을 때 자동 이동 */
+const hashMatch = location.hash.match(/^#lesson-([1-5])$/);
 if (hashMatch) {
   openLesson(Number(hashMatch[1]), false);
 } else if (location.hash === '#s2') {
